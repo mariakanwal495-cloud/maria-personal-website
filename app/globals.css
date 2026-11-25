@@ -1,0 +1,339 @@
+/*
+ * Design tokens & base styles — implements DESIGN.md.
+ * Never add a value here that is not documented in DESIGN.md (update the doc first).
+ */
+@import "tailwindcss";
+
+/* ------------------------------------------------------------------ */
+/* 1. Static tokens (DESIGN.md §1–3, §14)                              */
+/* ------------------------------------------------------------------ */
+/* `static` = always emit every token as a CSS variable, even if unused by utilities. */
+@theme static {
+  /* Reset Tailwind's default palette — only DESIGN.md colours exist. */
+  --color-*: initial;
+
+  /* Palette (§2.1) */
+  --color-paper: #f6f3ee;
+  --color-paper-50: #fbfaf7;
+  --color-paper-200: #ece7df;
+  --color-line: #dcd6cb;
+  --color-ink: #151413;
+  --color-ink-700: #3b3935;
+  --color-ink-500: #66625b;
+  --color-night: #1c1b19;
+  --color-night-surface: #252421;
+  --color-night-line: #34322e;
+  --color-night-muted: #a9a398;
+  --color-accent: #e4572e; /* provisional — replace with Maria's brand colour */
+  --color-accent-deep: #b8401f;
+  --color-success: #2f7d4f;
+  --color-error: #b42318;
+  --color-white: #ffffff;
+  --color-transparent: transparent;
+  --color-current: currentColor;
+
+  /* Font (§1.1) — variable injected by next/font in app/layout.tsx */
+  --font-sans:
+    var(--font-instrument-sans), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  /* Fluid type scale (§1.3) — interpolates 375px → 1440px */
+  --text-display-xl: clamp(3rem, 1.239rem + 7.512vw, 8rem);
+  --text-display-xl--line-height: 0.95;
+  --text-display-xl--letter-spacing: -0.04em;
+  --text-display-xl--font-weight: 400;
+
+  --text-display: clamp(2.5rem, 1.268rem + 5.258vw, 6rem);
+  --text-display--line-height: 1;
+  --text-display--letter-spacing: -0.035em;
+  --text-display--font-weight: 400;
+
+  --text-h1: clamp(2.25rem, 1.458rem + 3.38vw, 4.5rem);
+  --text-h1--line-height: 1.05;
+  --text-h1--letter-spacing: -0.03em;
+  --text-h1--font-weight: 400;
+
+  --text-h2: clamp(2rem, 1.472rem + 2.254vw, 3.5rem);
+  --text-h2--line-height: 1.1;
+  --text-h2--letter-spacing: -0.025em;
+  --text-h2--font-weight: 400;
+
+  --text-h3: clamp(1.5rem, 1.324rem + 0.751vw, 2rem);
+  --text-h3--line-height: 1.2;
+  --text-h3--letter-spacing: -0.015em;
+  --text-h3--font-weight: 500;
+
+  --text-h4: clamp(1.25rem, 1.162rem + 0.376vw, 1.5rem);
+  --text-h4--line-height: 1.3;
+  --text-h4--letter-spacing: -0.01em;
+  --text-h4--font-weight: 500;
+
+  --text-lead: clamp(1.125rem, 1.037rem + 0.376vw, 1.375rem);
+  --text-lead--line-height: 1.5;
+  --text-lead--letter-spacing: -0.005em;
+
+  --text-body: clamp(1rem, 0.956rem + 0.188vw, 1.125rem);
+  --text-body--line-height: 1.6;
+
+  --text-small: clamp(0.875rem, 0.853rem + 0.094vw, 0.9375rem);
+  --text-small--line-height: 1.5;
+
+  --text-label: clamp(0.75rem, 0.728rem + 0.094vw, 0.8125rem);
+  --text-label--line-height: 1.2;
+  --text-label--letter-spacing: 0.08em;
+  --text-label--font-weight: 500;
+
+  --text-quote: clamp(1.625rem, 1.229rem + 1.69vw, 2.75rem);
+  --text-quote--line-height: 1.2;
+  --text-quote--letter-spacing: -0.02em;
+
+  /* Breakpoints (§3.2) — md/lg/xl keep Tailwind defaults (768/1024/1280) */
+  --breakpoint-2xl: 103.125rem; /* 1650px */
+
+  /* Radius (§3.3) */
+  --radius-*: initial;
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+  --radius-pill: 999px;
+
+  /* Elevation (§3.4) */
+  --shadow-*: initial;
+  --shadow-hover: 0 20px 40px -24px rgb(21 20 19 / 0.25);
+
+  /* Motion (§14.1) */
+  --ease-out-quint: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out-cubic: cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+/* ------------------------------------------------------------------ */
+/* 2. Semantic, theme-aware tokens (§2.3)                              */
+/*    Components use ONLY these; sections switch via data-theme.       */
+/* ------------------------------------------------------------------ */
+@theme inline {
+  --color-canvas: var(--theme-canvas);
+  --color-surface: var(--theme-surface);
+  --color-fg: var(--theme-fg);
+  --color-fg-soft: var(--theme-fg-soft);
+  --color-fg-muted: var(--theme-fg-muted);
+  --color-border: var(--theme-border);
+  --color-border-strong: var(--theme-border-strong);
+  --color-accent-text: var(--theme-accent-text);
+  --color-btn: var(--theme-btn);
+  --color-btn-hover: var(--theme-btn-hover);
+  --color-btn-fg: var(--theme-btn-fg);
+  --color-focus: var(--theme-focus);
+}
+
+:root,
+[data-theme="paper"] {
+  --theme-canvas: var(--color-paper);
+  --theme-surface: var(--color-paper-50);
+  --theme-fg: var(--color-ink);
+  --theme-fg-soft: var(--color-ink-700);
+  --theme-fg-muted: var(--color-ink-500);
+  --theme-border: var(--color-line);
+  --theme-border-strong: var(--color-ink-500); /* ≥3:1 for inputs */
+  --theme-accent-text: var(--color-accent-deep); /* small accent text on paper */
+  --theme-btn: var(--color-ink);
+  --theme-btn-hover: var(--color-ink-700);
+  --theme-btn-fg: var(--color-paper);
+  --theme-focus: var(--color-ink);
+}
+
+[data-theme="night"] {
+  --theme-canvas: var(--color-night);
+  --theme-surface: var(--color-night-surface);
+  --theme-fg: var(--color-paper);
+  --theme-fg-soft: var(--color-paper-200);
+  --theme-fg-muted: var(--color-night-muted);
+  --theme-border: var(--color-night-line);
+  --theme-border-strong: var(--color-night-muted);
+  --theme-accent-text: var(--color-accent);
+  --theme-btn: var(--color-paper);
+  --theme-btn-hover: var(--color-paper-200);
+  --theme-btn-fg: var(--color-ink);
+  --theme-focus: var(--color-accent);
+}
+
+/* ------------------------------------------------------------------ */
+/* 3. Layout variables (§3.1, §3.2, §4)                                */
+/* ------------------------------------------------------------------ */
+:root {
+  --page-margin: 16px;
+  --content-max: 100%;
+  --grid-cols: 4;
+  --gutter: 16px;
+  --header-h: 64px;
+
+  --section-y: 80px;
+  --section-y-lg: 96px;
+  --stack-lg: 40px;
+  --stack-md: 24px;
+  --stack-sm: 12px;
+}
+
+@media (width >= 390px) {
+  :root {
+    --page-margin: 20px;
+  }
+}
+
+@media (width >= 48rem) {
+  :root {
+    --page-margin: 32px;
+    --grid-cols: 8;
+    --gutter: 24px;
+    --section-y: 112px;
+    --section-y-lg: 144px;
+    --stack-lg: 48px;
+    --stack-md: 28px;
+    --stack-sm: 14px;
+  }
+}
+
+@media (width >= 64rem) {
+  :root {
+    --grid-cols: 12;
+    --header-h: 80px;
+    --section-y: 160px;
+    --section-y-lg: 200px;
+    --stack-lg: 64px;
+    --stack-md: 32px;
+    --stack-sm: 16px;
+  }
+}
+
+@media (width >= 80rem) {
+  :root {
+    --page-margin: 48px;
+    --content-max: 1216px;
+    --gutter: 32px;
+  }
+}
+
+@media (width >= 103.125rem) {
+  :root {
+    --content-max: 1440px;
+  }
+}
+
+/* Page container: margins + max content width (§3.2) */
+@utility container-page {
+  width: 100%;
+  margin-inline: auto;
+  padding-inline: var(--page-margin);
+  max-width: calc(var(--content-max) + 2 * var(--page-margin));
+}
+
+/* Full-bleed media wrapper, capped at 1920px (§3.2) */
+@utility container-bleed {
+  width: 100%;
+  margin-inline: auto;
+  max-width: 1920px;
+}
+
+/* 4 / 8 / 12 column grid (§3.2) */
+@utility grid-page {
+  display: grid;
+  grid-template-columns: repeat(var(--grid-cols), minmax(0, 1fr));
+  column-gap: var(--gutter);
+}
+
+/* Underline that draws left → right on hover (§4, §5.1) */
+@utility link-draw {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-repeat: no-repeat;
+  background-position: 0 100%;
+  background-size: 0% 1px;
+  transition: background-size 300ms var(--ease-out-quint);
+
+  @media (hover: hover) {
+    &:hover,
+    :where(.group):hover & {
+      background-size: 100% 1px;
+    }
+  }
+  &:focus-visible,
+  :where(.group):focus-visible &,
+  &[aria-current="page"] {
+    background-size: 100% 1px;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* 4. Base                                                             */
+/* ------------------------------------------------------------------ */
+@layer base {
+  html {
+    scroll-padding-top: calc(var(--header-h) + 16px);
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+
+  body {
+    background-color: var(--theme-canvas);
+    color: var(--theme-fg);
+    font-family: var(--font-sans);
+    font-size: var(--text-body);
+    line-height: var(--text-body--line-height);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  /* Sections that set a theme paint their own background + colour. */
+  [data-theme] {
+    background-color: var(--theme-canvas);
+    color: var(--theme-fg);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  /* Italic accent inside headlines (§1.4) — Instrument Sans italic, never another family */
+  :where(h1, h2, h3, h4, .text-display-xl, .text-display) em {
+    font-style: italic;
+  }
+
+  ::selection {
+    background-color: var(--color-accent);
+    color: var(--color-ink);
+  }
+
+  /* Visible focus everywhere (§16) */
+  :focus-visible {
+    outline: 2px solid var(--theme-focus);
+    outline-offset: 3px;
+  }
+
+  /* Tabular numerals for stats */
+  .tabular {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* 5. Reduced motion (§16) — instant state changes, no movement        */
+/* ------------------------------------------------------------------ */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
+    scroll-behavior: auto !important;
+  }
+}
