@@ -1,7 +1,7 @@
 import { ButtonLink } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { EmailLink } from "@/components/ui/EmailLink";
-import { mainNav, site } from "@/content/site";
+import { getSite } from "@/lib/content";
 import { HeaderShell } from "./HeaderShell";
 import { MobileMenu } from "./MobileMenu";
 import { NavList } from "./NavList";
@@ -9,6 +9,8 @@ import { Wordmark } from "./Wordmark";
 
 /** Site header (DESIGN.md §4). Server component; interactivity lives in small client leaves. */
 export function Header() {
+  const site = getSite();
+  const mainNav = site.navigation.main;
   return (
     <HeaderShell>
       <Container className="flex h-(--header-h) items-center justify-between gap-6">

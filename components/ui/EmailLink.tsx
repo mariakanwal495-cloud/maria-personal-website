@@ -1,5 +1,4 @@
-import { site } from "@/content/site";
-import { verified } from "@/lib/content";
+import { getSite, verified } from "@/lib/content";
 import { cn } from "@/lib/utils";
 import { CopyEmailButton } from "./CopyEmailButton";
 import { Placeholder } from "./Placeholder";
@@ -19,8 +18,9 @@ export function EmailLink({
   size = "body",
   className,
 }: EmailLinkProps) {
-  const email = verified(site.email);
-  if (!email) return <Placeholder label={site.email} />;
+  const { email: rawEmail } = getSite().contact;
+  const email = verified(rawEmail);
+  if (!email) return <Placeholder label={rawEmail} />;
 
   return (
     <span className={cn("inline-flex items-center gap-2", className)}>

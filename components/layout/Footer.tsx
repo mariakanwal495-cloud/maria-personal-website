@@ -3,16 +3,17 @@ import { Container } from "@/components/ui/Container";
 import { EmailLink } from "@/components/ui/EmailLink";
 import { Placeholder } from "@/components/ui/Placeholder";
 import { Text } from "@/components/ui/Text";
-import { footerNav, legalNav, site } from "@/content/site";
-import { verified } from "@/lib/content";
+import { getSite, verified } from "@/lib/content";
 import { CurrentYear } from "./CurrentYear";
 import { NavList } from "./NavList";
 import { Wordmark } from "./Wordmark";
 
 /** Site footer (DESIGN.md §13). Night theme; 4 → 2 → 1 columns. */
 export function Footer() {
+  const site = getSite();
+  const { footer: footerNav, legal: legalNav } = site.navigation;
   const footerLine = verified(site.footerLine);
-  const location = verified(site.location);
+  const location = verified(site.contact.location);
   // Until a legal/trading name is confirmed, fall back to the verified first name.
   const owner = verified(site.legalName) ?? site.name;
 
@@ -36,7 +37,7 @@ export function Footer() {
                   {location}
                 </Text>
               ) : (
-                <Placeholder label={site.location} />
+                <Placeholder label={site.contact.location} />
               )}
             </div>
           </div>

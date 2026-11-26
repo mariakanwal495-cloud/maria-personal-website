@@ -4,13 +4,14 @@ import { Eyebrow } from "@/components/ui/Eyebrow";
 import { Heading } from "@/components/ui/Heading";
 import { Section } from "@/components/ui/Section";
 import { Text } from "@/components/ui/Text";
-import { site } from "@/content/site";
+import { getSite } from "@/lib/content";
 
 /**
  * TEMPORARY holding page — the real homepage is built in Phase 3 (DESIGN.md §17).
  * Uses only verified facts (name + positioning).
  */
 export default function HomePage() {
+  const site = getSite();
   return (
     <Section spacing="large">
       <Container>

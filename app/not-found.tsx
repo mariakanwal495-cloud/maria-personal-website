@@ -5,7 +5,7 @@ import { Eyebrow } from "@/components/ui/Eyebrow";
 import { Heading } from "@/components/ui/Heading";
 import { Section } from "@/components/ui/Section";
 import { Text } from "@/components/ui/Text";
-import { site } from "@/content/site";
+import { getSite } from "@/lib/content";
 
 export const metadata: Metadata = {
   title: "Page not found",
@@ -13,6 +13,7 @@ export const metadata: Metadata = {
 };
 
 export default function NotFound() {
+  const site = getSite();
   return (
     <Section spacing="large">
       <Container>

@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { site } from "@/content/site";
+import { getSite } from "@/lib/content";
 import { cn } from "@/lib/utils";
 
 /**
@@ -7,6 +7,7 @@ import { cn } from "@/lib/utils";
  * Swap the inner <span> for the SVG when available; keep the accessible name.
  */
 export function Wordmark({ className }: { className?: string }) {
+  const site = getSite();
   return (
     <Link
       href="/"

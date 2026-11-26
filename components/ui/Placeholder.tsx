@@ -1,4 +1,4 @@
-import { isDev, todoLabel } from "@/lib/content";
+import { isDev, todoLabel } from "@/lib/content/todo";
 import { cn } from "@/lib/utils";
 
 type PlaceholderProps = {

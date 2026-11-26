@@ -39,12 +39,13 @@ Design reference: https://www.superside.com/ — used for **principles only** (s
 2. **Never invent** clients, client logos, testimonials, quotes, names, job titles, companies, years of experience, project results, metrics, awards, press mentions, prices, or biographical details.
 3. Never paraphrase or "polish" testimonials. Quote exactly, with permission confirmed.
 4. **Missing content → placeholder**, using this exact convention:
-   - In content files: `"TODO(content): <what is needed>"` — e.g. `title: "TODO(content): Project name"`.
+   - In content files: use the `todo()` helper — `title: todo("project name")` → `"TODO(content): project name"`. Hand-written variants (`"TODO: …"`, `"TBC"`, lorem ipsum) are rejected by validation.
    - In UI: the `<Placeholder>` component, which renders a clearly-marked dashed box/label **in development only**.
    - In production builds, a section whose required content is missing is **omitted** (not rendered with placeholder text). See DESIGN.md §17.
 5. Images: real project images only. No stock photos, AI-generated "work", or fake mockups presented as client work. Missing images → `paper-200` placeholder block with label (dev only).
 6. Draft marketing copy (headlines, service descriptions) may be **proposed** only when the user asks, must be marked `DRAFT — needs Maria's approval`, and must not contain factual claims.
-7. Before finishing any task, grep for `TODO(content)` and report the outstanding list to the user.
+7. Before finishing any task, check the outstanding placeholders (dev page `/styleguide/content`, or grep for `todo(`) and report them to the user.
+8. Entries are only shown in production when `status: "published"` AND their publish checks pass (permissions confirmed, required fields real). See `lib/content/publish.ts`.
 
 ---
 
@@ -57,7 +58,7 @@ Design reference: https://www.superside.com/ — used for **principles only** (s
 | Styling | **Tailwind CSS v4** | Tokens from DESIGN.md defined in `@theme` in `app/globals.css` |
 | Font | **Instrument Sans** via `next/font/google` | Only font. Variable, roman + italic |
 | Images | `next/image` | AVIF/WebP, `sizes` always set, blur placeholders |
-| Content | Typed TS/MDX files in `content/` | Structured so a later move to a CMS (e.g. Sanity) is easy |
+| Content | Typed TS files in `content/`, validated with zod | Structured fields (not MDX) so the case-study layout stays consistent; a later move to a CMS (e.g. Sanity) only replaces the loaders |
 | Forms | Next.js Server Action + email provider (e.g. Resend) | Provider chosen with user approval; keys in env vars only |
 | Validation | `zod` (form + content schemas) | |
 | Motion | CSS first; `motion` (Framer Motion) for component/page transitions; GSAP + ScrollTrigger **only** for the packaging spotlight pin; Lenis optional | Add each library only when the feature that needs it is built |
@@ -97,15 +98,27 @@ components/
   motion/                 # Reveal, SplitLineReveal, ViewCursor, Marquee, SmoothScroll
   forms/                  # ContactForm, Field, CheckboxPills
 content/
-  site.ts                 # Name, positioning, email, socials, location (verified only)
-  projects/<slug>.mdx     # One file per project (frontmatter + body)
-  testimonials.ts
-  services.ts
-  experience.ts
-  clients.ts              # Logos + permission flag
+  site.ts                 # Site info: name, positioning, contact, hero/CTA copy, profile, nav
+  projects/
+    index.ts              # Registry — import every project file here
+    <slug>.ts             # One file per project (copy _template.ts)
+    _template.ts          # Documented template (not loaded)
+    placeholders.ts       # Draft placeholder projects (dev only) — delete as real ones arrive
+  testimonials.ts         # Exact quotes + permission
+  services.ts             # 3 pillars, process steps, pricing stance
+  experience.ts           # Roles, education, recognition, tools
+  clients.ts              # Logos + permission
 lib/
-  content.ts              # Loaders + zod schemas; filters out incomplete items in prod
-  seo.ts                  # Metadata helpers, JSON-LD builders
+  content/
+    index.ts              # Public API — components import from "@/lib/content" only
+    schema.ts             # zod schemas + Input/Output types (shape validation)
+    publish.ts            # Publishability rules (what may appear in production)
+    loaders.ts            # getSite, getProjects, getFeaturedProjects, getProject, getTestimonials…
+    format.ts             # splitAccent, clientLabel, formatDateRange…
+    todo.ts               # todo(), isTodo, verified, verifiedList, showDrafts
+    validate.ts           # parse helpers + ContentError (fails the build on bad content)
+    report.ts             # Content status report for /styleguide/content
+  seo.ts                  # Metadata helpers, JSON-LD builders (Phase 8)
   utils.ts                # cn(), formatters
   hooks/                  # usePrefersReducedMotion, useMediaQuery, useScrollDirection
 public/
@@ -121,7 +134,11 @@ public/
 - **Composition over configuration.** Sections are assembled from `ui/` primitives; no section re-implements a button, heading or container.
 - **Primitives own the design tokens.** Only `ui/` components contain raw typographic/spacing decisions; sections use props/variants (`<Heading level="h2" size="display">`, `<Button variant="primary" size="lg">`).
 - Variants via a small helper (`cva`-style map or plain object) — no ad-hoc class strings duplicated across files.
-- **Data in, UI out.** Sections receive typed data from `content/` via `lib/content.ts`; no hard-coded copy inside components (except UI micro-copy like "View all work").
+- **Data in, UI out.** Sections receive typed data via the loaders in `@/lib/content`; never import from `content/` in components, and no hard-coded copy inside components (except UI micro-copy like "View all work").
+- Content files import only `@/lib/content/schema` (types) and `@/lib/content/todo` — never `@/lib/content` (import cycle).
+- Client components must not import `@/lib/content` loaders (that would ship all content to the browser); pass data down as props.
+- Headlines in content use one `*accent*` phrase; render them with `<AccentText text={…} />`.
+- `CONTENT_SHOW_DRAFTS=false npm run dev` previews exactly what production will show.
 - Every section component handles its **empty state** by returning `null` in production (and `<Placeholder>` in development).
 - Theme switching via `data-theme="night"` on `<Section>`; components only use semantic tokens.
 - Motion wrappers (`<Reveal>`, `<SplitLineReveal>`) must render content visibly without JS and honour reduced motion internally — callers never check it themselves.
@@ -203,7 +220,7 @@ public/
 |---|---|---|
 | 0 | Documentation (DESIGN.md, CLAUDE.md) | ✅ Done |
 | 1 | Scaffold Next.js + TS + Tailwind, tokens in `@theme`, font, `ui/` primitives, Header, Footer, CtaBand | ✅ Done (2026-11-25) |
-| 2 | Content model (`content/`, zod schemas, loaders, placeholder handling) | — |
+| 2 | Content model (`content/`, zod schemas, loaders, placeholder handling) | ✅ Done (2026-11-26) |
 | 3 | Homepage sections (DESIGN.md §17) | — |
 | 4 | `/work` index + case study template | — |
 | 5 | `/services`, `/about`, `/contact` (+ working form), `/privacy`, 404 | — |

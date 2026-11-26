@@ -23,10 +23,12 @@ The design-system preview lives at `/styleguide` and only works in development.
 
 ## Content
 
-Only verified information about Maria is used. Missing content is written as
-`TODO(content): …`. It shows as a dashed placeholder in development and is left out of production builds.
-Find outstanding items with:
+Only verified information about Maria is used. Content lives in `content/` as typed TypeScript files,
+validated with zod (`lib/content/schema.ts`). Invalid content fails the build with a message naming the file and field.
 
-```bash
-grep -rn "TODO(content)" content app components
-```
+- Missing values use `todo("what is needed")`. They show as dashed placeholders in development and are left out in production.
+- An entry appears in production only when it has `status: "published"` and passes its publish checks
+  (permissions confirmed, required fields real). The checks are in `lib/content/publish.ts`.
+- To add a project, copy `content/projects/_template.ts` and register it in `content/projects/index.ts`.
+- To see what's still missing, open `/styleguide/content` in development.
+- To preview exactly what production will show: `CONTENT_SHOW_DRAFTS=false npm run dev`.

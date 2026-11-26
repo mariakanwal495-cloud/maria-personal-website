@@ -5,7 +5,7 @@ import { EmailLink } from "@/components/ui/EmailLink";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { Heading } from "@/components/ui/Heading";
 import { Section } from "@/components/ui/Section";
-import { site, type NavItem } from "@/content/site";
+import { getSite, type NavItem } from "@/lib/content";
 
 type CtaBandProps = {
   /** Headline — must be Maria's approved copy. Wrap one word in <em> for the italic accent. */
@@ -24,7 +24,7 @@ type CtaBandProps = {
 export function CtaBand({
   heading,
   eyebrow,
-  action = site.primaryCta,
+  action = getSite().primaryCta,
   showEmail = true,
   theme = "night",
   as = "h2",

@@ -1,52 +1,74 @@
-import type { Todo } from "@/lib/content";
+import type { SiteInput } from "@/lib/content/schema";
+import { todo } from "@/lib/content/todo";
 
 /**
- * Site-wide facts about Maria. VERIFIED INFORMATION ONLY — see CLAUDE.md §3.
- * Anything not yet supplied stays as a `TODO(content)` placeholder.
+ * Site-wide information about Maria.
+ * VERIFIED INFORMATION ONLY (CLAUDE.md §3). Unknown values stay as todo("…").
+ *
+ * Verified so far (from the project brief):
+ * - first name "Maria"
+ * - positioning: Creative Designer · Graphic Designer · Packaging Designer
+ * - goal: attract clients and generate enquiries
+ *
+ * Headlines may contain one *accent* phrase in asterisks → rendered in italic.
  */
-
-export type SocialLink = {
-  label: string; // e.g. "LinkedIn" — shown as text, not icon-only
-  href: string;
-};
-
-export type NavItem = {
-  label: string;
-  href: string;
-};
-
-export const site = {
-  /** Verified: first name. */
+export const siteContent = {
   name: "Maria",
-  /** Full name as it should appear on the site (title tags, footer). */
-  fullName: "TODO(content): Maria's full name as it should appear" as string | Todo,
-  /** Legal/trading name for the footer copyright and privacy policy. */
-  legalName: "TODO(content): legal or trading name for copyright line" as string | Todo,
+  fullName: todo("Maria's full name as it should appear on the site"),
+  legalName: todo("legal or trading name for the copyright line and privacy policy"),
+  roles: ["Creative Designer", "Graphic Designer", "Packaging Designer"],
+  description: "Maria is a Creative Designer, Graphic Designer and Packaging Designer.",
+  url: todo("production domain, e.g. https://…"),
+  locale: "en",
 
-  /** Verified positioning (from brief). */
-  roles: ["Creative Designer", "Graphic Designer", "Packaging Designer"] as const,
+  contact: {
+    email: todo("enquiry email address"),
+    location: todo("location (city / country)"),
+    availability: todo("availability, e.g. remote / worldwide — optional"),
+    bookingUrl: todo("Calendly or Cal.com booking link — optional"),
+    budgetRanges: [],
+  },
+  /** Add only profiles Maria confirms, e.g. { label: "Behance", href: "https://…" }. */
+  socials: [],
 
-  email: "TODO(content): enquiry email address" as string | Todo,
-  location: "TODO(content): location / remote availability" as string | Todo,
-  /** Short line in Maria's own words, shown in the footer. */
-  footerLine: "TODO(content): short footer line in Maria's words" as string | Todo,
+  hero: {
+    headline: todo("hero positioning headline (one *accent* word allowed)"),
+    subline: todo("one-sentence value statement"),
+  },
+  footerLine: todo("short footer line in Maria's words"),
+  cta: {
+    eyebrow: todo("CTA eyebrow, e.g. a short question — optional"),
+    headline: todo("closing CTA headline (one *accent* word allowed)"),
+  },
 
-  /** Add only real profiles Maria confirms. Empty → not rendered. */
-  socials: [] as SocialLink[],
+  profile: {
+    bio: [todo("About page story — paragraph 1")],
+    shortBio: todo("2–3 sentence intro for the homepage About teaser"),
+    portrait: {
+      src: todo("professional portrait, 4:5, at least 1600px tall"),
+      alt: todo("portrait description"),
+    },
+    cv: todo("CV as PDF in /public/files — optional"),
+  },
 
-  /** Primary call to action (CLAUDE.md §1). */
-  primaryCta: { label: "Start a project", href: "/contact" } satisfies NavItem,
-  secondaryCta: { label: "View work", href: "/work" } satisfies NavItem,
-} as const;
+  home: {
+    spotlightProject: todo("slug of the packaging project for the spotlight section"),
+  },
 
-/** Header navigation (DESIGN.md §4). */
-export const mainNav: NavItem[] = [
-  { label: "Work", href: "/work" },
-  { label: "Services", href: "/services" },
-  { label: "About", href: "/about" },
-];
-
-/** Footer navigation (DESIGN.md §13). */
-export const footerNav: NavItem[] = [...mainNav, { label: "Contact", href: "/contact" }];
-
-export const legalNav: NavItem[] = [{ label: "Privacy", href: "/privacy" }];
+  primaryCta: { label: "Start a project", href: "/contact" },
+  secondaryCta: { label: "View work", href: "/work" },
+  navigation: {
+    main: [
+      { label: "Work", href: "/work" },
+      { label: "Services", href: "/services" },
+      { label: "About", href: "/about" },
+    ],
+    footer: [
+      { label: "Work", href: "/work" },
+      { label: "Services", href: "/services" },
+      { label: "About", href: "/about" },
+      { label: "Contact", href: "/contact" },
+    ],
+    legal: [{ label: "Privacy", href: "/privacy" }],
+  },
+} satisfies SiteInput;

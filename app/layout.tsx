@@ -3,7 +3,7 @@ import { Instrument_Sans } from "next/font/google";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
 import { SkipLink } from "@/components/layout/SkipLink";
-import { site } from "@/content/site";
+import { getSite } from "@/lib/content";
 import "./globals.css";
 
 // Only typeface on the site (DESIGN.md §1.1). Variable weight 400–700, roman + italic.
@@ -14,6 +14,7 @@ const instrumentSans = Instrument_Sans({
   variable: "--font-instrument-sans",
 });
 
+const site = getSite();
 const positioning = site.roles.join(" · ");
 
 export const metadata: Metadata = {
@@ -21,7 +22,7 @@ export const metadata: Metadata = {
     default: `${site.name} — ${positioning}`,
     template: `%s — ${site.name}`,
   },
-  description: `${site.name} is a ${site.roles[0]}, ${site.roles[1]} and ${site.roles[2]}.`,
+  description: site.description,
   // metadataBase, Open Graph images and canonical URLs are added in Phase 8 once the domain is confirmed.
 };
 

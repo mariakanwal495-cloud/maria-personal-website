@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { Suspense, type CSSProperties } from "react";
-import type { NavItem } from "@/content/site";
+import type { NavItem } from "@/lib/content";
 import { cn } from "@/lib/utils";
 import { NavLink } from "./NavLink";
 
