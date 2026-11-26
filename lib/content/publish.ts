@@ -38,7 +38,11 @@ export function projectBlockers(project: Project): Blockers {
     b.push("permission to show this work is not confirmed");
   needText(b, project.title, "title");
   needText(b, project.summary, "summary");
-  if (project.categories.length === 0) b.push("no category (creative / graphic / packaging)");
+  needText(b, project.year, "year");
+  needText(b, project.role, "Maria's role");
+  if (project.categories.length === 0) b.push("no category (logo / brand-identity / packaging)");
+  else if (!project.categoriesConfirmed)
+    b.push("categories are provisional — not yet confirmed by Maria");
   needImage(b, project.cover, "cover");
 
   const { client } = project;
@@ -82,7 +86,7 @@ export function serviceBlockers(s: Service): Blockers {
   const b: Blockers = [];
   needPublished(b, s.status);
   needText(b, s.title, "title");
-  needText(b, s.description, "description");
+  needText(b, s.description[0], "description");
   return b;
 }
 

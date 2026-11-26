@@ -1,6 +1,6 @@
 # Maria — Portfolio Website
 
-Personal portfolio for Maria: Creative Designer, Graphic Designer and Packaging Designer.
+Personal portfolio for Maria, Brand Identity Designer: Logo Design, Brand Identity Design and Packaging Design.
 
 - **Design rules:** [DESIGN.md](DESIGN.md)
 - **Project rules and content policy:** [CLAUDE.md](CLAUDE.md)

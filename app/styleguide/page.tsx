@@ -173,8 +173,8 @@ export default function StyleguidePage() {
           <Block index="05" title="Chips">
             <div className="flex flex-wrap gap-3">
               <Chip selected>All</Chip>
-              <Chip>Creative</Chip>
-              <Chip>Graphic</Chip>
+              <Chip>Logo</Chip>
+              <Chip>Brand Identity</Chip>
               <Chip>Packaging</Chip>
             </div>
           </Block>

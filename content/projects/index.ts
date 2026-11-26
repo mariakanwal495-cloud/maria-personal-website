@@ -3,10 +3,7 @@
  * Order in this array doesn't matter — use each project's `order` field.
  */
 import type { ProjectInput } from "@/lib/content/schema";
+import { drafted } from "./drafted";
 import { placeholderProjects } from "./placeholders";
 
-export const projectsContent: ProjectInput[] = [
-  // Real projects, e.g.:
-  // brandNamePackaging,
-  ...placeholderProjects,
-];
+export const projectsContent: ProjectInput[] = [drafted, ...placeholderProjects];

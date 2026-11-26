@@ -40,8 +40,8 @@ function placeholderProject(n: number, extras: Partial<ProjectInput> = {}): Proj
   };
 }
 
+// placeholder-project-1 replaced by the real "drafted" project (2026-11-26).
 export const placeholderProjects: ProjectInput[] = [
-  placeholderProject(1),
   placeholderProject(2),
   placeholderProject(3),
   placeholderProject(4, {

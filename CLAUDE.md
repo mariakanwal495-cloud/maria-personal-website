@@ -6,7 +6,7 @@ Permanent instructions for any AI agent or developer working in this project. Re
 
 ## 1. Project
 
-**Who:** Maria — **Creative Designer · Graphic Designer · Packaging Designer.**
+**Who:** Maria — **Brand Identity Designer.** Services: **Logo Design · Brand Identity Design · Packaging Design** (from Maria's own website copy; confirmed 2026-11-26, replacing the original brief's "Creative · Graphic · Packaging Designer").
 **What:** A premium, portfolio-led personal website.
 **Primary goal:** attract potential clients and convert them into **enquiries** (contact form submissions, emails, booking calls).
 **Secondary goals:** demonstrate craft through case studies, build trust through real testimonials and experience.
@@ -232,15 +232,19 @@ public/
 
 ## 11. Content still required from Maria
 
-Track in `content/` as `TODO(content)` until supplied:
+Original source material lives in `source-material/` (git-ignored, never served). Never edit it; web copies go in `public/images/`.
 
-- **Brand:** logo/wordmark (SVG), brand colours (else DESIGN.md provisional accent stays), favicon.
-- **Positioning:** hero headline (or approval of drafts), one-sentence value statement, location / remote availability, full name as it should appear.
-- **Projects (each):** name, client, year, category, permission/NDA status, brief, role, approach, deliverables, verified results/feedback (if any), cover image (≥ 2400px), gallery (6–15 images), process images, packaging photos/mockups, alt-text notes.
-- **Packaging spotlight:** one project with concept → design/dieline → final images.
-- **Services:** confirmed sub-services per pillar, deliverables, pricing stance (prices / "from" / on request / none).
+**Supplied (2026-11-26):** positioning (Brand Identity Designer), About text, 3 services (verbatim), 5 work-experience entries, 1 project ("Drafted": 13 images + animated logo).
+
+Still missing — tracked in `content/` as `TODO(content)` (see `/styleguide/content`):
+
+- **Brand:** Maria's own logo/wordmark (SVG), brand colours (else DESIGN.md provisional accent stays), favicon.
+- **Site copy:** hero headline + value statement, services intro, footer line, CTA headline, full name, legal/trading name.
+- **Drafted project:** client vs. self-initiated (+ permission), year, Maria's role, summary, approach, outcome; confirm categories.
+- **More projects:** at least 2–5 more for the homepage (4–6 featured) — including **any packaging project** (none supplied yet; the packaging spotlight stays hidden until one exists with concept → design → final images).
 - **Process:** her real steps (if she has a defined process).
+- **Pricing stance:** prices / "from" / on request / none.
 - **Testimonials:** exact quote, name, role, company, photo (optional), publish permission.
 - **Clients:** logo SVGs + permission to display.
-- **About:** portrait(s), bio, experience timeline (roles, companies, dates), tools, education/awards, CV PDF (optional).
-- **Contact/legal:** enquiry email, form recipient address, social links, booking link (optional), budget ranges (optional), domain, legal/trading name for footer and privacy policy.
+- **About:** portrait, tools/software, education/awards (optional), CV PDF (optional). Confirm the SOCH start date ("October 2026" as supplied).
+- **Contact/legal:** enquiry email, form recipient address, social links, booking link (optional), budget ranges (optional), domain.

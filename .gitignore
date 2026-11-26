@@ -39,3 +39,6 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Original source material from Maria (kept locally, never committed or served)
+/source-material/

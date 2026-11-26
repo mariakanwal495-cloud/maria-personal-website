@@ -85,7 +85,7 @@ function load(): Store {
   const serviceIds = new Set(services.services.map((s) => s.id));
   if (serviceIds.size !== 3) {
     throw new ContentError(
-      "content/services.ts: each pillar (creative, graphic, packaging) must appear once",
+      "content/services.ts: each pillar (logo, brand-identity, packaging) must appear once",
     );
   }
 
@@ -144,8 +144,8 @@ export function getSite(): Site {
 /* ------------------------------------------------------------------ */
 
 export const CATEGORY_LABELS: Record<Category, string> = {
-  creative: "Creative",
-  graphic: "Graphic",
+  logo: "Logo",
+  "brand-identity": "Brand Identity",
   packaging: "Packaging",
 };
 

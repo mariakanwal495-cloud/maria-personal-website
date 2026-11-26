@@ -137,8 +137,8 @@ export const permissionSchema = z.enum(["pending", "confirmed"]).default("pendin
 /* Projects                                                            */
 /* ------------------------------------------------------------------ */
 
-/** The three service pillars from Maria's positioning (verified). */
-export const categorySchema = z.enum(["creative", "graphic", "packaging"]);
+/** The three service pillars from Maria's own website copy (verified, 2026-11-26). */
+export const categorySchema = z.enum(["logo", "brand-identity", "packaging"]);
 
 export const galleryRowSchema = z.object({
   /** full = one wide item · two / three = items side by side (DESIGN.md §8.5). */
@@ -169,6 +169,8 @@ export const projectSchema = z.object({
   /** One-line summary shown under the case-study title and on cards. */
   summary: textSchema,
   categories: z.array(categorySchema),
+  /** False = categories are provisional (inferred from the material) until Maria confirms them. */
+  categoriesConfirmed: z.boolean().default(false),
 
   client: z.object({
     name: textSchema,
@@ -257,7 +259,9 @@ export const serviceSchema = z.object({
   /** Display number, e.g. "01". */
   number: z.string().regex(/^\d{2}$/),
   title: textSchema,
-  description: textSchema,
+  /** Paragraphs, in Maria's own words. */
+  description: textListSchema.min(1),
+  /** Bullet list of what the service covers (only when Maria provides one). */
   subServices: textListSchema.default([]),
   deliverables: textListSchema.default([]),
   /** Optional hover thumbnail — must be Maria's real work. */
@@ -303,6 +307,8 @@ export const experienceEntrySchema = z.object({
   role: textSchema,
   company: textSchema,
   location: textSchema.optional(),
+  /** Working arrangement, when stated. */
+  arrangement: z.enum(["remote", "onsite", "hybrid"]).optional(),
   start: partialDateSchema,
   /** "present" for a current role. */
   end: z.union([partialDateSchema, z.literal("present")]),

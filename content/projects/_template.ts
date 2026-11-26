@@ -20,7 +20,8 @@ export const projectTemplate = {
 
   title: todo("project name"),
   summary: todo("one-line summary"),
-  categories: [], // "creative" | "graphic" | "packaging"
+  categories: [], // "logo" | "brand-identity" | "packaging"
+  categoriesConfirmed: false, // true once Maria confirms the categories
 
   client: {
     name: todo("client name"),

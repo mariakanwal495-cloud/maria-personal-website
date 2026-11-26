@@ -9,7 +9,7 @@
 ## 0. Reference & intent
 
 **Reference:** https://www.superside.com/ (inspected 25 Nov 2026 — live HTML and its production stylesheet).
-**Subject:** Maria — Creative Designer · Graphic Designer · Packaging Designer.
+**Subject:** Maria — Brand Identity Designer (services: Logo Design · Brand Identity Design · Packaging Design).
 **Goal of the design:** make Maria's work look world-class and make enquiring feel easy.
 
 ### What we take from Superside (principles, not identity)
@@ -326,7 +326,7 @@ Client · Packaging Design  (small, ink-500)
 
 ### 8.4 Work index (`/work`)
 
-- Filter chips (pills): `All · Creative · Graphic · Packaging` — `aria-pressed`, filtered via URL search param (`?category=packaging`) so filters are shareable.
+- Filter chips (pills): `All · Logo · Brand Identity · Packaging` (only categories with projects are shown) — `aria-pressed`, filtered via URL search param (`?category=packaging`) so filters are shareable.
 - Uniform grid: 3 cols desktop / 2 tablet / 1 mobile, `4:5` images, 32px gap.
 - Layout animation on filter change (opacity/translate, 300ms); instant with reduced motion.
 
@@ -353,7 +353,7 @@ h2: [Section headline — to be written/approved]
 
 ┌──────────────────┐ ┌──────────────────┐ ┌──────────────────┐
 │ 01               │ │ 02               │ │ 03               │
-│ Creative Design  │ │ Graphic Design   │ │ Packaging Design │
+│ Logo Design      │ │ Brand Identity   │ │ Packaging Design │
 │ [description]    │ │ [description]    │ │ [description]    │
 │ — [sub-service]  │ │ — [sub-service]  │ │ — [sub-service]  │
 │ — [sub-service]  │ │ — [sub-service]  │ │ — [sub-service]  │
@@ -435,7 +435,7 @@ display-xl: [CTA headline with one <em>italic</em> word]
 
 ### 12.3 Contact form (`/contact`)
 
-Fields: Name*, Email*, Company, Service interest (checkbox pills: Creative / Graphic / Packaging / Not sure), Budget range (select — only if Maria wants it; ranges from her), Timeline, Message*.
+Fields: Name*, Email*, Company, Service interest (checkbox pills: Logo / Brand Identity / Packaging / Not sure), Budget range (select — only if Maria wants it; ranges from her), Timeline, Message*.
 - Labels always visible (no placeholder-as-label). Inputs 48px tall, `radius-sm`, 1.5px `ink-500` border (meets 3:1 non-text contrast), focus ring `ink`.
 - Inline validation on blur, error text in `error` + icon + `aria-describedby`.
 - Success state replaces form with confirmation message; failure shows retry + email fallback.
@@ -580,4 +580,5 @@ Sections without verified content are **omitted**, never filled with invented ma
 ---
 
 *Changelog*
+- 2026-11-26 — Positioning updated to Maria's own copy: Brand Identity Designer; pillars Logo / Brand Identity / Packaging.
 - 2026-11-25 — v1.0 created from inspection of superside.com (homepage HTML + production CSS tokens: type scale 12px→156px, pill surfaces, container 1216/1608px, margins 16/32px, header 56/78px, breakpoints 768/1024/1280/1650, ease `cubic-bezier(.22,1,.36,1)`, text-roll buttons, cursor-none cards). Palette and type replaced with Maria-specific system.

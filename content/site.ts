@@ -5,10 +5,12 @@ import { todo } from "@/lib/content/todo";
  * Site-wide information about Maria.
  * VERIFIED INFORMATION ONLY (CLAUDE.md §3). Unknown values stay as todo("…").
  *
- * Verified so far (from the project brief):
- * - first name "Maria"
- * - positioning: Creative Designer · Graphic Designer · Packaging Designer
- * - goal: attract clients and generate enquiries
+ * Sources:
+ * - Project brief: first name "Maria"; goal = attract clients and generate enquiries.
+ * - Maria's website copy (source-material/copy of website/website_content_maria.pdf):
+ *   positioning "Brand Identity Designer" and the About text (verbatim below).
+ *   Positioning confirmed by the project owner on 2026-11-26 (replaces the brief's
+ *   "Creative · Graphic · Packaging Designer").
  *
  * Headlines may contain one *accent* phrase in asterisks → rendered in italic.
  */
@@ -16,8 +18,10 @@ export const siteContent = {
   name: "Maria",
   fullName: todo("Maria's full name as it should appear on the site"),
   legalName: todo("legal or trading name for the copyright line and privacy policy"),
-  roles: ["Creative Designer", "Graphic Designer", "Packaging Designer"],
-  description: "Maria is a Creative Designer, Graphic Designer and Packaging Designer.",
+  roles: ["Brand Identity Designer"],
+  /** Meta description — her About opening sentence, in the third person. */
+  description:
+    "Maria is a Brand Identity Designer with a love for building brands from the ground up.",
   url: todo("production domain, e.g. https://…"),
   locale: "en",
 
@@ -42,8 +46,15 @@ export const siteContent = {
   },
 
   profile: {
-    bio: [todo("About page story — paragraph 1")],
-    shortBio: todo("2–3 sentence intro for the homepage About teaser"),
+    /** "About Me" — verbatim from Maria's website copy. */
+    bio: [
+      "I'm Maria, a Brand Identity Designer with a love for building brands from the ground up. I enjoy exploring ideas, experimenting with visuals and bringing different elements together to create an identity that feels right for the brand.",
+      "For me, branding goes beyond designing a logo. It's about understanding the brand, finding its visual direction and creating an identity that feels consistent across everything it touches.",
+      "I'm particularly drawn to thoughtful typography, interesting colour combinations and the small details that give a brand its own character. I enjoy working on projects where there's room to explore, think creatively and turn an idea into something people can recognise and remember.",
+    ],
+    /** Homepage teaser — the first About paragraph, verbatim. */
+    shortBio:
+      "I'm Maria, a Brand Identity Designer with a love for building brands from the ground up. I enjoy exploring ideas, experimenting with visuals and bringing different elements together to create an identity that feels right for the brand.",
     portrait: {
       src: todo("professional portrait, 4:5, at least 1600px tall"),
       alt: todo("portrait description"),
