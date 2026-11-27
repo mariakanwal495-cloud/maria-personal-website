@@ -1,13 +1,12 @@
-import Link from "next/link";
 import { useId, type ReactNode } from "react";
 import { ButtonLink } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { EmailLink } from "@/components/ui/EmailLink";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { Heading } from "@/components/ui/Heading";
-import { ArrowRightIcon } from "@/components/ui/Icon";
 import { Section } from "@/components/ui/Section";
-import { getServices, getSite, type NavItem } from "@/lib/content";
+import { getSite, type NavItem } from "@/lib/content";
+import { SignoffWordmark } from "./SignoffWordmark";
 
 type CtaBandProps = {
   /** Headline — must be Maria's approved copy. Wrap one word in <em> for the italic accent. */
@@ -17,8 +16,8 @@ type CtaBandProps = {
   action?: NavItem;
   /** Show the enquiry email with copy button beside the action. */
   showEmail?: boolean;
-  /** Show the service shortcuts row (each pre-selects the service on /contact). */
-  showServices?: boolean;
+  /** Show Maria's name as the large sign-off wordmark under the headline (§12.1). */
+  showSignoff?: boolean;
   theme?: "night" | "paper";
   /** Heading level — h2 inside pages (default). */
   as?: "h2" | "h3";
@@ -26,7 +25,7 @@ type CtaBandProps = {
 
 /**
  * Reusable closing call to action (DESIGN.md §12.1). Compact split layout: headline left,
- * actions right, service shortcuts beneath a hairline. On night it sits directly above the
+ * actions right (service shortcuts row removed 2026-11-27). On night it sits directly above the
  * night footer, so its bottom padding is reduced and the two read as one closing block.
  */
 export function CtaBand({
@@ -34,12 +33,11 @@ export function CtaBand({
   eyebrow,
   action = getSite().primaryCta,
   showEmail = true,
-  showServices = true,
+  showSignoff = true,
   theme = "night",
   as = "h2",
 }: CtaBandProps) {
   const headingId = useId();
-  const services = showServices ? getServices() : [];
 
   return (
     <Section
@@ -71,25 +69,9 @@ export function CtaBand({
           </div>
         </div>
 
-        {services.length > 0 && (
-          <div className="mt-(--stack-lg) flex reveal flex-col gap-4 border-t border-border pt-(--stack-md) md:flex-row md:items-center md:justify-between">
-            <p className="text-label text-fg-muted uppercase">I can help with</p>
-            <ul className="flex flex-wrap gap-2">
-              {services.map((service) => (
-                <li key={service.id}>
-                  <Link
-                    href={`${action.href}?service=${service.id}`}
-                    className="group inline-flex h-11 items-center gap-2 rounded-pill border-[1.5px] border-border-strong px-5 text-small font-medium text-fg transition-[background-color,color,border-color] duration-300 ease-out-quint hover:border-fg hover:bg-fg hover:text-canvas"
-                  >
-                    {service.title}
-                    <ArrowRightIcon
-                      size={14}
-                      className="-rotate-45 transition-transform duration-300 ease-out-quint group-hover:rotate-0"
-                    />
-                  </Link>
-                </li>
-              ))}
-            </ul>
+        {showSignoff && (
+          <div className="mt-(--stack-md)">
+            <SignoffWordmark name={getSite().name} />
           </div>
         )}
       </Container>

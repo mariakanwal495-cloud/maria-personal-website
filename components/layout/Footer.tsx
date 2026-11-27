@@ -6,15 +6,14 @@ import { Placeholder } from "@/components/ui/Placeholder";
 import { getServices, getSite, isDev, verified } from "@/lib/content";
 import { CurrentYear } from "./CurrentYear";
 import { LocalTime } from "./LocalTime";
-import { NavList } from "./NavList";
+import { FooterLinkList } from "./FooterLinkList";
 import { Wordmark } from "./Wordmark";
 
 const columnLabel = "mb-3 text-label text-fg-muted uppercase";
-const linkClass = "inline-flex min-h-10 items-center link-draw text-small text-fg";
 
 /**
- * Site footer (DESIGN.md §13) — compact: brand column (wordmark, line, email, status +
- * local time) + Explore / Services / Elsewhere, then a slim legal bar.
+ * Site footer (DESIGN.md §13 v2): brand column (wordmark, line, email, status +
+ * local time) + Explore / Services / Elsewhere with hover-dim links, then a slim legal bar.
  */
 export function Footer() {
   const site = getSite();
@@ -76,21 +75,15 @@ export function Footer() {
 
           <nav aria-label="Footer" className="lg:col-span-2 lg:col-start-7">
             <h2 className={columnLabel}>Explore</h2>
-            <NavList items={footerNav} variant="footer" />
+            <FooterLinkList items={footerNav} />
           </nav>
 
           {services.length > 0 && (
             <div className="lg:col-span-2">
               <h2 className={columnLabel}>Services</h2>
-              <ul>
-                {services.map((service) => (
-                  <li key={service.id}>
-                    <Link href={`/services#${service.id}`} className={linkClass}>
-                      {service.title}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
+              <FooterLinkList
+                items={services.map((s) => ({ href: `/services#${s.id}`, label: s.title }))}
+              />
             </div>
           )}
 
@@ -98,25 +91,13 @@ export function Footer() {
             <div className="lg:col-span-2">
               <h2 className={columnLabel}>Elsewhere</h2>
               {site.socials.length > 0 ? (
-                <ul>
-                  {site.socials.map((social) => (
-                    <li key={social.href}>
-                      <a
-                        href={social.href}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="group inline-flex min-h-10 items-center gap-1.5 text-small text-fg"
-                      >
-                        <span className="link-draw">{social.label}</span>
-                        <ArrowRightIcon
-                          size={13}
-                          className="-rotate-45 text-fg-muted transition-[rotate,color] duration-300 ease-out-quint group-hover:rotate-0 group-hover:text-accent-text"
-                        />
-                        <span className="sr-only"> (opens in a new tab)</span>
-                      </a>
-                    </li>
-                  ))}
-                </ul>
+                <FooterLinkList
+                  items={site.socials.map((s) => ({
+                    href: s.href,
+                    label: s.label,
+                    external: true,
+                  }))}
+                />
               ) : (
                 <Placeholder label="TODO(content): social links — Behance, Instagram, LinkedIn, Dribbble, Pinterest (whichever she uses)" />
               )}
@@ -137,12 +118,22 @@ export function Footer() {
               </li>
             ))}
             <li>
-              <a href="#top" className="group inline-flex min-h-11 items-center gap-1.5 text-fg">
+              <a href="#top" className="group inline-flex min-h-11 items-center gap-2.5 text-fg">
                 <span className="link-draw">Back to top</span>
-                <ArrowRightIcon
-                  size={14}
-                  className="-rotate-90 transition-transform duration-300 ease-out-quint group-hover:-translate-y-0.5"
-                />
+                {/* Disc fills accent; the arrow leaves through the top and re-enters below. */}
+                <span
+                  aria-hidden="true"
+                  className="relative inline-flex size-9 items-center justify-center overflow-hidden rounded-pill border border-border-strong transition-colors duration-300 ease-out-quint group-hover:border-accent group-hover:bg-accent group-hover:text-paper"
+                >
+                  <ArrowRightIcon
+                    size={15}
+                    className="-rotate-90 transition-transform duration-500 ease-out-quint group-hover:-translate-y-8"
+                  />
+                  <ArrowRightIcon
+                    size={15}
+                    className="absolute translate-y-8 -rotate-90 transition-transform duration-500 ease-out-quint group-hover:translate-y-0"
+                  />
+                </span>
               </a>
             </li>
           </ul>

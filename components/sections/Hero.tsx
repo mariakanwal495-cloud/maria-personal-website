@@ -3,7 +3,6 @@ import type { CSSProperties } from "react";
 import { DriftPauseButton } from "@/components/motion/DriftPauseButton";
 import { AccentText } from "@/components/ui/AccentText";
 import { ButtonLink } from "@/components/ui/Button";
-import { Eyebrow } from "@/components/ui/Eyebrow";
 import { Heading } from "@/components/ui/Heading";
 import { Text } from "@/components/ui/Text";
 import type { Image as ImageContent, NavItem } from "@/lib/content/schema";
@@ -12,7 +11,6 @@ import { cn } from "@/lib/utils";
 
 type HeroProps = {
   name: string;
-  roles: string[];
   /** Approved headline (TODO → the h1 falls back to Maria's verified name). */
   headline: string;
   subline: string;
@@ -45,7 +43,6 @@ function toColumns(images: ImageContent[], count: number): ImageContent[][] {
  */
 export function Hero({
   name,
-  roles,
   headline,
   subline,
   primaryCta,
@@ -77,15 +74,12 @@ export function Hero({
               hasImages ? "lg:col-span-7 xl:col-span-6" : "lg:col-span-10",
             )}
           >
-            <Eyebrow className="animate-rise-in" style={rise(0)}>
-              {hasHeadline ? `${name} — ${roles.join(" · ")}` : roles.join(" · ")}
-            </Eyebrow>
             <Heading
               id="hero-heading"
               as="h1"
               size="display"
               accentEm
-              className="mt-(--stack-md) max-w-[15ch] animate-rise-in"
+              className="max-w-[15ch] animate-rise-in"
               style={rise(1)}
             >
               {hasHeadline ? <AccentText text={headline} /> : name}

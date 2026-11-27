@@ -6,14 +6,13 @@ import { NavLink } from "./NavLink";
 
 type NavListProps = {
   items: NavItem[];
-  variant: "desktop" | "mobile" | "footer";
+  variant: "desktop" | "mobile";
   className?: string;
 };
 
 const listClass = {
   desktop: "relative flex items-center gap-0.5",
   mobile: "flex flex-col gap-2",
-  footer: "flex flex-col",
 } as const;
 
 const linkClass = {
@@ -23,7 +22,6 @@ const linkClass = {
     "relative inline-flex h-11 items-center gap-1.5 rounded-pill px-5 text-[0.9375rem] font-medium text-fg-soft transition-colors duration-300 ease-out-quint hover:text-fg aria-[current=page]:bg-fg aria-[current=page]:text-canvas",
   mobile:
     "group/link inline-flex min-h-14 items-baseline gap-4 text-h1 text-fg aria-[current=page]:text-accent-text",
-  footer: "link-draw inline-flex min-h-10 items-center text-small text-fg",
 } as const;
 
 /** Mobile links rise in one after another when the menu opens (DESIGN.md §4, 40ms stagger). */

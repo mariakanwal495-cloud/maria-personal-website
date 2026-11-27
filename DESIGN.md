@@ -482,11 +482,13 @@ A brand-guidelines document about Maria, in her own words. Numbered sections (`0
 data-theme="night"
 [label: HAVE A PROJECT IN MIND?]                 [Start a project →]
 h1: [CTA headline with one <em>italic</em> word]  hello@… [copy]
+MARIA.   ← sign-off wordmark, edge to edge
 ─────────────────────────────────────────────────────────────────
 I CAN HELP WITH          (Logo Design ↗) (Brand Identity ↗) (Packaging ↗)
 ```
 
 - Compact split layout, **left-aligned**: headline `h1` size (max 72px, `max-w-[18ch]`) in 7 cols; actions right-aligned in 5 cols, bottom-aligned with the headline. Stacks on mobile/tablet.
+- **Sign-off wordmark** (2026-11-27, owner request; moved here from the footer) under the headline row: Maria's name + accent "." at `signoff` size (`clamp(5.5rem, 26vw, 24rem)`, line-height 0.85, tracking −0.06em — this element only), clipped at the container, decorative (`aria-hidden`). Hover (fine pointers): the letter rises 14% and turns `accent`, its neighbours rise 6% (500ms); rise skipped with reduced motion. Enters with `reveal`. Shown only when the band is (i.e. once the CTA headline is approved).
 - Service shortcut pills under a hairline link to `/contact?service=<id>` (verified service titles only).
 - `section-y-sm` top padding; on night the bottom padding is `stack-lg` and the night footer continues directly beneath, separated by a hairline — one closing block. Main CTA uses the `accent` (royal blue) button. Reveal animation (§14).
 - Email shown as muted text link with copy-to-clipboard button (toast: "Email copied").
@@ -510,6 +512,11 @@ Fields: Name*, Email*, Company, Service interest (checkbox pills: Logo / Brand I
 ## 13. Footer
 
 `data-theme="night"`, **compact and conventional** (owner request, 2026-11-26; height kept the same on 2026-11-27 — refinements happen inside it, no extra rows).
+
+**v2 (2026-11-27, owner: "more fancy & eye-catching, add hover effects"):** the layout below stays, plus:
+- The **sign-off wordmark** first sat under the legal bar; it now lives in the CTA band (§12.1).
+- **Link columns** (Explore / Services / Elsewhere): on hover an `accent-text` arrow slides in from the left (opacity + 8px), the label nudges 20px right, and the column's other links dim to 45% opacity (fine pointers). External ↗ still turns → in `accent-text`.
+- **Back to top:** 36px outline disc beside the label — fills `accent` on hover while the ↑ exits through the top and a second ↑ enters from below (500ms).
 
 ```
 (M) Maria.                          EXPLORE      SERVICES                ELSEWHERE
@@ -559,6 +566,7 @@ Fields: Name*, Email*, Company, Service interest (checkbox pills: Logo / Brand I
      - **Scroll-drawn underline** (`underline-scroll`) on the three Drawn-to phrases, staggered.
      - **Timeline progress line** (`progress-fill-y`): accent line scales Y from the top while the experience list passes the viewport centre.
      - **Specimen hovers:** "Aa" cross-fades sans → serif italic; swatches fan apart; grid circle scales and ✦ turns 90° (500–700ms). **Service-row hover:** title nudge 8px, arrow turns 45°.
+   - Also allowed: **footer hovers** (§13 v2) — sign-off letter wave (translate + colour, 500ms), link-column arrow slide-in + sibling dim, back-to-top arrow swap in an accent disc.
    - Also allowed: **testimonial change** — slide opacity + 12px rise (500ms), progress segment fill (scaleX, 500ms), people-tab arrow slide-in (§10).
 8. **Packaging spotlight pin** (§9.1) — the only scroll-pinned section on the site.
 9. **Page transitions:** 300ms fade (+ 8px rise on enter). No full-screen wipes.
@@ -655,6 +663,7 @@ Sections without verified content are **omitted** in production, never filled wi
 ---
 
 *Changelog*
+- 2026-11-27 — **Footer v2** (owner request): edge-to-edge sign-off wordmark with letter-wave hover and a new `signoff` type token (this element only) — then moved from the footer into the CTA band under the headline (§12.1); link-column hovers with sibling dim, back-to-top disc (§13, §14.2).
 - 2026-11-27 — **Case study "Next work"** (owner request): three next-project cards replace the single colour panel (§8.5).
 - 2026-11-27 — **Work index v3** (owner request): compact light header replaces the night panel + project-name index; cards in a uniform 3 / 2 / 1 grid without stagger; card hover unchanged (§8.4).
 - 2026-11-27 — **Work pages v2** (owner: "eye-catching, stop the scroll"): `/work` night header with typographic project index + staggered colour-flood cards (§8.4); case study in the project's key colour with overlapping cover, highlights row, statement brief and next-project panel (§8.5); project key colours introduced (§8.6).

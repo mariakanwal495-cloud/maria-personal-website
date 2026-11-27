@@ -63,7 +63,6 @@ export default function HomePage() {
       {/* 01 Hero (+ client logos directly beneath, once real logos exist) */}
       <Hero
         name={site.name}
-        roles={site.roles}
         headline={site.hero.headline}
         subline={site.hero.subline}
         primaryCta={site.primaryCta}
