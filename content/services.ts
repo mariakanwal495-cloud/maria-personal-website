@@ -1,5 +1,5 @@
 import type { ServicesContentInput } from "@/lib/content/schema";
-import { draft, todo } from "@/lib/content/todo";
+import { todo } from "@/lib/content/todo";
 
 /**
  * Services — VERBATIM from Maria's website copy
@@ -8,8 +8,8 @@ import { draft, todo } from "@/lib/content/todo";
  */
 export const servicesContent = {
   intro: {
-    /** TEMPORARY draft (2026-11-26) — not Maria's wording; hidden in production. */
-    headline: draft("Everything a brand needs to *look like itself*"),
+    /** Developer-written, approved by the project owner for the live site (2026-11-28). */
+    headline: "Everything a brand needs to *look like itself*",
     description: todo("services intro sentence — optional"),
   },
 

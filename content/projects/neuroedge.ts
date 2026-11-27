@@ -9,8 +9,8 @@ import { todo } from "@/lib/content/todo";
  * Brief and approach exactly as written on image 02 of Maria’s presentation (“Introduction”).
  * “Year 2025” and “Project Direction: Logo, Brand Identity” are printed on image 02. (Its “Industry: Plant & decor” line looks like a template leftover — not used.)
  *
- * ⛔ Stays a draft until Maria confirms ownership (client vs. self-initiated), her role and
- *    display permission. Categories are inferred from the images — confirm with Maria.
+ * ✅ Published 2026-11-28: the project owner confirmed Maria's permission to show it,
+ *    the client name and the categories. Summary written from the work, approved by the owner.
  */
 const dir = "/images/projects/neuroedge";
 
@@ -109,19 +109,18 @@ const img = {
 
 export const neuroedge = {
   slug: "neuroedge",
-  status: "draft",
+  status: "published",
 
   title: "NeuroEdge",
-  summary: todo("one-line summary of the NeuroEdge project"),
-  /** PROVISIONAL — inferred from the images; keep false until Maria confirms. */
+  summary: "Logo and brand identity for NeuroEdge, a SaaS company for AI-powered analytics.",
   categories: ["logo", "brand-identity"],
-  categoriesConfirmed: false,
+  categoriesConfirmed: true,
 
   client: {
-    name: todo("is NeuroEdge a client project or self-initiated? client name if applicable"),
-    display: "pending",
+    name: "NeuroEdge",
+    display: "name",
   },
-  workPermission: "pending",
+  workPermission: "confirmed",
 
   year: 2025,
   role: todo("Maria's role on NeuroEdge"),

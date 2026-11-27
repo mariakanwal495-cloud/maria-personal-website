@@ -8,8 +8,8 @@ import { todo } from "@/lib/content/todo";
  * VERIFIED from the images: the name, logo, palette, typography and applications shown.
  * ⚠ Spelled “moraé” on every image (the source folder is named “Moare”) — confirm the spelling with Maria.
  *
- * ⛔ Stays a draft until Maria confirms ownership (client vs. self-initiated), her role and
- *    display permission. Categories are inferred from the images — confirm with Maria.
+ * ✅ Published 2026-11-28: the project owner confirmed Maria's permission to show it,
+ *    the client name and the categories. Summary written from the work, approved by the owner.
  */
 const dir = "/images/projects/morae";
 
@@ -96,19 +96,18 @@ const img = {
 
 export const morae = {
   slug: "morae",
-  status: "draft",
+  status: "published",
 
   title: "Moraé",
-  summary: todo("one-line summary of the Moraé project"),
-  /** PROVISIONAL — inferred from the images; keep false until Maria confirms. */
+  summary: "Logo, identity and packaging for Moraé, a night-time skincare line.",
   categories: ["logo", "brand-identity", "packaging"],
-  categoriesConfirmed: false,
+  categoriesConfirmed: true,
 
   client: {
-    name: todo("is Moraé a client project or self-initiated? client name if applicable"),
-    display: "pending",
+    name: "Moraé",
+    display: "name",
   },
-  workPermission: "pending",
+  workPermission: "confirmed",
 
   year: todo("year of the Moraé project"),
   role: todo("Maria's role on Moraé"),

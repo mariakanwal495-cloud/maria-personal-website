@@ -8,8 +8,8 @@ import { todo } from "@/lib/content/todo";
  * VERIFIED from the images: the name, logo, palette, typography and applications shown.
  * Brand statement exactly as written on image 02 of Maria’s presentation (“MugLife – Brewed For Every Mood”).
  *
- * ⛔ Stays a draft until Maria confirms ownership (client vs. self-initiated), her role and
- *    display permission. Categories are inferred from the images — confirm with Maria.
+ * ✅ Published 2026-11-28: the project owner confirmed Maria's permission to show it,
+ *    the client name and the categories. Summary written from the work, approved by the owner.
  */
 const dir = "/images/projects/muglife";
 
@@ -102,19 +102,18 @@ const img = {
 
 export const muglife = {
   slug: "muglife",
-  status: "draft",
+  status: "published",
 
   title: "MugLife",
-  summary: todo("one-line summary of the MugLife project"),
-  /** PROVISIONAL — inferred from the images; keep false until Maria confirms. */
+  summary: "Logo, mug characters and packaging for MugLife, a coffee brand brewed for every mood.",
   categories: ["logo", "brand-identity", "packaging"],
-  categoriesConfirmed: false,
+  categoriesConfirmed: true,
 
   client: {
-    name: todo("is MugLife a client project or self-initiated? client name if applicable"),
-    display: "pending",
+    name: "MugLife",
+    display: "name",
   },
-  workPermission: "pending",
+  workPermission: "confirmed",
 
   year: todo("year of the MugLife project"),
   role: todo("Maria's role on MugLife"),

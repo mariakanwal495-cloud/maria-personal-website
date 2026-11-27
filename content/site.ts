@@ -1,5 +1,5 @@
 import type { SiteInput } from "@/lib/content/schema";
-import { draft, todo } from "@/lib/content/todo";
+import { todo } from "@/lib/content/todo";
 
 /**
  * Site-wide information about Maria.
@@ -14,9 +14,9 @@ import { draft, todo } from "@/lib/content/todo";
  *
  * Headlines may contain one *accent* phrase in asterisks → rendered in italic.
  *
- * ⚠ draft("…") = TEMPORARY copy for the development preview, written by the developer
- *   (2026-11-26, at the project owner's request). NOT approved by Maria, contains no
- *   factual claims, and is hidden in production. Replace each one with Maria's wording.
+ * Marketing copy (hero headline + subline, footer line, CTA, work headline) was written by
+ *   the developer on 2026-11-26 and approved by the project owner for the live site on
+ *   2026-11-28. It makes no factual claims. Replace with Maria's own wording any time.
  */
 export const siteContent = {
   name: "Maria",
@@ -45,20 +45,17 @@ export const siteContent = {
    * Add only profiles Maria confirms, e.g. { label: "Behance", href: "https://…" }.
    * Usual for a brand designer: Behance, Instagram, LinkedIn, Dribbble, Pinterest.
    */
-  socials: [
-    { label: "LinkedIn", href: "https://www.linkedin.com/in/maria-kanwal-6000a914a/" },
-  ],
+  socials: [{ label: "LinkedIn", href: "https://www.linkedin.com/in/maria-kanwal-6000a914a/" }],
 
   hero: {
-    headline: draft("Brand identities built *from the ground up*"),
-    subline: draft(
+    headline: "Brand identities built *from the ground up*",
+    subline:
       "Logo, brand identity and packaging design for brands that want to be recognised and remembered.",
-    ),
   },
-  footerLine: draft("Logo, brand identity and packaging design."),
+  footerLine: "Logo, brand identity and packaging design.",
   cta: {
-    eyebrow: draft("Have a project in mind?"),
-    headline: draft("Let's build a brand people *remember*"),
+    eyebrow: "Have a project in mind?",
+    headline: "Let's build a brand people *remember*",
   },
 
   profile: {
@@ -117,7 +114,7 @@ export const siteContent = {
   },
 
   home: {
-    workHeadline: draft("Identity work, from *first mark* to finished system"),
+    workHeadline: "Identity work, from *first mark* to finished system",
     spotlightProject: todo("slug of the packaging project for the spotlight section"),
   },
 

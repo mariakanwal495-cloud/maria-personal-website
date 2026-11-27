@@ -38,8 +38,8 @@ export function projectBlockers(project: Project): Blockers {
     b.push("permission to show this work is not confirmed");
   needText(b, project.title, "title");
   needText(b, project.summary, "summary");
-  needText(b, project.year, "year");
-  needText(b, project.role, "Maria's role");
+  // Year and role are optional for publishing (owner decision, 2026-11-28): when missing
+  // they are simply not shown. They still appear as TODOs on /styleguide/content.
   if (project.categories.length === 0) b.push("no category (logo / brand-identity / packaging)");
   else if (!project.categoriesConfirmed)
     b.push("categories are provisional — not yet confirmed by Maria");

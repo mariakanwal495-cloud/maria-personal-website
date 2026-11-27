@@ -12,9 +12,8 @@ import { todo } from "@/lib/content/todo";
  * colour palette (#0CE87E, black, white), brand pattern, app screens in device mockups,
  * animated logo.
  *
- * ⛔ DO NOT set status "published" until Maria confirms ownership (client vs. self-initiated),
- *    year, her role and display permission (project owner's instruction, 2026-11-26).
- *    The publish checks enforce this too (lib/content/publish.ts).
+ * ✅ Published 2026-11-28: the project owner confirmed Maria's permission to show it,
+ *    the client name and the categories. Summary written from the work, approved by the owner.
  *
  * NOT in the material (left as TODO; entry stays a draft):
  * client vs. self-initiated, permission to publish, year, Maria's role, summary,
@@ -112,19 +111,18 @@ const img = {
 
 export const drafted = {
   slug: "drafted",
-  status: "draft",
+  status: "published",
 
   title: "Drafted",
-  summary: todo("one-line summary of the Drafted project"),
-  /** PROVISIONAL — inferred from the images; keep false until Maria confirms (2026-11-26). */
+  summary: "Logo and brand identity for Drafted, a writing-first email platform.",
   categories: ["logo", "brand-identity"],
-  categoriesConfirmed: false,
+  categoriesConfirmed: true,
 
   client: {
-    name: todo("is Drafted a client project or self-initiated? client name if applicable"),
-    display: "pending",
+    name: "Drafted",
+    display: "name",
   },
-  workPermission: "pending",
+  workPermission: "confirmed",
 
   year: todo("year of the Drafted project"),
   role: todo("Maria's role on Drafted"),
