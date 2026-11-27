@@ -50,30 +50,28 @@ export function Footer() {
               </a>
             )}
 
-            {/* Status line: availability pill, then local time · location. */}
-            <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-small text-fg-muted">
-              {availability ? (
-                <span className="inline-flex h-8 items-center gap-2 rounded-pill border border-border px-3 text-fg">
-                  <span
-                    aria-hidden="true"
-                    className="size-1.5 rounded-pill bg-accent ring-4 ring-accent/25"
-                  />
-                  {availability}
-                </span>
-              ) : (
-                <Placeholder label={contact.availability ?? "TODO(content): availability"} />
-              )}
-              {timezone ? (
-                <span>
-                  <LocalTime timeZone={timezone} />
-                  {location && <> · {location}</>}
-                </span>
-              ) : location ? (
-                <span>{location}</span>
-              ) : (
-                <Placeholder label={contact.location} />
-              )}
-            </div>
+            {/* Status line (only when verified): availability pill, then local time · location. */}
+            {(availability || timezone || location) && (
+              <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-small text-fg-muted">
+                {availability && (
+                  <span className="inline-flex h-8 items-center gap-2 rounded-pill border border-border px-3 text-fg">
+                    <span
+                      aria-hidden="true"
+                      className="size-1.5 rounded-pill bg-accent ring-4 ring-accent/25"
+                    />
+                    {availability}
+                  </span>
+                )}
+                {timezone ? (
+                  <span>
+                    <LocalTime timeZone={timezone} />
+                    {location && <> · {location}</>}
+                  </span>
+                ) : (
+                  location && <span>{location}</span>
+                )}
+              </div>
+            )}
           </div>
 
           <nav aria-label="Footer" className="lg:col-span-2 lg:col-start-7">
