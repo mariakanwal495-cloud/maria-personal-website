@@ -22,16 +22,17 @@ export const metadata: Metadata = {
 };
 
 const palette = [
-  { name: "paper", hex: "#F6F3EE", className: "bg-paper" },
-  { name: "paper-50", hex: "#FBFAF7", className: "bg-paper-50" },
-  { name: "paper-200", hex: "#ECE7DF", className: "bg-paper-200" },
-  { name: "line", hex: "#DCD6CB", className: "bg-line" },
-  { name: "ink", hex: "#151413", className: "bg-ink" },
-  { name: "ink-700", hex: "#3B3935", className: "bg-ink-700" },
-  { name: "ink-500", hex: "#66625B", className: "bg-ink-500" },
-  { name: "night", hex: "#1C1B19", className: "bg-night" },
-  { name: "accent (provisional)", hex: "#E4572E", className: "bg-accent" },
-  { name: "accent-deep", hex: "#B8401F", className: "bg-accent-deep" },
+  { name: "paper (white)", hex: "#FAFAFA", className: "bg-paper" },
+  { name: "paper-50", hex: "#FFFFFF", className: "bg-paper-50" },
+  { name: "paper-200", hex: "#EFEFEF", className: "bg-paper-200" },
+  { name: "line", hex: "#E4E4E4", className: "bg-line" },
+  { name: "ink (black)", hex: "#0A0A0A", className: "bg-ink" },
+  { name: "ink-700", hex: "#3A3A3A", className: "bg-ink-700" },
+  { name: "ink-500", hex: "#666666", className: "bg-ink-500" },
+  { name: "night", hex: "#0F0F0F", className: "bg-night" },
+  { name: "accent (royal blue)", hex: "#1E35FF", className: "bg-accent" },
+  { name: "accent-deep", hex: "#1E35FF", className: "bg-accent-deep" },
+  { name: "accent-light", hex: "#8A96FF", className: "bg-accent-light" },
 ];
 
 const typeScale = [

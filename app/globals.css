@@ -13,19 +13,21 @@
   --color-*: initial;
 
   /* Palette (§2.1) */
-  --color-paper: #f6f3ee;
-  --color-paper-50: #fbfaf7;
-  --color-paper-200: #ece7df;
-  --color-line: #dcd6cb;
-  --color-ink: #151413;
-  --color-ink-700: #3b3935;
-  --color-ink-500: #66625b;
-  --color-night: #1c1b19;
-  --color-night-surface: #252421;
-  --color-night-line: #34322e;
-  --color-night-muted: #a9a398;
-  --color-accent: #e4572e; /* provisional — replace with Maria's brand colour */
-  --color-accent-deep: #b8401f;
+  /* LOCKED final palette (owner, 2026-11-26): black + white, royal blue as a minimal accent. */
+  --color-paper: #fafafa; /* white — page background */
+  --color-paper-50: #ffffff;
+  --color-paper-200: #efefef;
+  --color-line: #e4e4e4;
+  --color-ink: #0a0a0a; /* black — text, primary button */
+  --color-ink-700: #3a3a3a;
+  --color-ink-500: #666666;
+  --color-night: #0f0f0f; /* black sections */
+  --color-night-surface: #1a1a1a;
+  --color-night-line: #2a2a2a;
+  --color-night-muted: #9a9a9a;
+  --color-accent: #1e35ff; /* royal blue — small areas only (§2.4); white on accent = 7.0:1 */
+  --color-accent-deep: #1e35ff; /* accent text on paper (6.7:1) — same blue, kept as a token for clarity */
+  --color-accent-light: #8a96ff; /* accent text on night (7.2:1) */
   --color-success: #2f7d4f;
   --color-error: #b42318;
   --color-white: #ffffff;
@@ -35,6 +37,8 @@
   /* Font (§1.1) — variable injected by next/font in app/layout.tsx */
   --font-sans:
     var(--font-instrument-sans), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  /* Accent face — headline italic phrase only (§1.1). Swap here to change it site-wide. */
+  --font-serif: var(--font-instrument-serif), ui-serif, Georgia, serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 
   /* Fluid type scale (§1.3) — interpolates 375px → 1440px */
@@ -99,11 +103,37 @@
 
   /* Elevation (§3.4) */
   --shadow-*: initial;
-  --shadow-hover: 0 20px 40px -24px rgb(21 20 19 / 0.25);
+  --shadow-hover: 0 20px 40px -24px rgb(10 10 10 / 0.25);
 
   /* Motion (§14.1) */
   --ease-out-quint: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-in-out-cubic: cubic-bezier(0.65, 0, 0.35, 1);
+
+  /* Hero entrance (§14.2 #1): 24px rise + fade, 700ms, staggered via animation-delay */
+  --animate-rise-in: rise-in 700ms var(--ease-out-quint) both;
+  @keyframes rise-in {
+    from {
+      opacity: 0;
+      transform: translateY(24px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  /* Testimonial change: cross-fade + 12px rise, 400ms (§10) */
+  --animate-fade-rise: fade-rise 400ms var(--ease-out-quint);
+  @keyframes fade-rise {
+    from {
+      opacity: 0;
+      transform: translateY(12px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
 }
 
 /* ------------------------------------------------------------------ */
@@ -149,11 +179,11 @@
   --theme-fg-muted: var(--color-night-muted);
   --theme-border: var(--color-night-line);
   --theme-border-strong: var(--color-night-muted);
-  --theme-accent-text: var(--color-accent);
+  --theme-accent-text: var(--color-accent-light);
   --theme-btn: var(--color-paper);
   --theme-btn-hover: var(--color-paper-200);
   --theme-btn-fg: var(--color-ink);
-  --theme-focus: var(--color-accent);
+  --theme-focus: var(--color-accent-light);
 }
 
 /* ------------------------------------------------------------------ */
@@ -165,7 +195,9 @@
   --grid-cols: 4;
   --gutter: 16px;
   --header-h: 64px;
+  --hero-inset: 8px; /* gap between the viewport edge and the inset hero panel (§6.1) */
 
+  --section-y-sm: 64px; /* compact closing CTA band (§12.1) */
   --section-y: 80px;
   --section-y-lg: 96px;
   --stack-lg: 40px;
@@ -182,8 +214,10 @@
 @media (width >= 48rem) {
   :root {
     --page-margin: 32px;
+    --hero-inset: 12px;
     --grid-cols: 8;
     --gutter: 24px;
+    --section-y-sm: 80px;
     --section-y: 112px;
     --section-y-lg: 144px;
     --stack-lg: 48px;
@@ -196,6 +230,7 @@
   :root {
     --grid-cols: 12;
     --header-h: 80px;
+    --section-y-sm: 96px;
     --section-y: 160px;
     --section-y-lg: 200px;
     --stack-lg: 64px;
@@ -261,6 +296,167 @@
   }
 }
 
+/*
+ * Section reveal (§14.2 #1) — CSS scroll-driven, no JavaScript.
+ * Content is fully visible where unsupported, without JS, and with reduced motion.
+ */
+@utility reveal {
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      animation: reveal-rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 60%;
+    }
+  }
+}
+
+@keyframes reveal-rise {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/*
+ * Hero drift (§6.1, §14.2 #7): each track holds its images twice and loops by 50%.
+ * Paused on hover / keyboard focus / the pause button; static with reduced motion.
+ */
+@utility drift-up {
+  animation: drift-y 70s linear infinite;
+}
+@utility drift-down {
+  animation: drift-y 70s linear infinite reverse;
+}
+@utility drift-left {
+  animation: drift-x 60s linear infinite;
+}
+@utility drift-mask-y {
+  mask-image: linear-gradient(to bottom, transparent, #000 10%, #000 90%, transparent);
+}
+@utility drift-mask-x {
+  mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent);
+}
+
+/* Footer service marquee (§13) — same loop technique as the hero row, slower. */
+@utility marquee {
+  animation: drift-x 45s linear infinite;
+}
+/* Rotating seal badge (§11, §14.2) — one full turn every 24s. */
+@utility spin-slow {
+  animation: spin-turn 24s linear infinite;
+}
+@keyframes spin-turn {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes drift-y {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(-50%);
+  }
+}
+@keyframes drift-x {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+[data-drift-root][data-paused="true"] :is(.drift-up, .drift-down, .drift-left, .marquee),
+[data-drift-root]:focus-within :is(.drift-up, .drift-down, .drift-left, .marquee) {
+  animation-play-state: paused;
+}
+@media (hover: hover) and (pointer: fine) {
+  [data-drift-area]:hover :is(.drift-up, .drift-down, .drift-left, .marquee) {
+    animation-play-state: paused;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  :is(.drift-up, .drift-down, .drift-left, .marquee, .spin-slow) {
+    animation: none !important;
+  }
+}
+
+/*
+ * About page (§11.1, §14.2) — scroll-linked, CSS only. Without support, without JS or
+ * with reduced motion, text is fully visible and the timeline shows its plain hairline.
+ */
+
+/* Word ink-in: words go from faint to full as the statement scrolls in (opacity only).
+   `ink-in-root` names the timeline; each word sets --ink-from / --ink-to. */
+@utility ink-in-root {
+  view-timeline: --ink-in block;
+}
+@utility ink-in {
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      animation: ink-in linear both;
+      animation-timeline: --ink-in;
+      animation-range: cover var(--ink-from, 20%) cover var(--ink-to, 50%);
+    }
+  }
+}
+@keyframes ink-in {
+  from {
+    opacity: 0.16;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Timeline progress line: fills top → bottom while the list passes the viewport centre. */
+@utility progress-fill-y {
+  transform-origin: top;
+  transform: scaleY(0);
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      animation: fill-y linear both;
+      animation-timeline: view();
+      animation-range: entry 50% exit 50%;
+    }
+  }
+}
+@keyframes fill-y {
+  to {
+    transform: scaleY(1);
+  }
+}
+
+/* Scroll-drawn underline on key phrases (background-size, as allowed for underlines §14.3).
+   Fully drawn where unsupported or with reduced motion. The paragraph is the timeline. */
+@utility underline-scroll-root {
+  view-timeline: --underline block;
+}
+@utility underline-scroll {
+  background-image: linear-gradient(var(--color-accent), var(--color-accent));
+  background-repeat: no-repeat;
+  background-position: 0 92%;
+  background-size: 100% 0.08em;
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      animation: underline-in linear both;
+      animation-timeline: --underline;
+      animation-range: cover var(--underline-from, 20%) cover var(--underline-to, 45%);
+    }
+  }
+}
+@keyframes underline-in {
+  from {
+    background-size: 0% 0.08em;
+  }
+}
+
 /* ------------------------------------------------------------------ */
 /* 4. Base                                                             */
 /* ------------------------------------------------------------------ */
@@ -301,14 +497,18 @@
     text-wrap: pretty;
   }
 
-  /* Italic accent inside headlines (§1.4) — Instrument Sans italic, never another family */
-  :where(h1, h2, h3, h4, .text-display-xl, .text-display) em {
+  /* Italic accent inside headlines (§1.4) — the serif accent face, one phrase per headline */
+  :where(h1, h2, h3, h4, .text-display-xl, .text-display, .text-h1, .text-h2, .text-quote) em {
+    font-family: var(--font-serif);
     font-style: italic;
+    font-weight: 400;
+    letter-spacing: -0.01em;
+    padding-inline-end: 0.04em; /* keeps the italic overhang off the next word */
   }
 
   ::selection {
     background-color: var(--color-accent);
-    color: var(--color-ink);
+    color: var(--color-paper);
   }
 
   /* Visible focus everywhere (§16) */

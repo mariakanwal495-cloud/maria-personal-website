@@ -1,17 +1,27 @@
 import type { Metadata, Viewport } from "next";
-import { Instrument_Sans } from "next/font/google";
+import { Instrument_Sans, Instrument_Serif } from "next/font/google";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
+import { DevPreviewBadge } from "@/components/layout/DevPreviewBadge";
 import { SkipLink } from "@/components/layout/SkipLink";
 import { getSite } from "@/lib/content";
 import "./globals.css";
 
-// Only typeface on the site (DESIGN.md §1.1). Variable weight 400–700, roman + italic.
+// Main typeface (DESIGN.md §1.1). Variable weight 400–700, roman + italic.
 const instrumentSans = Instrument_Sans({
   subsets: ["latin"],
   style: ["normal", "italic"],
   display: "swap",
   variable: "--font-instrument-sans",
+});
+
+// Accent face — the single italic phrase in headlines only (DESIGN.md §1.1, changelog 2026-11-26).
+const instrumentSerif = Instrument_Serif({
+  subsets: ["latin"],
+  weight: "400",
+  style: "italic",
+  display: "swap",
+  variable: "--font-instrument-serif",
 });
 
 const site = getSite();
@@ -27,13 +37,13 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#f6f3ee",
+  themeColor: "#fafafa",
   colorScheme: "light",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={instrumentSans.variable}>
+    <html lang="en" className={`${instrumentSans.variable} ${instrumentSerif.variable}`}>
       <body className="flex min-h-dvh flex-col">
         <SkipLink />
         <Header />
@@ -41,6 +51,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           {children}
         </main>
         <Footer />
+        <DevPreviewBadge />
       </body>
     </html>
   );

@@ -25,7 +25,7 @@ import {
   servicesContentSchema,
   testimonialSchema,
 } from "./schema";
-import { findTodos } from "./todo";
+import { findDrafts, findTodos } from "./todo";
 
 export type ReportEntry = {
   id: string;
@@ -33,6 +33,8 @@ export type ReportEntry = {
   blockers: Blockers;
   /** Every TODO placeholder still inside the entry. */
   todos: { path: string; label: string }[];
+  /** Temporary draft("…") copy that must be replaced with Maria's approved wording. */
+  drafts: { path: string; text: string }[];
 };
 
 export type ReportGroup = { title: string; source: string; entries: ReportEntry[] };
@@ -42,7 +44,12 @@ function entries<T>(
   id: (item: T) => string,
   blockers: (item: T) => Blockers,
 ): ReportEntry[] {
-  return items.map((item) => ({ id: id(item), blockers: blockers(item), todos: findTodos(item) }));
+  return items.map((item) => ({
+    id: id(item),
+    blockers: blockers(item),
+    todos: findTodos(item),
+    drafts: findDrafts(item),
+  }));
 }
 
 export function getContentReport(): ReportGroup[] {
@@ -57,7 +64,14 @@ export function getContentReport(): ReportGroup[] {
     {
       title: "Site information",
       source: "content/site.ts",
-      entries: [{ id: "site", blockers: [], todos: findTodos(siteContent) }],
+      entries: [
+        {
+          id: "site",
+          blockers: [],
+          todos: findTodos(siteContent),
+          drafts: findDrafts(siteContent),
+        },
+      ],
     },
     {
       title: "Projects",
@@ -82,6 +96,7 @@ export function getContentReport(): ReportGroup[] {
           id: "intro, process & pricing",
           blockers: services.pricing.stance === "unconfirmed" ? ["pricing stance not decided"] : [],
           todos: findTodos({ intro: services.intro, process: services.process }),
+          drafts: findDrafts({ intro: services.intro, process: services.process }),
         },
         ...entries(services.services, (s) => s.id, serviceBlockers),
       ],
@@ -93,8 +108,20 @@ export function getContentReport(): ReportGroup[] {
         ...entries(experience.roles, (e) => e.id, experienceBlockers),
         ...entries(experience.education, (e) => e.id, educationBlockers),
         ...entries(experience.recognition, (e) => e.id, recognitionBlockers),
-        { id: "tools", blockers: [], todos: findTodos(experience.tools) },
+        {
+          id: "tools",
+          blockers: [],
+          todos: findTodos(experience.tools),
+          drafts: findDrafts(experience.tools),
+        },
       ],
     },
   ];
+}
+
+/** Number of temporary draft("…") strings across all content (dev preview badge). */
+export function getDraftCount(): number {
+  return getContentReport()
+    .flatMap((group) => group.entries)
+    .reduce((sum, entry) => sum + entry.drafts.length, 0);
 }

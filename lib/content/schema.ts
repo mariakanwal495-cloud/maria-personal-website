@@ -10,7 +10,7 @@
  * Content files import the `*Input` types and use `satisfies` for editor feedback.
  */
 import { z } from "zod";
-import { TODO_PREFIX } from "./todo";
+import { DRAFT_PREFIX, TODO_PREFIX } from "./todo";
 
 /* ------------------------------------------------------------------ */
 /* Primitives                                                          */
@@ -25,6 +25,10 @@ export const todoSchema = z
 
 const isTodoString = (value: string) => todoPattern.test(value);
 
+const draftPattern = new RegExp(`^${DRAFT_PREFIX.replace(/[()]/g, "\\$&")}: .+`);
+/** Temporary preview copy written with draft("…") — hidden in production (CLAUDE.md §3.6). */
+const isDraftString = (value: string) => draftPattern.test(value);
+
 /**
  * Any non-empty text. May be a TODO placeholder.
  * Rejects malformed placeholders ("TODO: …", "todo …", "TBC") so they can never
@@ -35,8 +39,11 @@ export const textSchema = z
   .trim()
   .min(1, 'Text cannot be empty — use todo("…") instead')
   .refine(
-    (value) => isTodoString(value) || !/^\s*(?:todo|tbc|tbd|lorem ipsum)\b/i.test(value),
-    'Malformed placeholder — write it as todo("…") so it is hidden in production',
+    (value) =>
+      isTodoString(value) ||
+      isDraftString(value) ||
+      !/^\s*(?:todo|tbc|tbd|lorem ipsum|draft)\b/i.test(value),
+    'Malformed placeholder — write it as todo("…") or draft("…") so it is hidden in production',
   );
 
 /** Lists of text (paragraphs, bullet lists). Items may be TODO placeholders. */
@@ -195,9 +202,31 @@ export const projectSchema = z.object({
   cover: imageSchema,
   /** Optional card image when the cover crops badly at 4:5. */
   cardImage: imageSchema.optional(),
+  /**
+   * Two supporting images beside the cover in the homepage showcase (lead project),
+   * chosen for how they read at small sizes — e.g. logo and palette.
+   * Falls back to the card image and the first gallery images.
+   */
+  showcase: z.array(imageSchema).max(2).default([]),
+  /**
+   * Images for the homepage hero wall — ones that still read when cropped tall
+   * (avoid text-heavy slides). Falls back to the cover, card and showcase images.
+   */
+  heroImages: z.array(imageSchema).default([]),
   gallery: z.array(galleryRowSchema).default([]),
   process: z.array(imageSchema).default([]),
   spotlight: spotlightSchema.optional(),
+
+  /**
+   * The project's own key colour, taken from its palette in Maria's material (DESIGN.md §8.6).
+   * `ink` = text colour that passes ≥ 4.5:1 on it. Used for case-study panels and card hovers.
+   */
+  brand: z
+    .object({
+      color: z.string().regex(/^#[0-9A-Fa-f]{6}$/, "Use a 6-digit hex colour, e.g. #FF4620"),
+      ink: z.enum(["light", "dark"]),
+    })
+    .optional(),
 
   /** Homepage "Selected work": featured projects, ordered ascending. */
   featured: z.boolean().default(false),
@@ -230,6 +259,13 @@ export const testimonialSchema = z.object({
   company: textSchema.optional(),
   /** Only with the person's permission. */
   avatar: imageSchema.optional(),
+  /**
+   * Star rating exactly as given on a review platform (never estimated).
+   * Shown only together with `ratingSource` (DESIGN.md §10, §11).
+   */
+  rating: z.number().int().min(1).max(5).optional(),
+  /** Where the rating comes from, e.g. "Upwork" or "Fiverr". */
+  ratingSource: textSchema.optional(),
   projectSlug: slugSchema.optional(),
   order: z.number().int().default(100),
 });
@@ -372,8 +408,25 @@ export const siteSchema = z.object({
 
   contact: z.object({
     email: emailSchema,
+    /** International format as Maria gave it, e.g. "+92 321 8099591" (shown + tel: link). */
+    phone: todoOr(
+      z.string().regex(/^\+[\d ]{7,20}$/),
+      'Expected an international number such as "+92 321 8099591", or todo("…")',
+    ).optional(),
     location: textSchema,
     availability: textSchema.optional(),
+    /** IANA time zone for the footer's local clock, e.g. "Asia/Karachi". */
+    timezone: todoOr(
+      z.string().refine((tz) => {
+        try {
+          new Intl.DateTimeFormat("en", { timeZone: tz });
+          return true;
+        } catch {
+          return false;
+        }
+      }),
+      'Expected an IANA time zone such as "Europe/London", or todo("…")',
+    ).optional(),
     bookingUrl: urlSchema.optional(),
     /** Optional budget brackets for the contact form; empty → field hidden. */
     budgetRanges: textListSchema.default([]),
@@ -397,7 +450,14 @@ export const siteSchema = z.object({
     bio: textListSchema.default([]),
     /** Short version for the homepage About teaser. */
     shortBio: textSchema,
+    /** "Drawn to" line in the About spec sheet — an exact excerpt of her bio. Optional. */
+    drawnTo: textSchema.optional(),
     portrait: imageSchema,
+    /**
+     * Up to two more photos of Maria for the About page (beside the portrait), e.g. at
+     * work or behind the scenes. Real photos supplied and approved by Maria only.
+     */
+    photos: z.array(imageSchema).max(2).default([]),
     /** Downloadable CV, e.g. "/files/maria-cv.pdf". Optional. */
     cv: todoOr(
       z.string().regex(/^\/files\/[\w\-.]+\.pdf$/),
@@ -405,8 +465,24 @@ export const siteSchema = z.object({
     ).optional(),
   }),
 
+  /**
+   * About page typography. Every value must be an EXACT excerpt of `profile.bio` —
+   * asterisks only mark the italic accent. The loaders reject anything else, so these
+   * can never drift from Maria's own words.
+   */
+  about: z.object({
+    /** Page h1 — a sentence of her bio with one *accent* phrase. */
+    headline: headlineSchema,
+    /** Night "On branding" statement — a paragraph of her bio with one *accent* phrase. */
+    statement: headlineSchema,
+    /** "Drawn to" specimen cards — short phrases from her bio. */
+    drawnTo: textListSchema.max(3).default([]),
+  }),
+
   home: z.object({
-    /** Project used in the packaging spotlight section. */
+    /** Headline of the homepage "Selected work" section (one *accent* phrase allowed). */
+    workHeadline: headlineSchema,
+    /** Project used in the packaging spotlight (case study / services page, Phase 4–5). */
     spotlightProject: todoOr(slugSchema, 'Expected a project slug, or todo("…")'),
   }),
 
@@ -425,6 +501,7 @@ export const siteSchema = z.object({
 
 /** What content files author (defaults optional). */
 export type ProjectInput = z.input<typeof projectSchema>;
+export type ImageInput = z.input<typeof imageSchema>;
 export type TestimonialInput = z.input<typeof testimonialSchema>;
 export type ClientInput = z.input<typeof clientSchema>;
 export type ServicesContentInput = z.input<typeof servicesContentSchema>;

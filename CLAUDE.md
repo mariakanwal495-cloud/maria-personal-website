@@ -42,8 +42,11 @@ Design reference: https://www.superside.com/ — used for **principles only** (s
    - In content files: use the `todo()` helper — `title: todo("project name")` → `"TODO(content): project name"`. Hand-written variants (`"TODO: …"`, `"TBC"`, lorem ipsum) are rejected by validation.
    - In UI: the `<Placeholder>` component, which renders a clearly-marked dashed box/label **in development only**.
    - In production builds, a section whose required content is missing is **omitted** (not rendered with placeholder text). See DESIGN.md §17.
-5. Images: real project images only. No stock photos, AI-generated "work", or fake mockups presented as client work. Missing images → `paper-200` placeholder block with label (dev only).
-6. Draft marketing copy (headlines, service descriptions) may be **proposed** only when the user asks, must be marked `DRAFT — needs Maria's approval`, and must not contain factual claims.
+5. Images: real project images only. No stock photos, AI-generated "work", or fake mockups presented as client work. Missing images → `paper-200` placeholder block with label (dev only), or — where a layout must be judged with a filled slot — a `<TempVisual>`: a clearly labelled "Temporary" panel (never a fake photo) that renders nothing in production.
+6. Draft marketing copy (headlines, value statements, CTA lines, service intros) may be written only when the user asks, and must contain **no factual claims**. In content files it is written with `draft("…")` → `"DRAFT(copy): …"`:
+   - development preview: shown as plain text; a "Dev preview · N temporary texts" badge links to `/styleguide/content`, which lists every draft;
+   - production: resolved to a TODO in the loaders → the element is omitted (never shipped).
+   Every draft must be replaced with Maria's approved wording before launch. Testimonials, clients, results and biography can never be drafts.
 7. Before finishing any task, check the outstanding placeholders (dev page `/styleguide/content`, or grep for `todo(`) and report them to the user.
 8. Entries are only shown in production when `status: "published"` AND their publish checks pass (permissions confirmed, required fields real). See `lib/content/publish.ts`.
 
@@ -56,7 +59,7 @@ Design reference: https://www.superside.com/ — used for **principles only** (s
 | Framework | **Next.js 16.4** (App Router, Cache Components + Partial Prefetching on) | Server Components by default. Read `node_modules/next/dist/docs/` before using unfamiliar APIs (see AGENTS.md). Route-reading client hooks (`usePathname`…) go in a small leaf inside `<Suspense>`; current-time reads must be cached (`"use cache"`) or deferred |
 | Language | **TypeScript** (`strict: true`) | No `any` without a comment explaining why |
 | Styling | **Tailwind CSS v4** | Tokens from DESIGN.md defined in `@theme` in `app/globals.css` |
-| Font | **Instrument Sans** via `next/font/google` | Only font. Variable, roman + italic |
+| Font | **Instrument Sans** via `next/font/google` (+ **Instrument Serif italic** for the headline accent only) | Main font: variable, roman + italic. Accent face via `--font-serif` (DESIGN.md §1.1; approved 2026-11-26, swappable in one line) |
 | Images | `next/image` | AVIF/WebP, `sizes` always set, blur placeholders |
 | Content | Typed TS files in `content/`, validated with zod | Structured fields (not MDX) so the case-study layout stays consistent; a later move to a CMS (e.g. Sanity) only replaces the loaders |
 | Forms | Next.js Server Action + email provider (e.g. Resend) | Provider chosen with user approval; keys in env vars only |
@@ -90,12 +93,17 @@ app/
 components/
   ui/                     # Primitives: Button, Link, Container, Section, Heading, Text,
                           #   Eyebrow, Tag, Chip, Placeholder, VisuallyHidden, Icon
-  layout/                 # Header, MobileMenu, Footer, SkipLink, PageTransition
-  sections/               # Hero, LogoMarquee, SelectedWork, Services, PackagingSpotlight,
-                          #   Process, Testimonials, AboutTeaser, CtaBand
+  layout/                 # Header (floating pill), MobileMenu, Footer (sign-off), Wordmark,
+                          #   SkipLink, DevPreviewBadge, PageTransition
+  sections/               # Homepage: Hero, LogoMarquee, FeaturedWork, Services, AboutTeaser,
+                          #   Testimonials, CtaBand, SectionHeader
+                          #   (+ PackagingSpotlight, Process — for case study / services pages)
   work/                   # ProjectCard, ProjectGrid, WorkFilters, CaseStudyHero,
-                          #   FactsRow, Gallery, NextProject
-  motion/                 # Reveal, SplitLineReveal, ViewCursor, Marquee, SmoothScroll
+                          #   FactsRow, Gallery, NextProjects
+  about/                  # /about sections: AboutHero, PhotoStack, Manifesto, DrawnTo, Specimens,
+                          #   WorkStrip, ExperienceTimeline, ServiceIndex (DESIGN.md §11.1)
+  motion/                 # ViewCursor, DriftPauseButton, InkInWords (+ later: SplitLineReveal, SmoothScroll)
+                          # Section reveals are the CSS `reveal` utility (no component)
   forms/                  # ContactForm, Field, CheckboxPills
 content/
   site.ts                 # Site info: name, positioning, contact, hero/CTA copy, profile, nav
@@ -141,11 +149,11 @@ public/
 - `CONTENT_SHOW_DRAFTS=false npm run dev` previews exactly what production will show.
 - Every section component handles its **empty state** by returning `null` in production (and `<Placeholder>` in development).
 - Theme switching via `data-theme="night"` on `<Section>`; components only use semantic tokens.
-- Motion wrappers (`<Reveal>`, `<SplitLineReveal>`) must render content visibly without JS and honour reduced motion internally — callers never check it themselves.
+- Motion must render content visibly without JS and honour reduced motion internally — callers never check it themselves. Section reveals use the CSS `reveal` utility (scroll-driven, no JS); drift uses `drift-up/down/left` inside a `[data-drift-root]` with a `<DriftPauseButton>`.
 - Props are typed explicitly; export prop types. File names `PascalCase.tsx` for components, `camelCase.ts` for utilities.
 
 ### Required reusable components (minimum)
-`Container`, `Section`, `Heading`, `Text`, `Eyebrow`, `Button` (with text-roll), `ArrowLink`, `Chip`, `Placeholder`, `Header`, `MobileMenu`, `Footer`, `ProjectCard`, `ProjectGrid`, `ServiceCard`, `TestimonialSlider`, `LogoMarquee`, `CtaBand`, `Reveal`, `ViewCursor`, `ContactForm`.
+`Container`, `Section`, `Heading`, `Text`, `Eyebrow`, `Button` (with text-roll), `ArrowLink`, `Chip`, `Placeholder`, `Header`, `MobileMenu`, `Footer`, `ProjectCard`, `ProjectGrid`, `TestimonialSlider`, `LogoMarquee`, `CtaBand`, `reveal` (CSS utility), `ViewCursor`, `ContactForm`.
 
 ---
 
@@ -221,10 +229,11 @@ public/
 | 0 | Documentation (DESIGN.md, CLAUDE.md) | ✅ Done |
 | 1 | Scaffold Next.js + TS + Tailwind, tokens in `@theme`, font, `ui/` primitives, Header, Footer, CtaBand | ✅ Done (2026-11-25) |
 | 2 | Content model (`content/`, zod schemas, loaders, placeholder handling) | ✅ Done (2026-11-26) |
-| 3 | Homepage sections (DESIGN.md §17) | — |
-| 4 | `/work` index + case study template | — |
-| 5 | `/services`, `/about`, `/contact` (+ working form), `/privacy`, 404 | — |
-| 6 | Motion pass (DESIGN.md §14.2 list only) | — |
+| 3 | Homepage sections (DESIGN.md §17) | ✅ Done (2026-11-26) |
+| 3b | Homepage v2 polish — six sections, inset hero with drifting work, showcase, services rows, About + experience, CTA → footer, homepage motion (reveals, drift + pause, View cursor, disclosure) | ✅ Done (2026-11-26) — development preview with temporary `draft()` copy; production hides drafts |
+| 4 | `/work` index + case study template | ✅ Done (2026-11-27) — filters via `?category=`; case studies show only verified facts/story |
+| 5 | `/services`, `/about`, `/contact` (+ working form), `/privacy`, 404 | `/about` ✅ (2026-11-26); rest — |
+| 6 | Motion pass for the remaining pages (DESIGN.md §14.2 list only; homepage motion done in 3b) | — |
 | 7 | QA: responsive, a11y audit, Lighthouse, content verification | — |
 | 8 | Launch prep (SEO, OG, sitemap). Deployment **only with approval** | — |
 
@@ -235,16 +244,28 @@ public/
 Original source material lives in `source-material/` (git-ignored, never served). Never edit it; web copies go in `public/images/`.
 
 **Supplied (2026-11-26):** positioning (Brand Identity Designer), About text, 3 services (verbatim), 5 work-experience entries, 1 project ("Drafted": 13 images + animated logo).
+**Supplied (2026-11-27):** 8 more projects — Moraé, MugLife, Wrapster, Forge, ZEST, NeuroEdge, Brickory, Xevon (originals in `source-material/work/`, web copies in `public/images/projects/<slug>/`). All drafts until Maria confirms ownership, role and permission per project.
 
 Still missing — tracked in `content/` as `TODO(content)` (see `/styleguide/content`):
 
-- **Brand:** Maria's own logo/wordmark (SVG), brand colours (else DESIGN.md provisional accent stays), favicon.
-- **Site copy:** hero headline + value statement, services intro, footer line, CTA headline, full name, legal/trading name.
+- **Brand:** Maria's own logo/wordmark (SVG), favicon. Palette **locked** 2026-11-26: black / white + royal blue `#1E35FF` (minimal accent) — see DESIGN.md §2.
+- **Site copy:** hero headline + value statement, "Selected work" headline, services headline, footer line, CTA eyebrow + headline — all currently **temporary `draft()` copy** (dev preview only, listed on `/styleguide/content`); plus full name, legal/trading name.
 - **Drafted project:** client vs. self-initiated (+ permission), year, Maria's role, summary, approach, outcome; confirm categories.
-- **More projects:** at least 2–5 more for the homepage (4–6 featured) — including **any packaging project** (none supplied yet; the packaging spotlight stays hidden until one exists with concept → design → final images).
+- **All 9 projects:** client vs. self-initiated (+ client name), display permission, year (NeuroEdge shows 2025), Maria's role, one-line summary, approach, outcome; confirm categories and the spelling “Moraé”. Packaging spotlight still needs concept → design → final images for one packaging project (Moraé, MugLife, Wrapster or ZEST).
 - **Process:** her real steps (if she has a defined process).
 - **Pricing stance:** prices / "from" / on request / none.
-- **Testimonials:** exact quote, name, role, company, photo (optional), publish permission.
+- **Testimonials:** exact quote, name, role, company, photo (optional), publish permission; star rating only if copied from a review platform (+ the platform name). Four labelled placeholder cards stand in during development.
 - **Clients:** logo SVGs + permission to display.
-- **About:** portrait, tools/software, education/awards (optional), CV PDF (optional). Confirm the SOCH start date ("October 2026" as supplied).
+- **About:** portrait + up to 2 more personal photos (`profile.photos`; labelled temporary panels stand in for them in development), optional short captions, tools/software, education/awards (optional), CV PDF (optional). Confirm the SOCH start date ("October 2026" as supplied).
 - **Contact/legal:** enquiry email, form recipient address, social links, booking link (optional), budget ranges (optional), domain.
+
+---
+
+*Changelog*
+- 2026-11-27 — §5: `NextProject` → `NextProjects` (case study "Next work" now shows three cards; DESIGN.md §8.5).
+- 2026-11-27 — Homepage reverted to v2 at the owner's request; the v4 brand book (`components/home/`) and `gsap` + `lenis` removed.
+- 2026-11-26 — Final palette locked: black / white + royal blue `#1E35FF` (tuned to owner moodboard) as a minimal accent (DESIGN.md §2).
+- 2026-11-26 — `/about` page built (DESIGN.md §11.1): `components/about/`, `InkInWords`; content adds `profile.photos` and `about.{headline, statement, drawnTo}` (exact bio excerpts, enforced by the loaders); shared `getWorkImages()` + `sealText()` helpers.
+- 2026-11-26 — Round 2: accent `#0A7758`; testimonials card marquee with sourced ratings (`rating`, `ratingSource`); compact footer; experience timeline.
+- 2026-11-26 — Brand-studio pass: header, About, Testimonials and footer redesigned (see DESIGN.md changelog); `profile.drawnTo` (exact bio excerpt) added; `SealBadge` primitive.
+- 2026-11-26 — Homepage v2 (phase 3b): `draft()` temporary copy + `<TempVisual>` rules (§3.5–3.6), Instrument Serif accent face (§4), structure/components updated (§5–6), phase table (§10), content list (§11).

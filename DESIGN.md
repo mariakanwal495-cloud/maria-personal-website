@@ -17,12 +17,14 @@
 | Superside principle (observed) | How it translates for Maria |
 |---|---|
 | One huge, quiet headline per section; regular weight, tight leading | Same — large Instrument Sans display type, one idea per section |
-| A single italic accent phrase inside headlines (they use a serif italic) | One word/phrase per headline in **Instrument Sans Italic** — never a second family |
-| Imagery is the colour; UI chrome is calm and near-monochrome | Maria's projects carry the colour; the UI stays warm-neutral |
+| A single italic accent phrase inside headlines (they use a serif italic) | One word/phrase per headline in a **serif italic** (`--font-serif`, currently Instrument Serif — see §1.1) |
+| Imagery is the colour; UI chrome is calm and near-monochrome | Maria's projects carry the colour; the UI stays black and white |
 | Pill-shaped buttons (fully rounded), one primary CTA repeated through the page | Pill buttons; one primary action — **"Start a project"** |
 | Text-roll hover on buttons (label slides up, duplicate slides in) | Same micro-interaction, subtle |
 | Custom "view" cursor over case-study cards (`cursor-none` on large screens) | Same, desktop + fine pointer only |
-| Logo marquee, card stacks, case studies as a tabbed/rotating feature | Logo marquee (only with real logos), project grid, packaging spotlight |
+| Logo marquee, card stacks, case studies as a tabbed/rotating feature | Logo marquee (only with real logos), lead-project showcase, packaging spotlight (case study) |
+| Dark hero with columns of work drifting beside the headline | Inset night hero panel, Maria's work drifting in columns (§6.1) |
+| Long agency homepage (~18 screens) | **Not taken** — Maria's homepage is six sections, ~5–6 screens on desktop (§17) |
 | Wide container (1216px → 1608px on very large screens), 16/32px margins | Same system, tuned below |
 | Light/dark sections alternate for rhythm | Same — paper sections with one or two dark "night" sections |
 | Ease-out-quint motion (`cubic-bezier(.22,1,.36,1)`), 300–500ms | Same easing family and durations |
@@ -30,8 +32,9 @@
 ### What we must NOT take
 
 - ❌ Superside's name, logo, wording, taglines, ™-style phrasing, illustrations, photos or case studies.
-- ❌ Their palette identity (deep pine green `#0A211F` + lime `#D8FF85`). Maria gets her own warm palette (§2).
-- ❌ Their typefaces (Inter Tight / Inter / Instrument Serif). Maria uses **Instrument Sans only**.
+- ❌ Their palette identity (deep pine green `#0A211F` + lime `#D8FF85`). Maria gets her own palette — black, white and royal blue (§2).
+- ❌ Their typefaces Inter Tight / Inter. Maria's main face is **Instrument Sans**.
+- ⚠ **Known conflict (open decision):** the headline accent face is **Instrument Serif**, which Superside also uses. The project owner approved it on 2026-11-26 as part of the homepage plan; it is wired through one token (`--font-serif`) so it can be swapped for another serif italic in one line if a clearer distinction from the reference is wanted.
 - ❌ Agency-scale patterns that don't fit one person: "20+ services" mega-menus, pricing tiers, "Book a demo", team-size claims, enterprise comparison tables, sign-in/app links.
 - ✅ Tone shift: from *"agency at scale"* to *"a senior designer you work with directly."* Personal, confident, warm, uncluttered.
 
@@ -43,6 +46,9 @@
 
 **Instrument Sans** (Google Fonts, variable: `wght 400–700`, `wdth 75–100`, roman + italic).
 Load via `next/font/google` with `display: "swap"`, subsets `latin`, and expose as CSS variable `--font-sans`.
+
+**Accent face — Instrument Serif Italic** (Google Fonts, 400 italic only), token `--font-serif`.
+Used **only** for the single `<em>` accent phrase inside headlines (§1.4) and for decorative glyphs on temporary visuals. Never for body, UI or whole headlines.
 No other typefaces. No icon fonts.
 
 ### 1.2 Weights
@@ -76,7 +82,7 @@ Example clamp: `--text-display-xl: clamp(3rem, 1.24rem + 7.5vw, 8rem);`
 
 ### 1.4 Rules
 
-- **Italic accent:** max **one** italic word/phrase per headline (`<em>` styled with Instrument Sans italic, optionally in the accent colour on display sizes only). Never italicise whole headlines.
+- **Italic accent:** max **one** italic word/phrase per headline (`<em>` set in `--font-serif` italic 400, optionally coloured with the theme's accent text colour — `accent-deep` on paper, `accent-light` on night). Never italicise whole headlines.
 - Headlines ≤ 2–3 lines on desktop. Use `text-wrap: balance` on headings and `text-wrap: pretty` on paragraphs.
 - Body measure: 55–70 characters (`max-w-[62ch]`).
 - Never use all-caps for anything longer than a label/eyebrow.
@@ -87,40 +93,46 @@ Example clamp: `--text-display-xl: clamp(3rem, 1.24rem + 7.5vw, 8rem);`
 
 ## 2. Colour palette & tokens
 
-Warm editorial neutrals + one confident accent. **The accent is provisional** — if Maria supplies brand colours, replace `accent` tokens only; everything else stays.
+> 🔒 **LOCKED — final palette (confirmed by the project owner, 2026-11-26).** Black, white and royal blue (reference: owner-supplied moodboard — vivid royal blue on black/white with bold sans + serif-italic type). Do not add, remove or retune colours without the owner's explicit approval (and a changelog line).
+
+**Black and white are the primary colours** — they carry every surface, text, button and border. **Royal blue `#1E35FF` is a minimal accent**: a vivid royal blue, used only in small areas (§2.4) — it pops *because* there is so little of it. Shades below are tints of these three for hierarchy, not new colours.
 
 ### 2.1 Palette
 
 | Token | Hex | Role |
 |---|---|---|
-| `paper` | `#F6F3EE` | Default page background |
-| `paper-50` | `#FBFAF7` | Raised surfaces (cards, form fields) |
-| `paper-200` | `#ECE7DF` | Image placeholders, subtle panels |
-| `line` | `#DCD6CB` | Hairlines, borders, dividers (decorative only) |
-| `ink` | `#151413` | Primary text, primary button, dark icons |
-| `ink-700` | `#3B3935` | Secondary text |
-| `ink-500` | `#66625B` | Muted text, meta, captions |
-| `night` | `#1C1B19` | Dark section background (spotlight, CTA band, footer) |
-| `night-line` | `#34322E` | Borders on dark |
-| `accent` | `#E4572E` | Provisional accent (warm vermilion): highlights, italic accent on display type, hover states, focus ring on dark |
-| `accent-deep` | `#B8401F` | Accent used as **text on paper** at small sizes |
-| `success` | `#2F7D4F` | Form success |
-| `error` | `#B42318` | Form errors |
+| `paper` | `#FAFAFA` | **White** — default page background |
+| `paper-50` | `#FFFFFF` | Pure white — raised surfaces (cards, form fields) |
+| `paper-200` | `#EFEFEF` | Image placeholders, subtle panels |
+| `line` | `#E4E4E4` | Hairlines, borders, dividers (decorative only) |
+| `ink` | `#0A0A0A` | **Black** — primary text, primary button, dark icons |
+| `ink-700` | `#3A3A3A` | Secondary text |
+| `ink-500` | `#666666` | Muted text, meta, captions |
+| `night` | `#0F0F0F` | **Black** section background (hero panel, services, CTA band, footer) |
+| `night-surface` | `#1A1A1A` | Raised surfaces on black |
+| `night-line` | `#2A2A2A` | Borders on black |
+| `night-muted` | `#9A9A9A` | Muted text on black |
+| `accent` | `#1E35FF` | **Royal blue** — the main "Start a project" button (hero + closing CTA), small marks: wordmark seal + full stop, "Now" tag, current timeline dot, active service bar, service glyph forms, scroll underline, text selection |
+| `accent-deep` | `#1E35FF` | Royal blue as **text on white** (italic headline accent) — same value as `accent` |
+| `accent-light` | `#8A96FF` | Royal blue as **text on black** (italic headline accent, focus ring on dark) |
+| `success` | `#2F7D4F` | Form success (functional only) |
+| `error` | `#B42318` | Form errors (functional only) |
 
 ### 2.2 Verified contrast (WCAG 2.2)
 
 | Pair | Ratio | Allowed use |
 |---|---|---|
-| `ink` on `paper` | 16.6 : 1 | Everything |
-| `ink-700` on `paper` | 10.4 : 1 | Everything |
+| `ink` on `paper` | 19.0 : 1 | Everything |
+| `ink-700` on `paper` | 10.9 : 1 | Everything |
 | `ink-500` on `paper` | 5.5 : 1 | Body/meta text (AA) |
-| `ink-500` on `paper-200` | 4.9 : 1 | Meta text (AA) |
-| `paper` on `night` | 15.6 : 1 | Everything |
-| `accent` on `paper` | 3.3 : 1 | **Large text only (≥ 24px)** and non-text UI |
-| `accent-deep` on `paper` | 5.0 : 1 | Small accent text/links |
-| `ink` on `accent` | 5.0 : 1 | Text on accent backgrounds |
-| `accent` on `night` | 4.7 : 1 | Text/links on dark |
-| `line` on `paper` | 1.3 : 1 | Decorative only — never the only boundary of an input |
+| `ink-500` on `paper-200` | 5.0 : 1 | Meta text (AA) |
+| `paper` on `night` | 18.4 : 1 | Everything |
+| `night-muted` on `night` | 6.8 : 1 | Muted text on black (AA) |
+| `accent` on `paper` | 6.7 : 1 | Accent text and marks (AA) |
+| `white` / `paper` on `accent` | 7.0 / 6.7 : 1 | Button text and labels on blue — **never `ink` on accent (2.8:1)** |
+| `accent-light` on `night` | 7.2 : 1 | Accent text/focus on black |
+| `accent` on `night` | 2.75 : 1 | Fills/marks only (button, dots) — **never blue text on black**; use `accent-light` |
+| `line` on `paper` | 1.2 : 1 | Decorative only — never the only boundary of an input |
 
 ### 2.3 Semantic tokens (implement as CSS variables, mapped into Tailwind `@theme`)
 
@@ -132,8 +144,8 @@ Warm editorial neutrals + one confident accent. **The accent is provisional** �
   --color-btn-primary-bg: var(--ink);   --color-btn-primary-fg: var(--paper);
 }
 [data-theme="night"] {               /* applied per section, not site-wide */
-  --color-bg: var(--night);          --color-surface: #252421;
-  --color-fg: var(--paper);          --color-fg-muted: #A9A398;
+  --color-bg: var(--night);          --color-surface: var(--night-surface);
+  --color-fg: var(--paper);          --color-fg-muted: var(--night-muted);
   --color-border: var(--night-line);
   --color-btn-primary-bg: var(--paper); --color-btn-primary-fg: var(--ink);
 }
@@ -144,9 +156,11 @@ No site-wide dark mode toggle in v1 (the portfolio is art-directed); respect thi
 
 ### 2.4 Colour rules
 
-- UI stays neutral; **Maria's work provides the colour.**
-- Accent appears at most ~5% of any viewport: italic accent word, small markers, hover underline, active filter.
+- UI is **black and white**; **Maria's work provides the colour.**
+- **Royal blue is minimal — at most ~3% of any viewport.** Allowed: the main "Start a project" button in the hero and closing CTA (max one blue button per viewport), the italic accent phrase in headlines, the wordmark seal + full stop, the "Now" tag and current timeline dot, the active service bar, service glyph forms, the scroll-drawn underline, text selection, focus ring on black.
+- **Never royal blue for:** other buttons (header CTA, secondary, card/service CTAs), the active nav item, large fills/panels/section backgrounds (no blue sections, even though the moodboard has one), cards, avatars, star ratings, icon discs, body text or long links. Those use black/white (`fg` / `canvas`).
 - No gradients on UI. No coloured shadows. No glassmorphism.
+  - Exception: a transparent→opaque **mask** may fade the edges of drifting image tracks (`drift-mask-x/y`). It is a mask on imagery, never a coloured gradient.
 
 ---
 
@@ -158,8 +172,9 @@ Base unit **4px**. Allowed steps: `4, 8, 12, 16, 20, 24, 32, 40, 48, 64, 80, 96,
 
 | Token | Mobile | Tablet | Desktop | Use |
 |---|---|---|---|---|
+| `section-y-sm` | 64px | 80px | 96px | Compact sections — closing CTA band, About teaser, testimonials |
 | `section-y` | 80px | 112px | 160px | Vertical padding of standard sections |
-| `section-y-lg` | 96px | 144px | 200px | Hero / CTA band / spotlight |
+| `section-y-lg` | 96px | 144px | 200px | Hero / spotlight |
 | `stack-lg` | 40px | 48px | 64px | Heading → content |
 | `stack-md` | 24px | 28px | 32px | Between blocks |
 | `stack-sm` | 12px | 14px | 16px | Title → meta |
@@ -196,15 +211,20 @@ Flat by default. Only: `shadow-hover: 0 20px 40px -24px rgb(21 20 19 / 0.25)` on
 
 ## 4. Header & navigation
 
-**Structure (desktop):** `[Wordmark]` ··· `Work` `Services` `About` ··· `[Start a project →]` (primary pill).
-**Structure (mobile):** `[Wordmark]` ··· `[Start a project]` (compact pill) `[☰]`.
+**Structure (desktop):** `[(M) Maria.]` ······ `( Work⁰¹  Services⁰²  About⁰³ )` ······ `[Start a project →]`.
+**Structure (mobile):** `[(M) Maria.]` ··· `[Start a project]` (compact pill) `[●☰]`.
 
-- Position: `sticky top-0`, height per §3.2, background `paper` at 85% opacity + `backdrop-blur(12px)` **only after scroll > 8px**; transparent at top (with 1px `line` border appearing on scroll).
+- **Three free-standing parts (v3, 2026-11-26)** — no full-width bar: on `lg+` a `1fr auto 1fr` grid with the wordmark left, the **nav island** centred, the CTA right. Below `lg`: wordmark ··· compact CTA + a 44px `night` menu circle. The header row keeps `--header-h` (64 / 80px).
+- **Nav island:** a compact `night` pill (4px inner padding, `night-line` hairline, `shadow-hover`) around the links only. Links 44px tall, 20px side padding, `fg-soft` → `fg` on hover, each followed by a small raised index ("01", 11px, 60% opacity, decorative). The current page is filled `fg` (white pill) with `canvas` (black) text (+ `aria-current`).
+- **Gliding highlight:** a `night-line` pill behind the links follows the hovered / keyboard-focused link (translateX + width, 300ms ease-out-quint), fades in place on first hover and out on leave. Rests nowhere — the active link carries its own fill.
+- **Scrolled state:** after 8px of scroll the wordmark gains its own `surface` 90% chip (+ `shadow-hover`) so it stays legible over any section; the island and CTA are already solid.
+- Mobile menu links are prefixed with the same index in `accent-text`.
+
+- Position: `sticky top-0`, height per §3.2 (the pill floats inside it — see above).
 - **Hide on scroll down, reveal on scroll up** (translateY, 300ms, ease-out-quint). Never hide while the mobile menu is open or when focus is inside the header.
-- Nav links: `label`-adjacent style — 15px, weight 500, `ink`; hover = underline drawn left→right (1px, accent) via `background-size` transition (as on reference: `bg-size-[0_1px]` → `100%_1px`).
-- Active page: underline persistent + `aria-current="page"`.
+- Nav links: 15px, weight 500 (see nav island above). Footer links keep the drawn underline.
 - **Mobile menu:** full-screen `night` overlay; links at `h1` size, stagger-in 40ms each; email + socials at bottom; close button top-right; focus trap; `Esc` closes; body scroll locked.
-- Wordmark: Maria's logo SVG if supplied — otherwise her name set in Instrument Sans 500, `-0.02em` (placeholder until confirmed).
+- Wordmark: Maria's logo SVG if supplied — otherwise a **typographic placeholder**: a 32px `accent` seal with her initial in the serif italic (`paper`), then her name in Instrument Sans 500, `-0.03em`, with an `accent` full stop ("Maria."). The seal tilts −12° on hover. Replace entirely when her logo arrives.
 - Skip link: "Skip to content" as first focusable element.
 
 ---
@@ -218,7 +238,8 @@ Flat by default. Only: `shadow-hover: 0 20px 40px -24px rgb(21 20 19 / 0.25)` on
 | `primary` | `ink` bg, `paper` text, pill, 600 weight | "Start a project" — one per viewport ideally |
 | `secondary` | transparent, 1.5px `ink` border, `ink` text, pill | "View work", "Explore services" |
 | `ghost/link` | text + arrow `→`, underline on hover | "View all work →", "Read case study →" |
-| `on-night` | primary/secondary with inverted tokens via `data-theme` | Dark sections |
+| `on-night` | primary/secondary with inverted tokens via `data-theme` (white button, black text) | Dark sections |
+| `accent` | `accent` bg, white text (7.0:1), pill; hover → theme `btn` (white on black / black on white) | The main "Start a project" in the **hero and closing CTA band only** — the only blue buttons (§2.4) |
 
 ### 5.2 Sizes
 
@@ -235,7 +256,7 @@ Minimum touch target 44 × 44px always.
 - **Text-roll hover:** label is rendered twice (second copy `aria-hidden`); on hover the first slides up `-100%` and the second slides in from `100%` — 400ms, ease-out-quint. Arrow icon nudges `translateX(4px)`.
 - Primary hover: background shifts to `ink-700`. Secondary hover: fills `ink`, text `paper`.
 - Active: `scale(0.98)`, 100ms.
-- Focus-visible: 2px outline `ink` (on paper) / `accent` (on night), 3px offset, pill radius.
+- Focus-visible: 2px outline `ink` (on paper) / `accent-light` (on night), 3px offset, pill radius.
 - Disabled: 40% opacity, no hover motion, `aria-disabled`.
 
 ---
@@ -245,27 +266,25 @@ Minimum touch target 44 × 44px always.
 ### 6.1 Layout (homepage)
 
 ```
-┌───────────────────────────────────────────────────────────────┐
-│ label: CREATIVE · GRAPHIC · PACKAGING DESIGNER                │
-│                                                               │
-│ [Positioning headline — display-xl, 2–3 lines,                │
-│  one <em>italic accent</em> phrase]                           │
-│                                                               │
-│ [One-sentence value statement — lead, max 52ch]               │
-│ [Start a project →]  (View work)                              │
-│                                                               │
-│ ┌──────┐ ┌──────────┐ ┌──────┐ ┌──────────┐ ┌──────┐          │
-│ │ img  │ │ img/video│ │ img  │ │ pack shot│ │ img  │  →drift  │
-│ └──────┘ └──────────┘ └──────┘ └──────────┘ └──────┘          │
-└───────────────────────────────────────────────────────────────┘
+ ┌─ inset night panel (radius-lg, 8px / 12px from the viewport edge) ────────────┐
+ │ label: MARIA — BRAND IDENTITY DESIGNER            ┌────┐ ┌────┐ ┌────┐        │
+ │                                                   │img │ │img │ │img │  ↑ ↓   │
+ │ [Positioning headline — display, 3–4 lines,       │    │ │    │ │    │ drift  │
+ │  one serif-italic accent phrase in accent colour] └────┘ └────┘ └────┘        │
+ │ [One-sentence value statement — lead, max 38ch]   ┌────┐ ┌────┐ ┌────┐        │
+ │ [Start a project →] (blue)     (View work)         │img │ │img │ │img │   (❚❚) │
+ └───────────────────────────────────────────────────────────────────────────────┘
 ```
 
-- Text block left-aligned on the 12-col grid, spanning cols 1–10. Generous top padding (`section-y-lg` minus header).
-- **Image strip** (Superside's hero collage, scaled for one person): 5–7 real project images, mixed aspect ratios (4:5, 1:1, 3:2), equal height (`clamp(220px, 32vw, 460px)`), `radius-md`, 16–24px gaps. Full-bleed (breaks container).
-- Strip motion: slow continuous horizontal drift (60s loop, CSS `transform`), pauses on hover and on focus; **static** with `prefers-reduced-motion`. Each image links to its case study.
-- On mobile: strip becomes a native horizontal scroll (`scroll-snap-type: x mandatory`), no auto-drift.
-- Above-the-fold images use `priority` / `fetchpriority="high"` for the first two only.
-- The headline must be readable without images (no text over images in the hero).
+- **Panel:** `data-theme="night"`, inset from the viewport by `--hero-inset` (8px mobile, 12px ≥ md), `radius-lg`, height `min(100svh − header − 16px, 960px)` on ≥ `lg` **only when the image wall is shown** (text-only hero hugs its content). Text inside stays aligned with the header wordmark.
+- **Text column:** cols 1–7 (`lg`) / 1–6 (`xl`); headline at `display` size (the column is half-width), max 15ch; entrance = 24px rise + fade, 700ms, 80ms stagger (eyebrow → h1 → lead → buttons).
+- **Main CTA** uses the `accent` (royal blue) button; secondary "View work" only when visible work exists.
+- **Image wall (≥ `lg`):** right 44% (`xl`: 46%) of the panel, bleeding off its top/bottom edges; **2 columns at `lg`, 3 at `xl`**, alternating up/down drift (70s loop), tiles `radius-md` with mixed ratios 4:5 / 1:1 / 3:4, top/bottom edges masked. Images come from visible projects' `heroImages` (crops that survive a tall frame — no text-heavy slides); each column repeats images until it can loop seamlessly.
+- **Image row (< `lg`):** one row below the text, 192px (mobile) / 256px (tablet) tall, drifting left (60s loop), side edges masked.
+- Tiles are not links (no dozens of tab stops in the hero); the duplicate half of each track is `aria-hidden` with empty alt. The wall is a labelled group.
+- Motion pauses on hover (fine pointers), on keyboard focus inside the panel, and via a **pause/play button** (bottom-right, `aria-pressed`) — WCAG 2.2.2. With reduced motion the tracks are static and the button is hidden.
+- First image of the first two columns loads eagerly with high priority; the rest lazy.
+- The headline is never placed over images.
 
 ### 6.2 Inner-page hero
 
@@ -288,21 +307,25 @@ Minimum touch target 44 × 44px always.
 
 ## 8. Portfolio / project cards
 
-### 8.1 Homepage "Selected work" — editorial asymmetric grid
+### 8.1 Homepage "Selected work" — lead-project showcase
 
 ```
-desktop (12 cols)
-┌────────────────────────── 7 ─┐ ┌──────────── 5 ─┐
-│        Project A (16:10)     │ │ Project B (4:5) │
-└──────────────────────────────┘ │                 │
- Client — Project · CATEGORY     └─────────────────┘
-┌──────────── 5 ─┐ ┌────────────────────────── 7 ─┐
-│ Project C (4:5) │ │        Project D (16:10)     │
-└─────────────────┘ └──────────────────────────────┘
+label: SELECTED WORK  ─────────────────────────────────────────────────
+[h2 headline, one accent]                                (View all work)
+┌──────────────────────────── 8 ─┐ ┌──────────── 4 ─┐
+│      Cover (16:10)             │ │ Detail image 1  │
+│                                │ ├─────────────────┤
+│                                │ │ Detail image 2  │
+└────────────────────────────────┘ └─────────────────┘
+Project name (h2 size)                          View case study →
+Client · Logo · Brand Identity (small, muted)
+[further featured projects: 2-up cards, 4:3]
 ```
 
-- 4–6 featured projects; rows alternate 7/5 → 5/7. Vertical offset of the narrow card (`mt-24`) for rhythm on ≥ `lg`.
-- Tablet: 2 equal columns. Mobile: single column, all `4:5` or `1:1`.
+- Works from **one** project upwards: the lead (first featured) project is a bento of its cover + two `showcase` images (fallback: card image, then gallery). Further featured projects follow as a 2-column card grid (1 column on mobile).
+- One link per showcase: the title, stretched over the whole block (`after:inset-0`), so there are no nested interactive elements. "View case study →" is a visual cue only (`aria-hidden`).
+- Mobile/tablet: cover full width, the two details side by side (4:3) below.
+- The v1 7/5 asymmetric grid is retired from the homepage; `/work` keeps its uniform grid (§8.4).
 
 ### 8.2 Card anatomy
 
@@ -326,11 +349,19 @@ Client · Packaging Design  (small, ink-500)
 
 ### 8.4 Work index (`/work`)
 
+**v3 (2026-11-27, owner: header and staggered cards took too much space):** compact canvas header — "Selected work" eyebrow, `Work` at `display` with the count `(NN)` as a `label`, hairline below; no night panel and no typographic project index. Filter chips, then a **uniform grid: 3 cols lg / 2 md / 1 mobile**, no stagger. `WorkCard` keeps its hover exactly (key-colour flood, image scale 0.92, rising arrow disc); title drops to `h4`. Supersedes the v2 header and stagger below.
+
+**v2 (2026-11-27, owner: "make it eye-catching"):** inset night header (like the homepage hero) with "Selected work (NN)", `Work` at `display-xl`, and a **typographic project index** — every project name at `h2` with its number, separated by `/`, each a link that turns the project's key colour (§8.6) and nudges 4px on hover. Below: filter chips with counts, then a **staggered two-column grid** (right column offset 128 / 192px on md / lg; one column on mobile) of `WorkCard`s — 4:5 image in a frame that floods with the project's key colour on hover while the image scales to 0.92, plus a rising arrow disc; number · title (`h3`) · year, then client · disciplines. Supersedes the uniform 3-column grid below.
+
 - Filter chips (pills): `All · Logo · Brand Identity · Packaging` (only categories with projects are shown) — `aria-pressed`, filtered via URL search param (`?category=packaging`) so filters are shareable.
 - Uniform grid: 3 cols desktop / 2 tablet / 1 mobile, `4:5` images, 32px gap.
 - Layout animation on filter change (opacity/translate, 300ms); instant with reduced motion.
 
 ### 8.5 Case study template (`/work/[slug]`)
+
+**v3 (2026-11-27, owner request):** step 5 "Next project" panel replaced by **Next work** — `h2` "Next work" + "View all work →" over a hairline, then the next three projects (wrapping) as `WorkCard`s (§8.4, same hover) in 3 cols md+ / stacked on mobile; card titles `h3`.
+
+**v2 (2026-11-27):** 1) inset hero panel flooded with the project's key colour (§8.6): "← All work" · "Case study", name at `display-xl`, summary, facts row (verified only) — the cover image rises out of its lower edge (negative margin, `shadow-hover`). 2) **Highlights:** the project's `heroImages` stills in a swipeable scroll-snap row at one height (62 / 70svh, max 34 / 40rem), bleeding off the right edge. 3) Story: "The brief" at statement size (`h4` → `h3`), Approach / Outcome at `lead`; labels carry a dot in the key colour. 4) "The full identity" gallery with a piece count. 5) **Next project:** inset panel in the *next* project's colour — name at `display`, card image 4:3, arrow disc turns on hover. 6) CTA band. Steps below remain the content order.
 
 1. Eyebrow (category) → `h1` project name → `lead` one-line summary
 2. Full-bleed cover image
@@ -341,34 +372,39 @@ Client · Packaging Design  (small, ink-500)
 7. Related testimonial (if one exists for this client)
 8. Next project (large card, full-width) → CTA band
 
+### 8.6 Project key colours
+
+Each project may set `brand: { color, ink }` — one hex taken from **that project's own palette** in Maria's material (content, not a site token), and the ink (`light` = paper, `dark` = ink) chosen so text passes ≥ 4.5:1 on it. Used only on `/work` and case studies: hero/next-project panels, card hover floods, label dots, index hovers. The site's own palette (§2) is unchanged everywhere else. Without a key colour, panels fall back to `night`.
+
 ---
 
 ## 9. Services section
 
-Adapted from Superside's services area + Dzinr's clear service system — scaled down to three pillars that match Maria's positioning.
+Night section (paper when Selected work is hidden). **v4 (2026-11-26, rebuilt from scratch — owner feedback: v3 tabs + one tall card felt long and empty):** a compact header and **three service cards in one row** — short, scannable, interactive.
 
 ```
-label: SERVICES
-h2: [Section headline — to be written/approved]
+SERVICES (03)
+[Headline, one serif-italic accent — h2 size]
 
-┌──────────────────┐ ┌──────────────────┐ ┌──────────────────┐
-│ 01               │ │ 02               │ │ 03               │
-│ Logo Design      │ │ Brand Identity   │ │ Packaging Design │
-│ [description]    │ │ [description]    │ │ [description]    │
-│ — [sub-service]  │ │ — [sub-service]  │ │ — [sub-service]  │
-│ — [sub-service]  │ │ — [sub-service]  │ │ — [sub-service]  │
-│ [Related work →] │ │ [Related work →] │ │ [Related work →] │
-└──────────────────┘ └──────────────────┘ └──────────────────┘
+┌─────────────────┐ ┌─────────────────┐ ┌─────────────────┐
+│ [glyph/work]01/03│ │ [glyph/work]02/03│ │ [glyph/work]03/03│
+│ Logo Design (h4) │ │ Brand Identity…  │ │ Packaging Design │
+│ First sentence   │ │ First sentence   │ │ First sentence   │
+│ (pill)(pill)     │ │ (pill)(pill)(…)  │ │ (pill)(pill)     │
+│ ─────────────────│ │ ─────────────────│ │ ─────────────────│
+│ Start a project ↗│ │ Start a project ↗│ │ Start a project ↗│
+└─────────────────┘ └─────────────────┘ └─────────────────┘
 ```
 
-- Cards: `surface` bg, `radius-lg`, 1px `border`, padding 32px (desktop) / 24px (mobile), equal height.
-- Number in `label` style; title `h3`; sub-services as a list with hairline separators.
-- Hover (desktop): border → `ink`, a small thumbnail from that category fades/rises in at the card's top-right (only if a real image exists).
-- Mobile: stacked cards (not an accordion on the homepage — content must remain visible; accordion only on `/services` detail lists if long).
-- Sub-services must come from Maria's confirmed list — until then render placeholders in dev only.
+- **Grid (≥ `lg`):** 3 equal columns, `gutter` gap, equal-height cards. **Below `lg`:** a swipeable snap row (cards 85% / 60% wide at `sm`), bleeding to the page edge, scrollbar hidden — the section stays one card tall on mobile.
+- **Card:** `surface`, `border`, `radius-lg`. Top: 2:1 tile — real work from a visible project in that category if one exists (decorative, `alt=""`), else the **service glyph** (abstract line illustration; never imitates client work) — with a `01 / 03` pill. Body: title (`h4`), the **first sentence** of Maria's copy verbatim (`small`, `fg-soft`; full copy lives on `/services`), then **"what's included" pills** — `fg` fill, `canvas` text, 13px/500, slightly tilted (±1–3°, deterministic) like a tossed pile. Footer (hairline): "Start a project" (stretched link — the whole card links to `/contact?service=<id>`), optional "Related work" (raised above the stretched link), and a 40px arrow disc.
+- Sub-service pills come from `subServices` (Logo and Packaging lists are split from Maria's own "This can include / includes…" sentences — her words, listed).
+- **Interaction (pointer devices only, all transform/opacity/colour):** hovering a card dims its siblings to 55% opacity; the hovered card's pills straighten to 0° (40ms stagger), the tile scales 1.04 (700ms), the arrow disc fills `fg` and its arrow turns from ↗ to →, the border strengthens. Nothing is hover-only: the content and link are the same without hover. Focus shows the ring on the whole card.
+- No blue fills in this section beyond the glyph marks (§2.4).
 
 ### 9.1 Packaging spotlight (signature section)
 
+**Moved off the homepage (2026-11-26)** — it will live on the packaging case study / `/services` (Phases 4–5), keeping the homepage short.
 Dark (`data-theme="night"`) section dedicated to one real packaging project.
 
 - Desktop ≥ `lg`: section pins for ~200vh; three frames cross-fade/slide: **Concept → Design/dieline → Final product**, with a progress indicator (`01 / 03`) and short caption per frame.
@@ -378,36 +414,63 @@ Dark (`data-theme="night"`) section dedicated to one real packaging project.
 
 ### 9.2 Process
 
-Four (or Maria's actual number of) steps in a row: `label` number, `h4` title, one-line description. Thin top border per column. Mobile: vertical list. Static — no animation beyond standard reveal.
+**On `/services`, not the homepage (2026-11-26).** Four (or Maria's actual number of) steps in a row: `label` number, `h4` title, one-line description. Thin top border per column. Mobile: vertical list. Static — no animation beyond standard reveal.
 
 ---
 
 ## 10. Testimonials
 
-Superside uses customer-story cards; for one designer, a single, large, calm quote works better.
+**v3 (2026-11-26, owner: "boring, design from scratch"):** a people list beside a black quote card. Black/white only — no accent on avatars, stars, cards or discs (§2.4).
 
 ```
-label: KIND WORDS
-“[Real quote — quote style, max ~40 words shown]”
-
-(avatar 48px)  [Name]
-               [Role], [Company]              (←)  02 / 05  (→)
+───────────────── (hairline)      ┌ night card, radius-lg ───────────────────┐
+IN CLIENTS’ WORDS (04)            │ “ (serif glyph)          01 / 04  (←)(→) │
+                                  │ ━━━━━━ ────── ────── ──────  (progress)  │
+┌────────────────────────────┐    │                                          │
+│(CN) Client name 1        → │    │ Exact quote, `h3` size, max 34ch         │
+│     Role, Company          │    │                                          │
+└────────────────────────────┘    │ ──────────────────────────────────────── │
+ (CN) Client name 2 …             │ (CN) Name / Role, Co.     ★★★★★ on Upwork │
+ (CN) Client name 3 …             └──────────────────────────────────────────┘
 ```
 
-- One quote visible at a time; manual prev/next buttons (`aria-label`s), counter, swipe on touch. **No autoplay.**
-- Live region: `aria-live="polite"` on the quote container.
-- Transition: cross-fade + 12px rise, 400ms; instant with reduced motion.
-- If only 1–2 testimonials exist → static layout (no carousel controls); if 3+ on desktop, optional 2-up grid instead.
-- Avatar optional (only with permission). Company logo optional.
+- Section `spacing="compact"`. Grid ≥ `lg`: heading + people list 4 cols · card 8 cols. Below `lg`: heading, then the card alone (prev/next inside it).
+- **People list = WAI-ARIA tabs** (desktop): `radius-lg` rows, 40px avatar (photo with permission, else initials in a hairline circle), name 600 + role/company; active row filled `fg` with `canvas` text and a visible arrow; inactive `border` → `fg-muted` on hover. Arrows / Home / End move between people. Hidden with one quote.
+- **Card:** `night`, padding 24 / 40 / 48px. Top row: an oversized serif-italic “ glyph (decorative, `fg-muted`) left; `01 / 04` counter (`aria-live="polite"`) + 44px prev/next pills right (hover fills `fg`). Under it, **progress segments** — one 2px hairline per quote, filled up to the current one (scaleX, 500ms).
+- **Quote:** `h3` size, weight 400, max 34ch, no inline quote marks (the glyph carries them). Caption under a hairline: 48px avatar, name 600, role/company `fg-muted`; rating right.
+- **Slides** share one grid cell (height = longest quote, no CLS); inactive `invisible`; change = opacity + 12px rise, 500ms. Without JS the first quote shows.
+- **Stars only when sourced:** a `rating` (1–5) copied from a review platform **and** its `ratingSource` ("on Upwork"). A rating without a source blocks publishing. Never estimated.
 - **Never** write, paraphrase or "improve" quotes. Exact text only, with permission confirmed.
-
----
 
 ## 11. Trust elements
 
 - **Client logo marquee** (only real clients with permission): logos monochrome (`ink-500` → `ink` on hover), height 28–36px, gap 64px, 40s linear loop, duplicated track with `aria-hidden` on the duplicate, pause on hover/focus, static wrapped row with reduced motion. Label: "Selected clients" (or Maria's preferred wording).
-- **About teaser:** portrait (4:5, `radius-md`) + short intro + link. Experience numbers shown only if verified.
+- **About teaser — "brand-guidelines page" (v2, 2026-11-26):**
+  - **No visible label or top hairline** (owner, 2026-11-27) — the `h2` "About me" is `sr-only`. Section uses `spacing="compact"`.
+  - Portrait (4:5, cols 1–5) with a **rotating seal badge** overlapping its bottom-right corner: `fg` (black) disc, ring text = Maria's role + the service labels not already in it (verified words only), serif-italic ✦ centre, one turn per 24s, static with reduced motion. Decorative (`aria-hidden`).
+  - Her intro, unchanged, split only typographically: the first sentence at `h2` size, the rest as `lead`.
+  - **Profile card (`ProfileSpecs`, v2 2026-11-26):** a small bento in one `<dl>` — (1) **Discipline**: `night` tile, `radius-lg`, role in `h4`, a 36px `accent` ✦ disc (turns 90° on hover) and a faint corner ring; (2) **Services**: `surface` + `border` tile, count top-right, verbatim service titles as hairline rows with a 2-digit index (index → `accent-text` + title nudge 4px on hover); (3) full-width `paper-200` tile — **Drawn to** (exact bio excerpt, `profile.drawnTo`) with a decorative specimen: sans/serif-italic "Aa" chip + three overlapping swatches (ink · accent · white) that fan apart on hover. Stacks to one column below `sm`.
+  - **Experience timeline (compact):** oldest → newest, evenly spaced (not to scale) — a hairline with a dot per role (current role: `accent` dot with a soft ring + "Now" tag), then dates (`small`, muted), company (`body`, 500) and role (`small`, muted). One row of five on ≥ `lg`; a swipeable snap row below.
+  - Experience numbers (years, counts) shown only if verified.
 - No fake counters, no star ratings unless sourced.
+
+### 11.1 About page (`/about`, 2026-11-26)
+
+A brand-guidelines document about Maria, in her own words. Numbered sections (`01`–`04` eyebrows) like a guidelines index.
+
+| # | Section | Theme | Content / shown when |
+|---|---|---|---|
+| — | **Hero** | paper | "About" → h1 = the first sentence of her bio (`about.headline`, `h1` size, one accent) → the rest of that paragraph (`lead`) → Start a project (+ View work if work is visible, + Download CV if supplied). No profile card here (removed 2026-11-27). Right (cols 8–12): **photo stack** |
+| 01 | **On branding** | night | Her second paragraph (`about.statement`): first sentence at `display`, the rest at `h3` offset to cols 6–12. **Word ink-in** on scroll |
+| 02 | **Drawn to** | paper | Her third paragraph (`h4` → `h3` on `lg`) with the three phrases (`about.drawnTo`) underlined as it scrolls in, then three **specimen cards** (type · colour · detail) |
+| — | **Selected work strip** | paper | Drifting row of visible work (same drift + pause button as the hero row); hidden without visible work |
+| 03 | **Experience** | night | Sticky title + career span (derived from verified dates) + tools; vertical timeline of every role with verbatim descriptions; **progress line** fills on scroll |
+| 04 | **What I do** | paper | Three service rows (number · title at `h3` · first sentence of her description) linking to `/services#<id>` |
+| — | In clients’ words, closing CTA | as §10, §12.1 | Only with real testimonials / approved CTA copy |
+
+- **Photo stack:** up to 3 photos (portrait + `profile.photos`) as "Fig. 01–03" cards — `surface` frame, `radius-lg`, 8px padding, 4:5 image, label caption (`Fig. 0n` + optional caption from Maria). Fanned pile (rotations −8° to +7°); the portrait is the front card carrying the seal badge. Layout adapts to 1 / 2 / 3 photos. Real photos with alt text only in production; labelled temporary panels in development.
+- **Specimens** are decorative drawings in the site's own tokens (sans vs. serif-italic "Aa", palette swatches, a construction grid around ✦) — never images presented as work. The serif here counts as a decorative glyph (§1.1).
+- All About copy is an **exact excerpt** of her bio; the loaders fail the build if `about.*` or `profile.drawnTo` drift from it.
 
 ---
 
@@ -416,15 +479,17 @@ label: KIND WORDS
 ### 12.1 Final CTA band (every page)
 
 ```
-data-theme="night" (or accent variant)
-label: HAVE A PROJECT IN MIND?
-display-xl: [CTA headline with one <em>italic</em> word]
-[Start a project →]   [hello@… email as link]
+data-theme="night"
+[label: HAVE A PROJECT IN MIND?]                 [Start a project →]
+h1: [CTA headline with one <em>italic</em> word]  hello@… [copy]
+─────────────────────────────────────────────────────────────────
+I CAN HELP WITH          (Logo Design ↗) (Brand Identity ↗) (Packaging ↗)
 ```
 
-- Centered or left-aligned (pick one site-wide: **left-aligned** to match hero).
-- `section-y-lg` padding. Headline reveal animation (§14).
-- Email shown as text link with copy-to-clipboard button (toast: "Email copied").
+- Compact split layout, **left-aligned**: headline `h1` size (max 72px, `max-w-[18ch]`) in 7 cols; actions right-aligned in 5 cols, bottom-aligned with the headline. Stacks on mobile/tablet.
+- Service shortcut pills under a hairline link to `/contact?service=<id>` (verified service titles only).
+- `section-y-sm` top padding; on night the bottom padding is `stack-lg` and the night footer continues directly beneath, separated by a hairline — one closing block. Main CTA uses the `accent` (royal blue) button. Reveal animation (§14).
+- Email shown as muted text link with copy-to-clipboard button (toast: "Email copied").
 
 ### 12.2 Inline CTAs
 
@@ -444,19 +509,22 @@ Fields: Name*, Email*, Company, Service interest (checkbox pills: Logo / Brand I
 
 ## 13. Footer
 
-`data-theme="night"`.
+`data-theme="night"`, **compact and conventional** (owner request, 2026-11-26; height kept the same on 2026-11-27 — refinements happen inside it, no extra rows).
 
 ```
-[Wordmark]                         Work · Services · About · Contact
-[Short line — Maria's own words]   [LinkedIn] [Behance] [Instagram]…
-[email]  [location/availability]
-─────────────────────────────────────────────────────────────────
-© [year] [Maria's legal/trading name]          Privacy
+(M) Maria.                          EXPLORE      SERVICES                ELSEWHERE
+[Short line — Maria's own words]    Work         Logo Design             Behance ↗
+[email] (copy)          ← lead      Services     Brand Identity Design   Instagram ↗
+(● availability)  14:05 · City      About        Packaging Design        LinkedIn ↗
+                                    Contact
+─────────────────────────────────────────────────────────────────────────────────
+© [year] [name] · Brand Identity Designer                  Privacy   Back to top ↑
 ```
 
-- 4-col desktop → 2-col tablet → stacked mobile.
-- Social links: text labels (not icon-only) or icons with `aria-label`; open in same tab unless external, then `rel="noopener noreferrer"`.
-- Optional oversized wordmark row (display-xl, `night-line` colour) — decorative, `aria-hidden`.
+- Columns: brand 5 · Explore 2 (from col 7) · Services 2 · Elsewhere 2 on ≥ `lg`; brand full width then 2-up columns below.
+- Brand column: email at `lead` with copy button; one status line — availability pill (32px, `accent` dot with soft ring, static) and local time (client clock from `contact.timezone`, `--:--` before mount) · location. Each item only when verified.
+- All links `small` size with the drawn underline; hairline on top (separates it from a night CTA band) and above the legal bar.
+- Social links: text labels with a ↗ arrow that turns → in `accent-text` on hover; external links `rel="noopener noreferrer"` with "(opens in a new tab)".
 
 ---
 
@@ -476,13 +544,22 @@ Fields: Name*, Email*, Company, Service interest (checkbox pills: Logo / Brand I
 
 ### 14.2 Patterns (the complete allowed list)
 
-1. **Section reveal:** elements fade + rise 24px once when 15% in view. Headlines reveal line-by-line (masked `translateY(100%)` → 0), stagger 60ms.
+1. **Section reveal:** elements fade + rise 24px as they enter the viewport. Implemented with CSS scroll-driven animations (`.reveal` → `animation-timeline: view()`, range `entry 0–60%`): zero JavaScript, fully visible where unsupported or with reduced motion. **Hero entrance** is time-based instead: 24px rise + fade, 700ms, 80ms stagger. Line-by-line masked headline reveals are not used yet.
 2. **Button text-roll** (§5.3).
 3. **Nav underline draw** (§4).
 4. **Header hide/reveal** (§4).
 5. **Image hover scale** (§7).
 6. **Custom "View" cursor** on project cards (§8.3).
-7. **Hero image drift** (§6.1) and **logo marquee** (§11).
+7. **Hero image drift** (§6.1 — vertical columns on desktop, horizontal row below `lg`, with a pause button) and **logo marquee** (§11).
+   - Also allowed: **testimonial quote fade** (500ms opacity, §10), **seal badge rotation** (24s, §11), **wordmark seal tilt** (−12°, §4), **nav gliding highlight** (§4 — the one place `width` transitions, on a small absolutely-positioned pill that affects no surrounding layout).
+   - Also allowed: **disclosure fade** — opened `<details>` content fades + rises 12px (400ms), ＋ icon rotates 45°; **service cards** — sibling dim (opacity), pill straighten (rotate, 40ms stagger), tile scale 1.04, arrow disc turn (§9).
+   - About page (§11.1), all transform/opacity (underline: `background-size`), all CSS-only and static with reduced motion / without support:
+     - **Photo stack deal-in** (hero entrance timing, back cards first, portrait last) and **spread** on hover (fine pointers; cards fan out by a few % and degrees, 700ms).
+     - **Word ink-in** (`ink-in`): words of the On-branding statement go from 16% to full opacity as it scrolls through the viewport (scroll-linked; text is never hidden).
+     - **Scroll-drawn underline** (`underline-scroll`) on the three Drawn-to phrases, staggered.
+     - **Timeline progress line** (`progress-fill-y`): accent line scales Y from the top while the experience list passes the viewport centre.
+     - **Specimen hovers:** "Aa" cross-fades sans → serif italic; swatches fan apart; grid circle scales and ✦ turns 90° (500–700ms). **Service-row hover:** title nudge 8px, arrow turns 45°.
+   - Also allowed: **testimonial change** — slide opacity + 12px rise (500ms), progress segment fill (scaleX, 500ms), people-tab arrow slide-in (§10).
 8. **Packaging spotlight pin** (§9.1) — the only scroll-pinned section on the site.
 9. **Page transitions:** 300ms fade (+ 8px rise on enter). No full-screen wipes.
 10. **Smooth scrolling (Lenis):** optional, light (`lerp ≈ 0.1`); must not break anchor links, focus, or native scrolling on touch. Disabled with reduced motion.
@@ -492,7 +569,7 @@ Anything not on this list needs to be added here first, with a reason.
 ### 14.3 Rules
 
 - Animate only `transform` and `opacity` (plus `background-size` for underlines). Never animate layout properties.
-- Every animation must finish ≤ 700ms (loops excepted). No bouncing/elastic easing.
+- Every animation must finish ≤ 700ms (loops and scroll-linked reveals excepted). No bouncing/elastic easing.
 - Content must be visible and usable if JS fails — reveals start from visible state server-side or use `@media (scripting: enabled)` / a JS class gate.
 - No parallax on text. No scroll-jacking beyond the single spotlight pin. No autoplaying sound.
 - Motion must never delay access to content or CTAs.
@@ -506,15 +583,15 @@ Mobile-first. Design at **375px**, then enhance at `md` 768 / `lg` 1024 / `xl` 1
 | Section | Mobile (< 768) | Tablet (768–1023) | Desktop (≥ 1024) |
 |---|---|---|---|
 | Header | Wordmark + compact CTA + menu button | Same as mobile | Full nav + CTA |
-| Hero | Headline 48px, stacked buttons (full-width), swipeable image row | Headline ~72px, inline buttons | Headline up to 128px, drifting strip |
+| Hero | Inset night panel; headline 40px, stacked full-width buttons, drifting image row | Same, inline buttons, taller row | Split: text left, 2 (`lg`) / 3 (`xl`) drifting columns right |
 | Logos | 2-row static grid or slow marquee | Marquee | Marquee |
-| Selected work | 1 column | 2 equal columns | Asymmetric 7/5 grid with offsets |
-| Services | Stacked cards | 1 column wide cards or 2+1 | 3 columns |
-| Packaging spotlight | 3 stacked frames | 3 stacked frames | Pinned 3-frame sequence |
-| Process | Vertical list | 2 × 2 | 4 columns |
-| Testimonials | Quote 26px, swipe | Quote ~34px | Quote 44px, controls right |
-| About teaser | Portrait above text | Side by side | Side by side, 5/7 |
-| CTA band | Headline 48px, stacked actions | — | Headline up to 128px |
+| Selected work | Cover, then 2 details side by side | Same | Cover 8 cols + 2 stacked details 4 cols |
+| Services | Snap row of cards (85%) | Snap row (60%) | 3 cards in a row + hover focus |
+| Packaging spotlight *(case study / services page)* | 3 stacked frames | 3 stacked frames | Pinned 3-frame sequence |
+| Process *(services page)* | Vertical list | 2 × 2 | 4 columns |
+| Testimonials | Stacked: label, quote, controls | Stacked | Label 4 cols / quote 8 cols |
+| About teaser | Portrait above text | Side by side, 5/7 | Side by side, 5 / 6 (offset) |
+| CTA band | Headline 36px, stacked actions | Stacked | Headline up to 72px, split 7 / 5 |
 | Footer | Stacked | 2 columns | 4 columns |
 
 - No horizontal page scroll at any width (only intentional scroll containers).
@@ -546,22 +623,20 @@ Mobile-first. Design at **375px**, then enhance at `md` 768 / `lg` 1024 / `xl` 1
 
 ## 17. Homepage section order (canonical)
 
+Six sections — short, image-led, one primary action. (v1 had nine; revised 2026-11-26. Restored 2026-11-27 after the v3/v4 experiments were rejected.)
+
 | # | Section | Theme | Shown when |
 |---|---|---|---|
-| 01 | Hero + image strip | paper | Always |
-| 02 | Client logo marquee | paper | Real logos + permission exist |
-| 03 | Selected work (4–6) | paper | Always (min. 3 projects) |
-| 04 | Services (3 pillars) | paper | Always |
-| 05 | Packaging spotlight | night | Full 3-stage assets for one packaging project exist |
-| 06 | Process | paper | Maria confirms her process |
-| 07 | Testimonials | paper (surface) | ≥ 1 real, approved testimonial |
-| 08 | About teaser | paper | Always |
-| 09 | CTA band | night | Always |
-| — | Footer | night | Always |
+| 01 | Hero (inset panel + drifting work) | night | Always (image wall only with visible work) |
+| — | Client logo row, directly under the hero | paper | Real logos + permission exist |
+| 02 | Selected work — lead-project showcase (+ cards) | paper | ≥ 1 visible featured project |
+| 03 | Services (3 numbered rows) | night (paper when Selected work is hidden, so it never touches the night hero) | Always |
+| 04 | About + experience | paper | Always |
+| 05 | Testimonials (pull-quote slider) | paper | ≥ 1 real, approved testimonial |
+| 06 | Closing CTA band → footer (one night block) | night | Approved CTA headline |
 
-Sections without verified content are **omitted**, never filled with invented material.
-
----
+Moved off the homepage: Process (→ `/services`), Packaging spotlight (→ packaging case study).
+Sections without verified content are **omitted** in production, never filled with invented material. In the **development preview**, temporary `draft("…")` copy and labelled temporary visuals may fill gaps (CLAUDE.md §3.6); they never reach production.
 
 ## 18. Do / Don't checklist
 
@@ -573,12 +648,34 @@ Sections without verified content are **omitted**, never filled with invented ma
 
 **Don't**
 - Copy any Superside wording, imagery, layout composition 1:1, colours or fonts.
-- Add a second typeface, gradients, glass effects or drop-shadow-heavy cards.
+- Add a third typeface, use the serif beyond the headline accent, or add gradients, glass effects or drop-shadow-heavy cards.
 - Animate for decoration; add motion not listed in §14.2.
 - Use stock imagery, fake logos, fake stats or invented quotes.
 
 ---
 
 *Changelog*
+- 2026-11-27 — **Case study "Next work"** (owner request): three next-project cards replace the single colour panel (§8.5).
+- 2026-11-27 — **Work index v3** (owner request): compact light header replaces the night panel + project-name index; cards in a uniform 3 / 2 / 1 grid without stagger; card hover unchanged (§8.4).
+- 2026-11-27 — **Work pages v2** (owner: "eye-catching, stop the scroll"): `/work` night header with typographic project index + staggered colour-flood cards (§8.4); case study in the project's key colour with overlapping cover, highlights row, statement brief and next-project panel (§8.5); project key colours introduced (§8.6).
+- 2026-11-27 — **Reverted to homepage v2** at the owner's request: v3 (statement, kinetic band, word reveals) and v4 (living brand book) removed from §6.1, §8.1, §14.2 and §17; GSAP + Lenis uninstalled. Earlier changelog lines for v3/v4 are history only.
+- 2026-11-27 — **Homepage v4 "Living brand book"** (owner rejected v3 as generic and chose this direction; blue stays minimal; GSAP + ScrollTrigger + Lenis approved): book cover with monogram construction study (§6.1), Contents, numbered chapters with running heads + chapter indicator (§17, §17.1), stacked work spreads (§8.1), held "Point of view", Specimens chapter (type tester, colour plates, detail), colophon. Motion in §14.2 #13; kinetic band (#12) retired.
+- 2026-11-27 — **Homepage v3** (owner: page too short): adds "On branding" statement (paper), kinetic type band and "Drawn to" specimens (§17); masked word reveal on hero/section/CTA headlines and kinetic band added to §14.2 (#11, #12). All CSS-only, no new dependencies.
+- 2026-11-27 — `/about` hero (owner request): `ProfileSpecs` card removed; photo stack top-aligned with the headline instead of centred on the text column (§11.1). Homepage About: "More about me" link removed.
+- 2026-11-26 — **Testimonials v3**: people list (tabs) + black quote card with serif glyph, progress segments and avatar byline (§10). Profile card ✦ disc changed from accent to a hairline disc to follow §2.4 (no accent icon discs).
+- 2026-11-27 — About teaser: visible "About me" label + top hairline removed (sr-only h2). The tighter padding / bottom-alignment tried on 2026-11-26 was reverted at the owner's request (§11).
+- 2026-11-26 — **Profile card**: the flat 3-column spec sheet on the homepage About and `/about` hero becomes the `ProfileSpecs` bento (§11).
+- 2026-11-26 — **Services v4** (owner feedback: too tall, long empty card): rebuilt as three compact cards in one row with tossed "what's included" pills, hover focus, mobile snap row; tabs removed (§9, §14.2, §15).
+- 2026-11-26 — Palette tuned to the owner's moodboard: royal blue **`#1E35FF`** (vivid, replaces `#4169E1`), `accent-light` `#8A96FF`; blue allowed on the hero + closing-CTA "Start a project" button only, otherwise small marks (§2, §5.1, §6.1, §12.1). Palette remains locked.
+- 2026-11-27 — Footer refined at the same height: email at `lead`, availability pill + local time · location, ↗ social links (§13); `contact.timezone` added.
+- 2026-11-26 — Testimonials: card marquee replaced by an editorial pull-quote slider (one quote, prev/next, counter); compact section spacing; label "In clients’ words" (§10, §14.2, §15, §17).
+- 2026-11-26 — 🔒 **Final palette locked** (owner): black `#0A0A0A` / white `#FAFAFA` primary, **royal blue `#4169E1`** as a minimal accent (replaces brand green `#0A7758`). Neutrals moved from warm to true greys; contrast table recomputed; blue removed from buttons, active nav, seal badge, avatars, stars and check discs (§2, §4, §5.1, §6.1, §9, §10, §11, §12.1).
+- 2026-11-26 — **About page** (§11.1): numbered brand-guidelines layout — statement hero with a 1–3 photo stack + seal, night "On branding" statement with word ink-in, "Drawn to" with scroll-drawn underlines and specimen cards, drifting work strip, night experience timeline with progress line, "What I do" service rows; new motion entries (§14.2).
+- 2026-11-26 — **Services v3** (owner feedback: rows too large, not personal enough): numbered service index (tabs) + detail card with glyph/real work, verbatim copy, checklist and per-service CTA; h2-size titles removed (§9); motion entries updated (§14.2).
+- 2026-11-26 — **Closing CTA v2** (owner feedback: band too tall, headline too big — "start page of a book"): compact split layout, headline `display-xl` → `h1`, new `section-y-sm` token (64/80/96), service shortcut pills (§3.1, §12.1, §15).
+- 2026-11-26 — Owner feedback round 2: **accent → brand green `#0A7758`** (+ `accent-deep`, `accent-light`; paper text on accent; contrast table §2.2); accent colour-block theme removed; testimonials → sourced-star card marquee (§10); experience → compact horizontal timeline (§11); footer → compact four-column footer (§13).
+- 2026-11-26 — **Header v3** (owner feedback: the full-width pill read as a long "tray"): wordmark, centred night nav island with gliding highlight + link indices, and CTA now stand apart (§4); motion entry added (§14.2).
+- 2026-11-26 — **Brand-studio pass** (owner feedback: footer/nav/About/Testimonials too generic): floating pill header with segmented nav + monogram wordmark placeholder (§4); About as a brand-guidelines page — seal badge, statement intro, spec sheet, experience index (§11); Testimonials on the one accent colour block (§2.4, §10); footer as a sign-off — service marquee, statement email, edge-to-edge wordmark, back to top (§13); new motion entries (§14.2).
+- 2026-11-26 — **Homepage v2** (approved plan; Superside-level polish, shorter page): six-section order (§17); inset night hero with drifting image columns + pause control (§6.1); lead-project showcase replaces the 7/5 grid on the homepage (§8.1); services as numbered night rows with `<details>` (§9); About adds verified experience (§11); CTA band flows into the footer, oversized wordmark on (§12.1, §13); **Instrument Serif italic** for the headline accent via `--font-serif` (§1.1 — overlap with the reference noted in §0); `accent` button variant on night (§5.1); CSS scroll-driven reveals, hero entrance, disclosure fade (§14.2); edge masks on drifting imagery (§2.4).
 - 2026-11-26 — Positioning updated to Maria's own copy: Brand Identity Designer; pillars Logo / Brand Identity / Packaging.
 - 2026-11-25 — v1.0 created from inspection of superside.com (homepage HTML + production CSS tokens: type scale 12px→156px, pill surfaces, container 1216/1608px, margins 16/32px, header 56/78px, breakpoints 768/1024/1280/1650, ease `cubic-bezier(.22,1,.36,1)`, text-roll buttons, cursor-none cards). Palette and type replaced with Maria-specific system.

@@ -62,7 +62,7 @@ export function MobileMenu({ brand, nav, footer }: MobileMenuProps) {
         aria-expanded={open}
         aria-controls="mobile-menu"
         aria-label="Open menu"
-        className="inline-flex size-11 items-center justify-center rounded-pill border-[1.5px] border-border-strong text-fg transition-colors duration-300 hover:border-fg lg:hidden"
+        className="inline-flex size-11 items-center justify-center rounded-pill bg-night text-paper transition-[scale] duration-300 ease-out-quint active:scale-95 lg:hidden"
       >
         <MenuIcon />
       </button>

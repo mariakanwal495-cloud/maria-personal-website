@@ -70,6 +70,9 @@ export function testimonialBlockers(t: Testimonial): Blockers {
   if (t.permission !== "confirmed") b.push("publishing permission is not confirmed");
   needText(b, t.quote, "quote");
   needText(b, t.name, "name");
+  if (t.rating !== undefined && isTodo(t.ratingSource)) {
+    b.push("star rating has no source (e.g. the review platform it comes from)");
+  }
   return b;
 }
 

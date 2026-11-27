@@ -4,6 +4,7 @@
  * - All content is validated once, on first use. Invalid content throws a
  *   ContentError, which fails `next build`.
  * - Production returns only publishable entries (see publish.ts).
+ * - Temporary draft("…") copy is resolved here: shown in development, hidden in production.
  *   Development also returns drafts so placeholders are visible
  *   (disable with CONTENT_SHOW_DRAFTS=false).
  */
@@ -34,12 +35,14 @@ import {
   type Category,
   type Client,
   type ExperienceContent,
+  type Image,
   type Project,
   type ServicesContent,
   type Site,
   type Testimonial,
 } from "./schema";
-import { isTodo, showDrafts, verifiedList } from "./todo";
+import { stripAccent } from "./format";
+import { isTodo, resolveDrafts, showDrafts, verifiedList } from "./todo";
 import { assertReference, ContentError, parseCollection, parseContent } from "./validate";
 
 /* ------------------------------------------------------------------ */
@@ -112,12 +115,29 @@ function load(): Store {
       );
     }
   }
+  // About-page typography must quote her bio exactly (asterisks only mark the accent).
+  const bio = site.profile.bio.join(" ");
+  const excerpts = {
+    "about.headline": site.about.headline,
+    "about.statement": site.about.statement,
+    "profile.drawnTo": site.profile.drawnTo,
+    ...Object.fromEntries(site.about.drawnTo.map((text, i) => [`about.drawnTo[${i}]`, text])),
+  };
+  for (const [field, value] of Object.entries(excerpts)) {
+    if (value && !isTodo(value) && !bio.includes(stripAccent(value))) {
+      throw new ContentError(
+        `content/site.ts: ${field} must be an exact excerpt of profile.bio (Maria's own words)`,
+      );
+    }
+  }
+
   const spotlight = site.home.spotlightProject;
   if (!isTodo(spotlight)) {
     assertReference(slugs.has(spotlight), "content/site.ts", "home.spotlightProject", spotlight);
   }
 
-  store = { site, projects, testimonials, clients, services, experience };
+  // Temporary DRAFT copy: plain text in the development preview, TODO (hidden) in production.
+  store = resolveDrafts({ site, projects, testimonials, clients, services, experience });
   return store;
 }
 
@@ -171,12 +191,37 @@ export function getProjectSlugs(): string[] {
   return getProjects().map((p) => p.slug);
 }
 
-/** "Next project" at the end of a case study (wraps around). */
-export function getNextProject(slug: string): Project | undefined {
+/** "Next work" at the end of a case study: the following projects (wraps around), with their list position. */
+export function getNextProjects(
+  slug: string,
+  count = 3,
+): { project: Project; index: number }[] {
   const projects = getProjects();
-  if (projects.length < 2) return undefined;
-  const index = projects.findIndex((p) => p.slug === slug);
-  return index === -1 ? undefined : projects[(index + 1) % projects.length];
+  const current = projects.findIndex((p) => p.slug === slug);
+  if (current === -1) return [];
+  const take = Math.min(count, projects.length - 1);
+  return Array.from({ length: take }, (_, i) => {
+    const index = (current + 1 + i) % projects.length;
+    return { project: projects[index], index };
+  });
+}
+
+/**
+ * Images for drifting work strips (hero wall, About strip): each visible project's chosen
+ * `heroImages` (else cover, card, showcase) — crops that survive tall frames. No GIFs.
+ */
+export function getWorkImages(max = 12): Image[] {
+  const perProject = getProjects().map((p) =>
+    (p.heroImages.length > 0 ? p.heroImages : [p.cover, p.cardImage, ...p.showcase]).filter(
+      (img): img is Image => !!img && !isTodo(img.src) && !img.src.endsWith(".gif"),
+    ),
+  );
+  // Round-robin across projects so the wall mixes work instead of showing one project first.
+  const longest = Math.max(0, ...perProject.map((list) => list.length));
+  const usable = Array.from({ length: longest }, (_, i) =>
+    perProject.map((list) => list[i]).filter((img): img is Image => !!img),
+  ).flat();
+  return usable.filter((img, i) => usable.findIndex((o) => o.src === img.src) === i).slice(0, max);
 }
 
 /** Categories that have at least one visible project (filter chips only show these). */

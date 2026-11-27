@@ -4,7 +4,7 @@ import { useEffect, useState, type ReactNode } from "react";
 
 /**
  * Sticky header behaviour (DESIGN.md §4):
- * - transparent at the top, blurred paper background + hairline after 8px of scroll
+ * - a floating "island": the bar inside is a pill; it gains a raised surface after 8px of scroll
  * - hides on scroll down, reveals on scroll up
  * - never hidden while something inside it has keyboard focus (CSS: has-[:focus-visible])
  */
@@ -40,13 +40,13 @@ export function HeaderShell({ children }: { children: ReactNode }) {
 
   return (
     <header
+      id="top"
       data-scrolled={scrolled}
       data-hidden={hidden}
       className={
-        "sticky top-0 z-50 border-b border-transparent " +
-        "transition-[translate,background-color,border-color] duration-300 ease-out-quint " +
-        "data-[scrolled=true]:border-border data-[scrolled=true]:bg-canvas/85 data-[scrolled=true]:backdrop-blur-md " +
-        "has-[:focus-visible]:translate-y-0! data-[hidden=true]:-translate-y-full"
+        "group/header sticky top-0 z-50 flex h-(--header-h) items-center " +
+        "transition-[translate] duration-300 ease-out-quint " +
+        "has-[:focus-visible]:translate-y-0! data-[hidden=true]:-translate-y-[120%]"
       }
     >
       {children}

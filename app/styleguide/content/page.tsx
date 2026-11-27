@@ -20,7 +20,10 @@ export default function ContentStatusPage() {
   const groups = getContentReport();
   const all = groups.flatMap((g) => g.entries);
   const todoCount = all.reduce((n, e) => n + e.todos.length, 0);
-  const ready = all.filter((e) => e.blockers.length === 0 && e.todos.length === 0).length;
+  const draftCount = all.reduce((n, e) => n + e.drafts.length, 0);
+  const ready = all.filter(
+    (e) => e.blockers.length === 0 && e.todos.length === 0 && e.drafts.length === 0,
+  ).length;
 
   return (
     <Section>
@@ -31,8 +34,9 @@ export default function ContentStatusPage() {
             Content <em>status</em>
           </Heading>
           <Text variant="lead" tone="soft" measure className="mt-(--stack-md)">
-            {todoCount} placeholders outstanding · {ready} of {all.length} entries complete. Drafts
-            and blocked entries never appear in production.
+            {todoCount} placeholders and {draftCount} temporary draft texts outstanding · {ready} of{" "}
+            {all.length} entries complete. Draft copy, draft entries and blocked entries never
+            appear in production.
           </Text>
         </header>
 
@@ -55,7 +59,7 @@ export default function ContentStatusPage() {
                   const state =
                     entry.blockers.length > 0
                       ? { label: "Hidden in production", className: "bg-paper-200 text-ink-700" }
-                      : entry.todos.length > 0
+                      : entry.todos.length > 0 || entry.drafts.length > 0
                         ? { label: "Live — gaps omitted", className: "bg-ink text-paper" }
                         : { label: "Complete", className: "bg-success text-white" };
                   return (
@@ -87,6 +91,21 @@ export default function ContentStatusPage() {
                             {entry.todos.map((t) => (
                               <li key={t.path} className="text-fg-soft">
                                 <code className="text-fg-muted">{t.path}</code> — {t.label}
+                              </li>
+                            ))}
+                          </ul>
+                        </div>
+                      )}
+                      {entry.drafts.length > 0 && (
+                        <div className="mt-4">
+                          <p className="text-label text-accent-text uppercase">
+                            Temporary draft copy — replace with Maria&apos;s wording (
+                            {entry.drafts.length})
+                          </p>
+                          <ul className="mt-2 grid gap-1 text-small">
+                            {entry.drafts.map((d) => (
+                              <li key={d.path} className="text-fg-soft">
+                                <code className="text-fg-muted">{d.path}</code> — “{d.text}”
                               </li>
                             ))}
                           </ul>

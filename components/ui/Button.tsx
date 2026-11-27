@@ -6,7 +6,7 @@ import { VisuallyHidden } from "./VisuallyHidden";
 
 /** Buttons — DESIGN.md §5. Pill shape, text-roll hover, theme-aware via semantic tokens. */
 
-export type ButtonVariant = "primary" | "secondary";
+export type ButtonVariant = "primary" | "secondary" | "accent";
 export type ButtonSize = "sm" | "md" | "lg";
 
 const base =
@@ -17,6 +17,8 @@ const base =
 const variants: Record<ButtonVariant, string> = {
   primary: "bg-btn text-btn-fg hover:bg-btn-hover",
   secondary: "border-[1.5px] border-fg text-fg hover:bg-fg hover:text-canvas",
+  // Royal blue — the main "Start a project" in the hero + closing CTA only (§5.1, §2.4).
+  accent: "bg-accent text-white hover:bg-btn hover:text-btn-fg",
 };
 
 const sizes: Record<ButtonSize, string> = {

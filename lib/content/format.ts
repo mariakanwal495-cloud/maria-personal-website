@@ -20,6 +20,24 @@ export function stripAccent(headline: string): string {
   return headline.replace(/\*/g, "");
 }
 
+/**
+ * "First sentence." + "the rest" — the words unchanged, only split for typographic scale.
+ * Asterisk accents are kept on whichever side they fall.
+ */
+export function splitFirstSentence(text: string): [string, string] {
+  const match = /^(.+?[.!?])\s+([\s\S]+)$/.exec(text);
+  return match ? [match[1], match[2]] : [text, ""];
+}
+
+/**
+ * Seal ring text (DESIGN.md §11): Maria's role(s) + the service labels not already
+ * contained in them — verified words only, e.g. "Brand Identity Designer ✦ Logo ✦ …".
+ */
+export function sealText(roles: string[], serviceLabels: string[]): string {
+  const labels = serviceLabels.filter((label) => !roles.some((role) => role.includes(label)));
+  return [...roles, ...labels].map((word) => `${word} ✦ `).join("");
+}
+
 /** The client label a project may show publicly, respecting permissions. */
 export function clientLabel(project: Project): string | undefined {
   const { client } = project;

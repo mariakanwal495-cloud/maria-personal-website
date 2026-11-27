@@ -1,5 +1,5 @@
 import type { ServicesContentInput } from "@/lib/content/schema";
-import { todo } from "@/lib/content/todo";
+import { draft, todo } from "@/lib/content/todo";
 
 /**
  * Services — VERBATIM from Maria's website copy
@@ -8,7 +8,8 @@ import { todo } from "@/lib/content/todo";
  */
 export const servicesContent = {
   intro: {
-    headline: todo("services section headline (one *accent* word allowed)"),
+    /** TEMPORARY draft (2026-11-26) — not Maria's wording; hidden in production. */
+    headline: draft("Everything a brand needs to *look like itself*"),
     description: todo("services intro sentence — optional"),
   },
 
@@ -22,7 +23,13 @@ export const servicesContent = {
         "I design logos that give a brand a distinct visual mark. From exploring initial concepts to refining the final design, I focus on creating something memorable, considered and suited to the brand.",
         "This can include logo concepts, primary and secondary logos, logo variations and supporting symbols.",
       ],
-      subServices: [],
+      subServices: [
+        // Items split out of Maria's sentence above ("This can include …") — her words, listed.
+        "Logo concepts",
+        "Primary and secondary logos",
+        "Logo variations",
+        "Supporting symbols",
+      ],
       deliverables: [],
     },
     {
@@ -53,7 +60,14 @@ export const servicesContent = {
         "I enjoy the challenge of taking a brand's visual identity beyond the screen and bringing it into the physical world. Packaging should look good, feel connected to the brand and make sense for the product.",
         "This includes packaging concepts, layout design, typography, colour application and packaging variations.",
       ],
-      subServices: [],
+      subServices: [
+        // Items split out of Maria's sentence above ("This includes …") — her words, listed.
+        "Packaging concepts",
+        "Layout design",
+        "Typography",
+        "Colour application",
+        "Packaging variations",
+      ],
       deliverables: [],
     },
   ],

@@ -19,8 +19,8 @@ type HeadingProps = ComponentPropsWithoutRef<"h2"> & {
   /** Visual size from the type scale (DESIGN.md §1.3). Defaults to match `as`. */
   size?: Size;
   /**
-   * Colour the single italic accent word (<em>) with the accent colour.
-   * Only for display sizes ≥ 24px — accent on paper is 3.3:1 (DESIGN.md §2.2).
+   * Colour the single italic accent word (<em>) with the theme's accent text colour
+   * (accent-deep on paper, accent-light on night — DESIGN.md §2.2).
    */
   accentEm?: boolean;
 };
@@ -29,7 +29,7 @@ export function Heading({ as: Tag, size, accentEm = false, className, ...props }
   const resolved: Size = size ?? (Tag === "p" || Tag === "h5" || Tag === "h6" ? "h4" : Tag);
   return (
     <Tag
-      className={cn(sizeClass[resolved], accentEm && "[&_em]:text-accent", className)}
+      className={cn(sizeClass[resolved], accentEm && "[&_em]:text-accent-text", className)}
       {...props}
     />
   );
