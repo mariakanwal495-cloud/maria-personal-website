@@ -2,7 +2,6 @@ import type { Metadata, Viewport } from "next";
 import { Instrument_Sans, Instrument_Serif } from "next/font/google";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
-import { DevPreviewBadge } from "@/components/layout/DevPreviewBadge";
 import { SkipLink } from "@/components/layout/SkipLink";
 import { getSite } from "@/lib/content";
 import "./globals.css";
@@ -46,12 +45,16 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html lang="en" className={`${instrumentSans.variable} ${instrumentSerif.variable}`}>
       <body className="flex min-h-dvh flex-col">
         <SkipLink />
+        {/* Reading progress hairline (DESIGN.md §14.2 #13) — decorative, CSS scroll timeline. */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none fixed inset-x-0 top-0 z-100 h-0.5 scroll-progress bg-accent"
+        />
         <Header />
         <main id="content" tabIndex={-1} className="flex-1 outline-none">
           {children}
         </main>
         <Footer />
-        <DevPreviewBadge />
       </body>
     </html>
   );

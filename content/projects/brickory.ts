@@ -136,6 +136,6 @@ export const brickory = {
 
   /** Key colour from the project's palette (DESIGN.md §8.6). */
   brand: { color: "#FFCE00", ink: "dark" },
-  featured: true,
+  featured: false,
   order: 7,
 } satisfies ProjectInput;

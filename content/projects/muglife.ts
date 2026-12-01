@@ -172,6 +172,6 @@ export const muglife = {
 
   /** Key colour from the project's palette (DESIGN.md §8.6). */
   brand: { color: "#0A5BD3", ink: "light" },
-  featured: true,
+  featured: false,
   order: 2,
 } satisfies ProjectInput;

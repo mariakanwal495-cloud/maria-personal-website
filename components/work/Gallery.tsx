@@ -30,8 +30,9 @@ export function Gallery({ rows, title }: { rows: Project["gallery"]; title: stri
             <span aria-hidden="true" className="size-2.5 rounded-pill bg-(--brand)" />
             The full identity
           </h2>
-          <p className="tabular text-label text-fg-muted uppercase">
-            {title} · {String(count).padStart(2, "0")} pieces
+          <p className="tabular text-label whitespace-nowrap text-fg-muted uppercase">
+            <span className="max-sm:hidden">{title} · </span>
+            {String(count).padStart(2, "0")} pieces
           </p>
         </div>
 

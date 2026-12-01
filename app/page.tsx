@@ -4,7 +4,7 @@ import { FeaturedWork } from "@/components/sections/FeaturedWork";
 import { Hero } from "@/components/sections/Hero";
 import { LogoMarquee } from "@/components/sections/LogoMarquee";
 import { Services } from "@/components/sections/Services";
-import { AccentText } from "@/components/ui/AccentText";
+import { RevealWords } from "@/components/motion/RevealWords";
 import {
   CATEGORY_LABELS,
   getActiveCategories,
@@ -12,37 +12,14 @@ import {
   getExperience,
   getFeaturedProjects,
   getProjects,
+  getServiceImages,
   getServicesContent,
   getSite,
   getWorkImages,
   isTodo,
   sealText,
   verified,
-  type Category,
-  type Image,
-  type Project,
 } from "@/lib/content";
-
-const isUsable = (image: Image | undefined): image is Image =>
-  !!image && !isTodo(image.src) && !image.src.endsWith(".gif");
-
-/** One hover thumbnail per service, each a different image from visible work in that category. */
-function serviceThumbnails(projects: Project[], categories: Category[]) {
-  const used = new Set<string>();
-  const thumbnails: Partial<Record<Category, Image>> = {};
-  for (const category of categories) {
-    const candidates = projects
-      .filter((p) => p.categories.includes(category))
-      .flatMap((p) => [p.cardImage, ...p.showcase, p.cover])
-      .filter(isUsable);
-    const pick = candidates.find((img) => !used.has(img.src));
-    if (pick) {
-      used.add(pick.src);
-      thumbnails[category] = pick;
-    }
-  }
-  return thumbnails;
-}
 
 /**
  * Homepage — DESIGN.md §17 (six sections, changelog 2026-11-26). Every section renders
@@ -54,8 +31,8 @@ export default function HomePage() {
   const projects = getProjects();
   const { intro, services } = getServicesContent();
   const clients = getClients();
-  // Lead showcase + six cards (an even 2-column grid).
-  const featured = getFeaturedProjects(7);
+  // The three standout projects, as alternating spreads.
+  const featured = getFeaturedProjects(3);
   const ctaHeadline = site.cta.headline;
 
   return (
@@ -86,10 +63,7 @@ export default function HomePage() {
         services={services}
         cta={site.primaryCta}
         activeCategories={getActiveCategories()}
-        thumbnails={serviceThumbnails(
-          projects,
-          services.map((s) => s.id),
-        )}
+        thumbnails={getServiceImages(services.map((s) => s.id))}
       />
 
       {/* 04 About + experience */}
@@ -111,7 +85,10 @@ export default function HomePage() {
 
       {/* 06 Closing CTA (continues into the night footer) — only with an approved headline */}
       {!isTodo(ctaHeadline) && (
-        <CtaBand eyebrow={verified(site.cta.eyebrow)} heading={<AccentText text={ctaHeadline} />} />
+        <CtaBand
+          eyebrow={verified(site.cta.eyebrow)}
+          heading={<RevealWords text={ctaHeadline} />}
+        />
       )}
     </>
   );

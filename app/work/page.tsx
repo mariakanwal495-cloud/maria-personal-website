@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { CtaBand } from "@/components/sections/CtaBand";
-import { AccentText } from "@/components/ui/AccentText";
+import { RevealWords } from "@/components/motion/RevealWords";
 import { Container } from "@/components/ui/Container";
 import { Section } from "@/components/ui/Section";
 import { Text } from "@/components/ui/Text";
@@ -13,6 +13,7 @@ import {
   getProjects,
   getSite,
   isTodo,
+  sealText,
   verified,
 } from "@/lib/content";
 
@@ -22,12 +23,13 @@ export const metadata: Metadata = {
 };
 
 /**
- * Work index (DESIGN.md §8.4 v3): compact title row, filter chips, then a 3 / 2 / 1-column
+ * Work index (DESIGN.md §8.4 v4): title + fanned project stack, filter chips, then a 3 / 2 / 1-column
  * grid of cards that flood with each project's colour on hover.
  */
 export default function WorkPage() {
   const site = getSite();
   const projects = getProjects();
+  const activeCategories = getActiveCategories();
   const ctaHeadline = site.cta.headline;
 
   return (
@@ -38,10 +40,19 @@ export default function WorkPage() {
         className="pt-(--stack-lg) pb-(--section-y) md:pt-(--section-y-sm)"
       >
         <Container>
-          <WorkIndexHero count={projects.length} />
+          <WorkIndexHero
+            count={projects.length}
+            intro={site.footerLine}
+            disciplines={activeCategories.map((id) => CATEGORY_LABELS[id])}
+            stack={projects.slice(0, 3)}
+            sealText={sealText(
+              site.roles,
+              activeCategories.map((id) => CATEGORY_LABELS[id]),
+            )}
+          />
           {projects.length > 0 ? (
             <WorkFilters
-              filters={getActiveCategories().map((id) => ({ id, label: CATEGORY_LABELS[id] }))}
+              filters={activeCategories.map((id) => ({ id, label: CATEGORY_LABELS[id] }))}
               items={projects.map((project, i) => ({
                 key: project.slug,
                 categories: project.categories,
@@ -57,7 +68,10 @@ export default function WorkPage() {
       </Section>
 
       {!isTodo(ctaHeadline) && (
-        <CtaBand eyebrow={verified(site.cta.eyebrow)} heading={<AccentText text={ctaHeadline} />} />
+        <CtaBand
+          eyebrow={verified(site.cta.eyebrow)}
+          heading={<RevealWords text={ctaHeadline} />}
+        />
       )}
     </>
   );

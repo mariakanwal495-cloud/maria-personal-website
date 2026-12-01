@@ -166,6 +166,6 @@ export const morae = {
 
   /** Key colour from the project's palette (DESIGN.md §8.6). */
   brand: { color: "#4B3BC7", ink: "light" },
-  featured: true,
+  featured: false,
   order: 1,
 } satisfies ProjectInput;

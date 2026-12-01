@@ -29,7 +29,8 @@ export function WorkCard({ project, index, eager = false, titleAs: Title = "h2" 
         <div className="relative overflow-hidden rounded-lg bg-paper-200 transition-colors duration-500 ease-out-quint [@media(hover:hover)]:group-hover:bg-(--brand)">
           <ContentImage
             image={image}
-            sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"            aspectClassName="aspect-[4/5]"
+            sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"
+            aspectClassName="aspect-[4/5]"
             eager={eager}
             className="transition-transform duration-700 ease-out-quint [@media(hover:hover)]:group-hover:scale-[0.92]"
           />

@@ -309,6 +309,8 @@ Minimum touch target 44 × 44px always.
 
 ### 8.1 Homepage "Selected work" — lead-project showcase
 
+**v3 (2026-12-01, owner: "only the top 2–3, eye-catching"):** the section shows **at most three** featured projects (currently Wrapster, ZEST, NeuroEdge) as **alternating spreads** — cover 3:2 in 7 cols, text in 5 cols, sides swapping each row (stacked on mobile). Text column: key-colour dot · `01 / 03` · client (`label`), name at `h1` (stretched link over the whole spread), summary at `lead` (verified only), discipline pills, two detail images 4:3 (md+), "View case study →" (`aria-hidden`). Hover follows `WorkCard` (§8.4): frame floods with the key colour, image steps back to 0.92, arrow disc rises. "View" cursor over the cover. Supersedes the lead showcase + card grid below.
+
 ```
 label: SELECTED WORK  ─────────────────────────────────────────────────
 [h2 headline, one accent]                                (View all work)
@@ -349,6 +351,8 @@ Client · Packaging Design  (small, ink-500)
 
 ### 8.4 Work index (`/work`)
 
+**v4 header (2026-12-01, owner: v3 header "too simple"):** split header on the canvas — left: `Portfolio` eyebrow, `Selected *work*` at `display-xl` (heading word rise on load, accent in serif italic blue), the approved footer one-liner at `lead`; right (≥ `lg` only, decorative): a **fanned stack of three real project cards** on their key colours (§8.6), dealt in with the hero entrance and spreading apart on hover (rotate/translate, 700ms — the About photo-stack pattern, §14.2), with the rotating seal badge. Closed by a hairline meta row: `Index — NN projects` and the disciplines with visible work, separated by accent ✦. Mobile: title, one-liner, meta row — the grid still starts near the fold. Filters and grid unchanged (v3).
+
 **v3 (2026-11-27, owner: header and staggered cards took too much space):** compact canvas header — "Selected work" eyebrow, `Work` at `display` with the count `(NN)` as a `label`, hairline below; no night panel and no typographic project index. Filter chips, then a **uniform grid: 3 cols lg / 2 md / 1 mobile**, no stagger. `WorkCard` keeps its hover exactly (key-colour flood, image scale 0.92, rising arrow disc); title drops to `h4`. Supersedes the v2 header and stagger below.
 
 **v2 (2026-11-27, owner: "make it eye-catching"):** inset night header (like the homepage hero) with "Selected work (NN)", `Work` at `display-xl`, and a **typographic project index** — every project name at `h2` with its number, separated by `/`, each a link that turns the project's key colour (§8.6) and nudges 4px on hover. Below: filter chips with counts, then a **staggered two-column grid** (right column offset 128 / 192px on md / lg; one column on mobile) of `WorkCard`s — 4:5 image in a frame that floods with the project's key colour on hover while the image scales to 0.92, plus a rising arrow disc; number · title (`h3`) · year, then client · disciplines. Supersedes the uniform 3-column grid below.
@@ -358,6 +362,8 @@ Client · Packaging Design  (small, ink-500)
 - Layout animation on filter change (opacity/translate, 300ms); instant with reduced motion.
 
 ### 8.5 Case study template (`/work/[slug]`)
+
+**v4 hero (2026-12-01, owner: "odd and boring"):** brand-book title page inside the key-colour panel. Top bar over a hairline: "← All work" · "Case study · No. 03 / 09" (position in the work list). 12-col grid lg+: left (cols 1–8) name at `display-xl` with word rise on load, summary at `h4` (regular, 40ch), discipline tags (non-interactive pills, `current/40` hairline); right (cols 9–12) the project number at `display-xl` (25% opacity, decorative, lg+ only) above a hairline **spec sheet** — label / value rows: Client · Year · Role · Services · Deliverables, verified only. Stacks on mobile. Cover still rises out of the lower edge.
 
 **v3 (2026-11-27, owner request):** step 5 "Next project" panel replaced by **Next work** — `h2` "Next work" + "View all work →" over a hairline, then the next three projects (wrapping) as `WorkCard`s (§8.4, same hover) in 3 cols md+ / stacked on mobile; card titles `h3`.
 
@@ -374,7 +380,7 @@ Client · Packaging Design  (small, ink-500)
 
 ### 8.6 Project key colours
 
-Each project may set `brand: { color, ink }` — one hex taken from **that project's own palette** in Maria's material (content, not a site token), and the ink (`light` = paper, `dark` = ink) chosen so text passes ≥ 4.5:1 on it. Used only on `/work` and case studies: hero/next-project panels, card hover floods, label dots, index hovers. The site's own palette (§2) is unchanged everywhere else. Without a key colour, panels fall back to `night`.
+Each project may set `brand: { color, ink }` — one hex taken from **that project's own palette** in Maria's material (content, not a site token), and the ink (`light` = paper, `dark` = ink) chosen so text passes ≥ 4.5:1 on it. Used only on `/work`, case studies and the homepage "Selected work" spreads (§8.1 v3): hero/next-project panels, card hover floods, label dots, index hovers. The site's own palette (§2) is unchanged everywhere else. Without a key colour, panels fall back to `night`.
 
 ---
 
@@ -411,6 +417,15 @@ Dark (`data-theme="night"`) section dedicated to one real packaging project.
 - Tablet/mobile and reduced motion: no pinning — three frames stacked vertically with captions.
 - Ends with "Read the case study →".
 - Only built if Maria supplies all three image stages for one project; otherwise the section is omitted.
+
+### 9.3 Services page (`/services`, 2026-12-01)
+
+Inner-page header (§6.2): `Services (03)` eyebrow → h1 = the approved services headline (word rise on load) → optional intro → **service index** (three numbered rows linking to the sections below, row-fill hover).
+Then **one section per service**, alternating paper / night / paper:
+- ≥ `lg`: 5 / 7 split. Left column is sticky under the header: `01 — 01 / 03` eyebrow, title at `h1` size (word rise on scroll), "Start a project" (`/contact?service=<id>`) + "Related work →" when visible work exists.
+- Right column: a 16:10 image of real work from that category (decorative, `scroll-settle`) → Maria's full copy verbatim (first paragraph `lead`) → "What's included" list (her items, list-row hover) → up to three related projects (4:5, image zoom on hover, underline draw).
+- Below `lg`: stacked, nothing sticky.
+After the services: Packaging spotlight (§9.1) and Process (§9.2), each hidden until real content exists → closing CTA band.
 
 ### 9.2 Process
 
@@ -460,15 +475,15 @@ A brand-guidelines document about Maria, in her own words. Numbered sections (`0
 
 | # | Section | Theme | Content / shown when |
 |---|---|---|---|
-| — | **Hero** | paper | "About" → h1 = the first sentence of her bio (`about.headline`, `h1` size, one accent) → the rest of that paragraph (`lead`) → Start a project (+ View work if work is visible, + Download CV if supplied). No profile card here (removed 2026-11-27). Right (cols 8–12): **photo stack** |
-| 01 | **On branding** | night | Her second paragraph (`about.statement`): first sentence at `display`, the rest at `h3` offset to cols 6–12. **Word ink-in** on scroll |
-| 02 | **Drawn to** | paper | Her third paragraph (`h4` → `h3` on `lg`) with the three phrases (`about.drawnTo`) underlined as it scrolls in, then three **specimen cards** (type · colour · detail) |
+| — | **Hero** | paper | "About" → h1 = the first sentence of her bio (`about.headline`, `h1` size, one accent) → the rest of that paragraph (`lead`) → Start a project (+ View work if work is visible, + Download CV if supplied). No profile card here (removed 2026-11-27). Right (cols 8–12): **portrait** |
+| — | **On branding** | night | Her second paragraph (`about.statement`): first sentence at `display`, the rest at `h3` offset to cols 6–12. **Word ink-in** on scroll. No visible label (screen-reader `h2` only); compact top padding (`--section-y-sm`) |
+| 01 | **Drawn to** | paper | Her third paragraph (`h4` → `h3` on `lg`) with the three phrases (`about.drawnTo`) underlined as it scrolls in, then three **specimen cards** (type · colour · detail) |
 | — | **Selected work strip** | paper | Drifting row of visible work (same drift + pause button as the hero row); hidden without visible work |
-| 03 | **Experience** | night | Sticky title + career span (derived from verified dates) + tools; vertical timeline of every role with verbatim descriptions; **progress line** fills on scroll |
-| 04 | **What I do** | paper | Three service rows (number · title at `h3` · first sentence of her description) linking to `/services#<id>` |
+| 02 | **Experience** | night | Sticky title + career span (derived from verified dates) + tools; vertical timeline of every role with verbatim descriptions; **progress line** fills on scroll |
+| 03 | **What I do** | paper | Three service rows (number · title at `h3` · first sentence of her description) linking to `/services#<id>` |
 | — | In clients’ words, closing CTA | as §10, §12.1 | Only with real testimonials / approved CTA copy |
 
-- **Photo stack:** up to 3 photos (portrait + `profile.photos`) as "Fig. 01–03" cards — `surface` frame, `radius-lg`, 8px padding, 4:5 image, label caption (`Fig. 0n` + optional caption from Maria). Fanned pile (rotations −8° to +7°); the portrait is the front card carrying the seal badge. Layout adapts to 1 / 2 / 3 photos. Real photos with alt text only in production; labelled temporary panels in development.
+- **Portrait:** Maria's single portrait (her choice — no further photos) as one "Fig. 01" print — `surface` frame, `radius-lg`, 8px padding, 4:5 image, label caption (`Fig. 01` + her name). Print tilted −2° over a hairline `border` frame tilted +4°; on fine-pointer hover the print straightens and the frame settles to +2° (transform only). Seal badge on the print's corner. Real photo with alt text only in production; a labelled temporary panel in development.
 - **Specimens** are decorative drawings in the site's own tokens (sans vs. serif-italic "Aa", palette swatches, a construction grid around ✦) — never images presented as work. The serif here counts as a decorative glyph (§1.1).
 - All About copy is an **exact excerpt** of her bio; the loaders fail the build if `about.*` or `profile.drawnTo` drift from it.
 
@@ -506,6 +521,11 @@ Fields: Name*, Email*, Company, Service interest (checkbox pills: Logo / Brand I
 - Labels always visible (no placeholder-as-label). Inputs 48px tall, `radius-sm`, 1.5px `ink-500` border (meets 3:1 non-text contrast), focus ring `ink`.
 - Inline validation on blur, error text in `error` + icon + `aria-describedby`.
 - Success state replaces form with confirmation message; failure shows retry + email fallback.
+
+**v2 layout (2026-12-01, owner: "make it professional"):** 5 / 7 split on ≥ `lg`, stacked below.
+- **Left — night panel** (`radius-lg`, sticky under the header on ≥ `lg`): `Contact` eyebrow, h1 `Start a *project*` at `display` (word rise on load, accent in serif italic), one-line intro at `lead`; at the bottom Maria's verified direct details as hairline rows (label · value · copy button for email / ↗ for links; hover: underline draws, arrow turns 45°).
+- **Right — form card** (`surface`, `border`, `radius-lg`, 24 / 40px padding) in three numbered steps — `01 About you` (name, email, company), `02 The project` (service pills with a fixed check-circle indicator, timeline), `03 Tell me more` (message) — then a hairline row with the privacy note and the primary "Send enquiry →" button.
+- **Inputs (supersede the boxed spec above):** underlined — no box, 1.5px `border-strong` rule (≥ 3:1), 48px tall, text at `lead`; hover darkens the rule, focus thickens it to 3px `fg`; errors turn it `error`. The message keeps a framed `radius-md` box. Required marks in accent text.
 
 ---
 
@@ -570,6 +590,10 @@ Fields: Name*, Email*, Company, Service interest (checkbox pills: Logo / Brand I
    - Also allowed: **testimonial change** — slide opacity + 12px rise (500ms), progress segment fill (scaleX, 500ms), people-tab arrow slide-in (§10).
 8. **Packaging spotlight pin** (§9.1) — the only scroll-pinned section on the site.
 9. **Page transitions:** 300ms fade (+ 8px rise on enter). No full-screen wipes.
+11. **Heading word rise** (`RevealWords`, 2026-12-01 — owner request): each word of a heading rises out of its own mask. Section headings: scroll-linked (`words-root` / `word-rise`, CSS view timeline, words staggered across the heading's entry). Page titles (h1): time-based on load (`word-enter`, 700ms, 50ms stagger, after an 80ms delay). Transform only; the mask clips only while motion is allowed; text is complete without support / JS / with reduced motion.
+12. **Image settle on scroll** (`scroll-settle`): large feature images ease from scale 1.1 → 1 as they enter (inside an overflow-hidden frame). Images only — never text.
+13. **Reading progress hairline** (`scroll-progress`): 2px accent line at the very top of the viewport, scaleX with page scroll. Decorative, `aria-hidden`; hidden where unsupported and with reduced motion. One of the small accent marks allowed by §2.4.
+14. **Row-fill hover** (`row-fill`): an `fg` panel wipes up behind an index row (scaleY, 500ms) and its text inverts; arrow turns, title nudges 8px. Fine pointers; keyboard focus shows the same state. **List-row hover** on "What's included": item nudges 8px, number turns accent text, a hairline draws under the row (scaleX).
 10. **Smooth scrolling (Lenis):** optional, light (`lerp ≈ 0.1`); must not break anchor links, focus, or native scrolling on touch. Disabled with reduced motion.
 
 Anything not on this list needs to be added here first, with a reason.
@@ -663,6 +687,13 @@ Sections without verified content are **omitted** in production, never filled wi
 ---
 
 *Changelog*
+- 2026-12-01 — Mobile pass (320 / 375 / 768 audited, no horizontal scroll): case study "Next work" becomes a swipe row with the next card peeking below md (§8.5); case-study top bar and gallery count stay on one line on phones; /services drops the duplicated service number and shows related work 3-up at all widths (§9.3); eyebrow + arrow-link headers centre-aligned.
+- 2026-12-01 — **Contact page v2** (owner: "make it professional"): night details panel + numbered form card, underlined inputs (§12.3).
+- 2026-12-01 — **Work index header v4** (owner: "too simple"): split title + fanned project-card stack with seal, meta row (§8.4).
+- 2026-12-01 — Case study hero v4 (owner request): spec-sheet layout with project number, discipline tags and h4 summary (§8.5).
+- 2026-12-01 — **Homepage Selected work v3** (owner: "top 2–3 projects, eye-catching"): three featured projects as alternating spreads with key-colour hover; key colours now also allowed there (§8.1, §8.6).
+- 2026-12-01 — Owner request: **scroll effects, heading text animation, hover effects, `/services`**. §14.2 adds #11 heading word rise (all section headings, hero/About/Services titles on load), #12 image settle on scroll, #13 reading progress hairline, #14 row-fill + list-row hovers. New §9.3 services page. CSS only, no new dependencies.
+- 2026-12-01 — `/about` (owner request): hero photo stack replaced by a single portrait print (Maria uses one photo only); "On branding" loses its visible "01 On branding" label and gets compact top padding; following sections renumbered 01–03 (§11.1).
 - 2026-11-27 — **Footer v2** (owner request): edge-to-edge sign-off wordmark with letter-wave hover and a new `signoff` type token (this element only) — then moved from the footer into the CTA band under the headline (§12.1); link-column hovers with sibling dim, back-to-top disc (§13, §14.2).
 - 2026-11-27 — **Case study "Next work"** (owner request): three next-project cards replace the single colour panel (§8.5).
 - 2026-11-27 — **Work index v3** (owner request): compact light header replaces the night panel + project-name index; cards in a uniform 3 / 2 / 1 grid without stagger; card hover unchanged (§8.4).

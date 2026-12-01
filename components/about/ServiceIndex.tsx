@@ -26,7 +26,7 @@ export function ServiceIndex({ services, href, index }: ServiceIndexProps) {
   return (
     <Section aria-labelledby="about-services-heading">
       <Container>
-        <div className="flex flex-wrap items-end justify-between gap-4 border-b border-border-strong pb-(--stack-sm)">
+        <div className="flex flex-wrap items-center justify-between gap-x-4 border-b border-border-strong pb-(--stack-sm)">
           <Eyebrow as="h2" id="about-services-heading" index={index}>
             What I do
           </Eyebrow>

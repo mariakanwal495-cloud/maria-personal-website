@@ -6,7 +6,7 @@ import { Manifesto } from "@/components/about/Manifesto";
 import { ServiceIndex } from "@/components/about/ServiceIndex";
 import { WorkStrip } from "@/components/about/WorkStrip";
 import { CtaBand } from "@/components/sections/CtaBand";
-import { AccentText } from "@/components/ui/AccentText";
+import { RevealWords } from "@/components/motion/RevealWords";
 import {
   CATEGORY_LABELS,
   getExperience,
@@ -27,7 +27,7 @@ export const metadata: Metadata = {
   description: getSite().description,
 };
 
-/** Photos shown in production: real files with real alt text. Development shows every slot. */
+/** Her portrait shows in production only as a real file with real alt text. */
 const isShowable = (photo: Image) => isDev || (!isTodo(photo.src) && !isTodo(photo.alt));
 
 /** Her first paragraph minus the sentence used as the h1 (verbatim, never rewritten). */
@@ -59,7 +59,7 @@ export default function AboutPage() {
         name={site.name}
         headline={about.headline}
         intro={introAfterHeadline(first, about.headline)}
-        photos={[profile.portrait, ...profile.photos].filter(isShowable)}
+        portrait={isShowable(profile.portrait) ? profile.portrait : undefined}
         sealText={sealText(
           site.roles,
           services.map((s) => CATEGORY_LABELS[s.id]),
@@ -69,19 +69,21 @@ export default function AboutPage() {
         cv={verified(profile.cv)}
       />
 
-      <Manifesto statement={about.statement} index="01" />
+      <Manifesto statement={about.statement} />
 
-      <DrawnTo paragraph={third} items={about.drawnTo} index="02" />
+      <DrawnTo paragraph={third} items={about.drawnTo} index="01" />
 
       <WorkStrip images={getWorkImages(10)} href={site.secondaryCta.href} />
 
-      <ExperienceTimeline roles={experience.roles} tools={experience.tools} index="03" />
+      <ExperienceTimeline roles={experience.roles} tools={experience.tools} index="02" />
 
-      <ServiceIndex services={services} href="/services" index="04" />
-
+      <ServiceIndex services={services} href="/services" index="03" />
 
       {!isTodo(ctaHeadline) && (
-        <CtaBand eyebrow={verified(site.cta.eyebrow)} heading={<AccentText text={ctaHeadline} />} />
+        <CtaBand
+          eyebrow={verified(site.cta.eyebrow)}
+          heading={<RevealWords text={ctaHeadline} />}
+        />
       )}
     </>
   );

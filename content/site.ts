@@ -77,23 +77,6 @@ export const siteContent = {
       width: 2295,
       height: 4080,
     },
-    /** About page photo stack (with the portrait = up to 3 photos). Real photos of Maria only. */
-    photos: [
-      {
-        src: todo(
-          "second photo of Maria — e.g. at work, sketching or at her desk (4:5, ≥1600px tall)",
-        ),
-        alt: todo("description of the second photo"),
-        caption: todo("short caption for the second photo, e.g. “At the desk” — optional"),
-      },
-      {
-        src: todo(
-          "third photo of Maria — e.g. a personal or behind-the-scenes shot (4:5, ≥1600px tall)",
-        ),
-        alt: todo("description of the third photo"),
-        caption: todo("short caption for the third photo — optional"),
-      },
-    ],
     cv: todo("CV as PDF in /public/files — optional"),
   },
 

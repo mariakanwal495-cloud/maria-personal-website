@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { AccentText } from "@/components/ui/AccentText";
+import { RevealWords } from "@/components/motion/RevealWords";
 import { Container } from "@/components/ui/Container";
 import { ContentImage } from "@/components/ui/ContentImage";
 import { Eyebrow } from "@/components/ui/Eyebrow";
@@ -65,7 +65,7 @@ export function Services({
           )}
           <Heading id="services-heading" as="h2" size="h2" accentEm className="max-w-[22ch]">
             {hasHeadline ? (
-              <AccentText text={headline} />
+              <RevealWords text={headline} />
             ) : (
               <>
                 Services{" "}

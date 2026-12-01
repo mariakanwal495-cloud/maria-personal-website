@@ -1,3 +1,4 @@
+import { RevealWords } from "@/components/motion/RevealWords";
 import { Container } from "@/components/ui/Container";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { Heading } from "@/components/ui/Heading";
@@ -48,7 +49,7 @@ export function ExperienceTimeline({ roles, tools, index }: ExperienceTimelinePr
           <div className="lg:sticky lg:top-[calc(var(--header-h)+var(--stack-md))]">
             <Eyebrow index={index}>{span ?? "Career"}</Eyebrow>
             <Heading as="h2" id="experience-heading" size="h1" className="mt-(--stack-md)">
-              Experience
+              <RevealWords text="Experience" />
             </Heading>
 
             {tools.length > 0 && (

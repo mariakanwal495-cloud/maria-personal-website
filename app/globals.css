@@ -462,6 +462,119 @@
   }
 }
 
+/*
+ * Heading word rise (§14.2 #11) — each word of a section heading rises out of its own mask.
+ * `words-root` (the heading) names the timeline; each `.word-rise` sets --w-from / --w-to
+ * (scroll mode) or --w-delay (enter mode, page titles). Fully visible without support,
+ * without JS and with reduced motion — the mask only clips while the motion is allowed.
+ */
+@utility words-root {
+  view-timeline: --words block;
+}
+@utility word-mask {
+  display: inline-block;
+  vertical-align: top;
+  @media (prefers-reduced-motion: no-preference) {
+    /* Extended clip so descenders and the italic accent's overhang are never cut. */
+    clip-path: inset(-0.25em -0.3em -0.2em -0.3em);
+  }
+}
+@utility word-rise {
+  display: inline-block;
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      animation: word-rise linear both;
+      animation-timeline: --words;
+      animation-range: cover var(--w-from, 0%) cover var(--w-to, 25%);
+    }
+  }
+}
+@utility word-enter {
+  display: inline-block;
+  @media (prefers-reduced-motion: no-preference) {
+    animation: word-rise 700ms var(--ease-out-quint) both;
+    animation-delay: var(--w-delay, 0ms);
+  }
+}
+@keyframes word-rise {
+  from {
+    transform: translateY(130%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+/* Image settle on scroll (§14.2 #12): large imagery eases from 1.1 to 1 as it enters.
+   Put it on the image wrapper inside an overflow-hidden frame. Never on text. */
+@utility scroll-settle {
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      animation: settle linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 50%;
+    }
+  }
+}
+@keyframes settle {
+  from {
+    transform: scale(1.1);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+/* Reading progress (§14.2 #13): a 2px accent hairline at the top of the viewport that
+   fills with page scroll. Decorative; hidden where unsupported and with reduced motion. */
+@utility scroll-progress {
+  transform-origin: left;
+  transform: scaleX(0);
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: scroll()) {
+      animation: fill-x linear both;
+      animation-timeline: scroll(root block);
+    }
+  }
+}
+@keyframes fill-x {
+  to {
+    transform: scaleX(1);
+  }
+}
+
+/* Row fill hover (§14.2 #14): a fg panel wipes up behind a row (scaleY) and its text
+   inverts. Fine pointers only; keyboard focus shows the same state. */
+@utility row-fill {
+  position: relative;
+  isolation: isolate;
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background-color: var(--theme-fg);
+    transform: scaleY(0);
+    transform-origin: bottom;
+    transition: transform 500ms var(--ease-out-quint);
+  }
+  transition: color 300ms var(--ease-out-quint);
+  @media (hover: hover) and (pointer: fine) {
+    &:hover {
+      color: var(--theme-canvas);
+    }
+    &:hover::before {
+      transform: scaleY(1);
+    }
+  }
+  &:focus-visible {
+    color: var(--theme-canvas);
+  }
+  &:focus-visible::before {
+    transform: scaleY(1);
+  }
+}
+
 /* ------------------------------------------------------------------ */
 /* 4. Base                                                             */
 /* ------------------------------------------------------------------ */

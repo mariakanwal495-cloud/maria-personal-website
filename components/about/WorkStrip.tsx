@@ -29,7 +29,7 @@ export function WorkStrip({ images, href }: WorkStripProps) {
 
   return (
     <section aria-labelledby="about-work-heading" data-drift-root className="pb-(--section-y)">
-      <Container className="mb-(--stack-md) flex flex-wrap items-end justify-between gap-4">
+      <Container className="mb-(--stack-md) flex flex-wrap items-center justify-between gap-x-4">
         <Eyebrow as="h2" id="about-work-heading">
           Selected work
         </Eyebrow>

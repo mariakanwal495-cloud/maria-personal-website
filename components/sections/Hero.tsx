@@ -1,7 +1,7 @@
 import Image from "next/image";
 import type { CSSProperties } from "react";
 import { DriftPauseButton } from "@/components/motion/DriftPauseButton";
-import { AccentText } from "@/components/ui/AccentText";
+import { RevealWords } from "@/components/motion/RevealWords";
 import { ButtonLink } from "@/components/ui/Button";
 import { Heading } from "@/components/ui/Heading";
 import { Text } from "@/components/ui/Text";
@@ -41,14 +41,7 @@ function toColumns(images: ImageContent[], count: number): ImageContent[][] {
  * CTAs on the left; Maria's work drifting in vertical columns on the right (desktop) or
  * a horizontal row (mobile / tablet). Text never sits on top of images.
  */
-export function Hero({
-  name,
-  headline,
-  subline,
-  primaryCta,
-  secondaryCta,
-  images,
-}: HeroProps) {
+export function Hero({ name, headline, subline, primaryCta, secondaryCta, images }: HeroProps) {
   const hasHeadline = !isTodo(headline);
   const hasImages = images.length > 0;
 
@@ -74,15 +67,8 @@ export function Hero({
               hasImages ? "lg:col-span-7 xl:col-span-6" : "lg:col-span-10",
             )}
           >
-            <Heading
-              id="hero-heading"
-              as="h1"
-              size="display"
-              accentEm
-              className="max-w-[15ch] animate-rise-in"
-              style={rise(1)}
-            >
-              {hasHeadline ? <AccentText text={headline} /> : name}
+            <Heading id="hero-heading" as="h1" size="display" accentEm className="max-w-[15ch]">
+              <RevealWords text={hasHeadline ? headline : name} mode="enter" delay={80} />
             </Heading>
 
             {!isTodo(subline) && (

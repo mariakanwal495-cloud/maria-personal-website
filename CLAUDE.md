@@ -44,7 +44,7 @@ Design reference: https://www.superside.com/ — used for **principles only** (s
    - In production builds, a section whose required content is missing is **omitted** (not rendered with placeholder text). See DESIGN.md §17.
 5. Images: real project images only. No stock photos, AI-generated "work", or fake mockups presented as client work. Missing images → `paper-200` placeholder block with label (dev only), or — where a layout must be judged with a filled slot — a `<TempVisual>`: a clearly labelled "Temporary" panel (never a fake photo) that renders nothing in production.
 6. Draft marketing copy (headlines, value statements, CTA lines, service intros) may be written only when the user asks, and must contain **no factual claims**. In content files it is written with `draft("…")` → `"DRAFT(copy): …"`:
-   - development preview: shown as plain text; a "Dev preview · N temporary texts" badge links to `/styleguide/content`, which lists every draft;
+   - development preview: shown as plain text; `/styleguide/content` lists every draft (the floating "Dev preview" badge was removed 2026-12-01 at the owner's request);
    - production: resolved to a TODO in the loaders → the element is omitted (never shipped).
    Every draft must be replaced with Maria's approved wording before launch. Testimonials, clients, results and biography can never be drafts.
 7. Before finishing any task, check the outstanding placeholders (dev page `/styleguide/content`, or grep for `todo(`) and report them to the user.
@@ -94,16 +94,17 @@ components/
   ui/                     # Primitives: Button, Link, Container, Section, Heading, Text,
                           #   Eyebrow, Tag, Chip, Placeholder, VisuallyHidden, Icon
   layout/                 # Header (floating pill), MobileMenu, Footer (sign-off), Wordmark,
-                          #   SkipLink, DevPreviewBadge, PageTransition
+                          #   SkipLink, PageTransition
   sections/               # Homepage: Hero, LogoMarquee, FeaturedWork, Services, AboutTeaser,
                           #   Testimonials, CtaBand, SectionHeader
                           #   (+ PackagingSpotlight, Process — for case study / services pages)
   work/                   # ProjectCard, ProjectGrid, WorkFilters, CaseStudyHero,
                           #   FactsRow, Gallery, NextProjects
-  about/                  # /about sections: AboutHero, PhotoStack, Manifesto, DrawnTo, Specimens,
+  about/                  # /about sections: AboutHero, Portrait, Manifesto, DrawnTo, Specimens,
                           #   WorkStrip, ExperienceTimeline, ServiceIndex (DESIGN.md §11.1)
-  motion/                 # ViewCursor, DriftPauseButton, InkInWords (+ later: SplitLineReveal, SmoothScroll)
+  motion/                 # ViewCursor, DriftPauseButton, InkInWords, RevealWords (heading word rise)
                           # Section reveals are the CSS `reveal` utility (no component)
+  services/               # /services: ServicesHero (title + service index), ServiceDetail (DESIGN.md §9.3)
   forms/                  # ContactForm, Field, CheckboxPills
 content/
   site.ts                 # Site info: name, positioning, contact, hero/CTA copy, profile, nav
@@ -232,7 +233,7 @@ public/
 | 3 | Homepage sections (DESIGN.md §17) | ✅ Done (2026-11-26) |
 | 3b | Homepage v2 polish — six sections, inset hero with drifting work, showcase, services rows, About + experience, CTA → footer, homepage motion (reveals, drift + pause, View cursor, disclosure) | ✅ Done (2026-11-26) — development preview with temporary `draft()` copy; production hides drafts |
 | 4 | `/work` index + case study template | ✅ Done (2026-11-27) — filters via `?category=`; case studies show only verified facts/story |
-| 5 | `/services`, `/about`, `/contact` (+ working form), `/privacy`, 404 | `/about` ✅ (2026-11-26); rest — |
+| 5 | `/services`, `/about`, `/contact` (+ working form), `/privacy`, 404 | `/about` ✅ (2026-11-26); `/services` ✅ (2026-12-01); rest — |
 | 6 | Motion pass for the remaining pages (DESIGN.md §14.2 list only; homepage motion done in 3b) | — |
 | 7 | QA: responsive, a11y audit, Lighthouse, content verification | — |
 | 8 | Launch prep (SEO, OG, sitemap). Deployment **only with approval** | — |
@@ -256,12 +257,15 @@ Still missing — tracked in `content/` as `TODO(content)` (see `/styleguide/con
 - **Pricing stance:** prices / "from" / on request / none.
 - **Testimonials:** exact quote, name, role, company, photo (optional), publish permission; star rating only if copied from a review platform (+ the platform name). Four labelled placeholder cards stand in during development.
 - **Clients:** logo SVGs + permission to display.
-- **About:** portrait + up to 2 more personal photos (`profile.photos`; labelled temporary panels stand in for them in development), optional short captions, tools/software, education/awards (optional), CV PDF (optional). Confirm the SOCH start date ("October 2026" as supplied).
+- **About:** portrait supplied (Maria uses this one photo only); tools/software, education/awards (optional), CV PDF (optional). Confirm the SOCH start date ("October 2026" as supplied).
 - **Contact/legal:** enquiry email, form recipient address, social links, booking link (optional), budget ranges (optional), domain.
 
 ---
 
 *Changelog*
+- 2026-12-01 — Floating "Dev preview · N temporary texts" badge removed (owner request); drafts are still listed on `/styleguide/content`.
+- 2026-12-01 — `/services` built (`components/services/`); `RevealWords` heading animation, scroll-settle images, reading-progress line and row hovers added (DESIGN.md §9.3, §14.2 #11–14); `getServiceImages()` loader shared by the homepage and `/services`.
+- 2026-12-01 — `/about` hero uses Maria's single portrait: `PhotoStack` → `Portrait`, `profile.photos` removed (§5, §11).
 - 2026-11-27 — §5: `NextProject` → `NextProjects` (case study "Next work" now shows three cards; DESIGN.md §8.5).
 - 2026-11-27 — Homepage reverted to v2 at the owner's request; the v4 brand book (`components/home/`) and `gsap` + `lenis` removed.
 - 2026-11-26 — Final palette locked: black / white + royal blue `#1E35FF` (tuned to owner moodboard) as a minimal accent (DESIGN.md §2).

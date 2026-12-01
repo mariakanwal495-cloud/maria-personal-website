@@ -1,5 +1,5 @@
 import type { CSSProperties } from "react";
-import { AccentText } from "@/components/ui/AccentText";
+import { RevealWords } from "@/components/motion/RevealWords";
 import { ArrowLink } from "@/components/ui/ArrowLink";
 import { ButtonLink } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
@@ -9,7 +9,7 @@ import { Section } from "@/components/ui/Section";
 import { Text } from "@/components/ui/Text";
 import type { Image as ImageContent, NavItem } from "@/lib/content/schema";
 import { isTodo } from "@/lib/content/todo";
-import { PhotoStack } from "./PhotoStack";
+import { Portrait } from "./Portrait";
 
 type AboutHeroProps = {
   name: string;
@@ -17,8 +17,8 @@ type AboutHeroProps = {
   headline: string;
   /** The rest of her first paragraph, verbatim. */
   intro?: string;
-  /** Photos to show (already filtered for production). */
-  photos: ImageContent[];
+  /** Her portrait (already filtered for production). */
+  portrait?: ImageContent;
   sealText: string;
   primaryCta: NavItem;
   /** Only when there is visible work. */
@@ -31,20 +31,20 @@ const rise = (step: number): CSSProperties => ({ animationDelay: `${step * 80}ms
 
 /**
  * About page hero (DESIGN.md §11.1): her own first sentence as a statement h1, the rest
- * of her intro and the primary action — beside a fanned stack of
- * her photos with the seal. Text-only (wider) when no photos exist.
+ * of her intro and the primary action — beside her single portrait print with the seal.
+ * Text-only (wider) when there is no portrait.
  */
 export function AboutHero({
   name,
   headline,
   intro,
-  photos,
+  portrait,
   sealText,
   primaryCta,
   secondaryCta,
   cv,
 }: AboutHeroProps) {
-  const hasPhotos = photos.length > 0;
+  const hasPhotos = portrait !== undefined;
 
   return (
     <Section
@@ -62,10 +62,9 @@ export function AboutHero({
             as="h1"
             size="h1"
             accentEm
-            className="mt-(--stack-md) max-w-[20ch] animate-rise-in"
-            style={rise(1)}
+            className="mt-(--stack-md) max-w-[20ch]"
           >
-            {isTodo(headline) ? name : <AccentText text={headline} />}
+            <RevealWords text={isTodo(headline) ? name : headline} mode="enter" delay={80} />
           </Heading>
 
           {intro && !isTodo(intro) && (
@@ -99,11 +98,9 @@ export function AboutHero({
           </div>
         </div>
 
-        {hasPhotos && (
-          <div className="pr-4 pb-8 sm:px-6 lg:col-span-5 lg:pt-(--stack-md) lg:pr-0 lg:pl-4">
-            {/* Top-aligned with the headline: centring on the whole column (which
-                includes the spec sheet) pushed the photos low. */}
-            <PhotoStack photos={photos} sealText={sealText} initial={name.charAt(0)} />
+        {portrait && (
+          <div className="px-6 pb-8 lg:col-span-5 lg:pt-(--stack-md) lg:pr-6 lg:pl-4">
+            <Portrait photo={portrait} sealText={sealText} name={name} />
           </div>
         )}
       </Container>

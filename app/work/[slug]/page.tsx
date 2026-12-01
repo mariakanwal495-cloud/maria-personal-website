@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { CtaBand } from "@/components/sections/CtaBand";
-import { AccentText } from "@/components/ui/AccentText";
+import { RevealWords } from "@/components/motion/RevealWords";
 import { brandStyle } from "@/components/work/brand";
 import { CaseStudyHero } from "@/components/work/CaseStudyHero";
 import { CaseStudyHighlights } from "@/components/work/CaseStudyHighlights";
@@ -12,6 +12,7 @@ import { NextProjects } from "@/components/work/NextProjects";
 import {
   getNextProjects,
   getProject,
+  getProjects,
   getProjectSlugs,
   getSite,
   isTodo,
@@ -57,20 +58,25 @@ async function CaseStudy({ params }: Pick<PageProps<"/work/[slug]">, "params">) 
 
   const site = getSite();
   const next = getNextProjects(slug);
+  const projects = getProjects();
+  const number = projects.findIndex((p) => p.slug === slug) + 1;
   const ctaHeadline = site.cta.headline;
 
   return (
     <>
       {/* The project's key colour (--brand / --brand-ink) for everything above the next project */}
       <div style={brandStyle(project)}>
-        <CaseStudyHero project={project} />
+        <CaseStudyHero project={project} number={number} total={projects.length} />
         <CaseStudyHighlights images={project.heroImages} title={project.title} />
         <CaseStudyStory project={project} />
         <Gallery rows={project.gallery} title={project.title} />
       </div>
       <NextProjects items={next} />
       {!isTodo(ctaHeadline) && (
-        <CtaBand eyebrow={verified(site.cta.eyebrow)} heading={<AccentText text={ctaHeadline} />} />
+        <CtaBand
+          eyebrow={verified(site.cta.eyebrow)}
+          heading={<RevealWords text={ctaHeadline} />}
+        />
       )}
     </>
   );

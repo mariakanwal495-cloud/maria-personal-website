@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { AccentText } from "@/components/ui/AccentText";
+import { RevealWords } from "@/components/motion/RevealWords";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { Heading } from "@/components/ui/Heading";
 import { isTodo } from "@/lib/content/todo";
@@ -42,7 +42,7 @@ export function SectionHeader({
         )}
       >
         <Heading id={id} as="h2" size="h2">
-          {label}
+          <RevealWords text={label} />
         </Heading>
         {action && !centered && <div className="shrink-0">{action}</div>}
       </div>
@@ -69,9 +69,9 @@ export function SectionHeader({
           id={id}
           as="h2"
           size="h1"
-          className={cn("reveal", centered ? "mx-auto max-w-[18ch]" : "max-w-[16ch]")}
+          className={cn(centered ? "mx-auto max-w-[18ch]" : "max-w-[16ch]")}
         >
-          <AccentText text={headline} />
+          <RevealWords text={headline} />
         </Heading>
         {action && !centered && <div className="shrink-0 reveal">{action}</div>}
       </div>

@@ -175,8 +175,8 @@ export function getProjects(options: { category?: Category } = {}): Project[] {
   return options.category ? all.filter((p) => p.categories.includes(options.category!)) : all;
 }
 
-/** Homepage "Selected work" (DESIGN.md §8.1): featured projects, 4–6. */
-export function getFeaturedProjects(limit = 6): Project[] {
+/** Homepage "Selected work" (DESIGN.md §8.1): the featured projects, at most three. */
+export function getFeaturedProjects(limit = 3): Project[] {
   return getProjects()
     .filter((p) => p.featured)
     .slice(0, limit);
@@ -192,10 +192,7 @@ export function getProjectSlugs(): string[] {
 }
 
 /** "Next work" at the end of a case study: the following projects (wraps around), with their list position. */
-export function getNextProjects(
-  slug: string,
-  count = 3,
-): { project: Project; index: number }[] {
+export function getNextProjects(slug: string, count = 3): { project: Project; index: number }[] {
   const projects = getProjects();
   const current = projects.findIndex((p) => p.slug === slug);
   if (current === -1) return [];
@@ -222,6 +219,30 @@ export function getWorkImages(max = 12): Image[] {
     perProject.map((list) => list[i]).filter((img): img is Image => !!img),
   ).flat();
   return usable.filter((img, i) => usable.findIndex((o) => o.src === img.src) === i).slice(0, max);
+}
+
+/**
+ * One image per service, each a different picture from visible work in that category
+ * (homepage service cards, /services). No GIFs; categories without work are left out.
+ */
+export function getServiceImages(categories: Category[]): Partial<Record<Category, Image>> {
+  const projects = getProjects();
+  const used = new Set<string>();
+  const images: Partial<Record<Category, Image>> = {};
+  for (const category of categories) {
+    const pick = projects
+      .filter((p) => p.categories.includes(category))
+      .flatMap((p) => [p.cardImage, ...p.showcase, p.cover])
+      .find(
+        (img): img is Image =>
+          !!img && !isTodo(img.src) && !img.src.endsWith(".gif") && !used.has(img.src),
+      );
+    if (pick) {
+      used.add(pick.src);
+      images[category] = pick;
+    }
+  }
+  return images;
 }
 
 /** Categories that have at least one visible project (filter chips only show these). */

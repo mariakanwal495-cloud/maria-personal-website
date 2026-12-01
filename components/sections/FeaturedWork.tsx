@@ -4,9 +4,10 @@ import { ButtonLink } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { ContentImage } from "@/components/ui/ContentImage";
 import { Section } from "@/components/ui/Section";
-import { ProjectCard } from "@/components/work/ProjectCard";
+import { brandStyle } from "@/components/work/brand";
 import { CATEGORY_LABELS, clientLabel, type Image, type Project } from "@/lib/content";
 import { isTodo } from "@/lib/content/todo";
+import { cn } from "@/lib/utils";
 import { SectionHeader } from "./SectionHeader";
 
 type FeaturedWorkProps = {
@@ -15,25 +16,23 @@ type FeaturedWorkProps = {
   viewAllHref: string;
 };
 
-/** The cover plus two supporting images; falls back to the card image and gallery. */
-function showcaseImages(project: Project): [Image, Image | undefined, Image | undefined] {
+/** Two supporting images for the spread: showcase first, then card image and gallery. */
+function detailImages(project: Project): Image[] {
   const pool = [
     ...project.showcase,
     project.cardImage,
     ...project.gallery.flatMap((row) => row.items.filter((m) => m.type === "image")),
   ].filter((img): img is Image => !!img && !isTodo(img.src) && img.src !== project.cover.src);
-  const unique = pool.filter((img, i) => pool.findIndex((o) => o.src === img.src) === i);
-  return [project.cover, unique[0], unique[1]];
+  return pool.filter((img, i) => pool.findIndex((o) => o.src === img.src) === i).slice(0, 2);
 }
 
 /**
- * Homepage "Selected work" (DESIGN.md §8.1, changelog 2026-11-26): the lead project as a
- * large showcase (cover + two details), further featured projects as cards below.
- * Works from one project upwards, so the homepage never waits for a full portfolio.
+ * Homepage "Selected work" (DESIGN.md §8.1 v3): the three standout projects as large
+ * alternating spreads — cover on one side, number, name, summary, disciplines and two
+ * details on the other. Each spread carries its project's key colour (§8.6).
  */
 export function FeaturedWork({ projects, headline, viewAllHref }: FeaturedWorkProps) {
-  const [lead, ...rest] = projects;
-  if (!lead) return null;
+  if (projects.length === 0) return null;
 
   return (
     <Section id="work" aria-labelledby="work-heading">
@@ -48,82 +47,125 @@ export function FeaturedWork({ projects, headline, viewAllHref }: FeaturedWorkPr
             </ButtonLink>
           }
         />
-        <LeadShowcase project={lead} />
-
-        {rest.length > 0 && (
-          <div className="mt-(--stack-lg) grid gap-x-(--gutter) gap-y-(--stack-lg) md:grid-cols-2">
-            {rest.map((project) => (
-              <ProjectCard
-                key={project.slug}
-                project={project}
-                aspectClassName="aspect-[4/3]"
-                sizes="(min-width: 768px) 50vw, 100vw"
-                className="reveal"
-              />
-            ))}
-          </div>
-        )}
+        <ol className="flex flex-col gap-(--stack-lg) md:gap-[calc(var(--stack-lg)*2)]">
+          {projects.map((project, i) => (
+            <li key={project.slug}>
+              <WorkSpread project={project} index={i} total={projects.length} />
+            </li>
+          ))}
+        </ol>
       </Container>
     </Section>
   );
 }
 
-function LeadShowcase({ project }: { project: Project }) {
-  const [cover, first, second] = showcaseImages(project);
-  const href = `/work/${project.slug}`;
+type WorkSpreadProps = { project: Project; index: number; total: number };
+
+function WorkSpread({ project, index, total }: WorkSpreadProps) {
+  const details = detailImages(project);
   const client = clientLabel(project);
-  const meta = [client, ...project.categories.map((c) => CATEGORY_LABELS[c])].filter(Boolean);
-  const detail = "aspect-[4/3] lg:aspect-auto lg:h-full";
+  const reversed = index % 2 === 1;
+  const pad = (n: number) => String(n).padStart(2, "0");
 
   return (
-    <ViewCursor label="View">
-      {/* One link (the title) stretched over the whole showcase — no nested interactive elements. */}
-      <article className="group relative">
-        <div className="grid reveal gap-3 md:gap-4 lg:grid-cols-12">
-          <ContentImage
-            image={cover}
-            sizes="(min-width: 1024px) 66vw, 100vw"
-            aspectClassName="aspect-[16/10]"
-            zoomOnHover
-            className="lg:col-span-8"
-          />
-          {first && (
-            <div className="grid grid-cols-2 gap-3 md:gap-4 lg:col-span-4 lg:grid-cols-1 lg:grid-rows-2">
-              <ContentImage
-                image={first}
-                sizes="(min-width: 1024px) 33vw, 50vw"
-                aspectClassName={detail}
-                zoomOnHover
-              />
-              {second && (
+    <article style={brandStyle(project)} className="group relative reveal">
+      <div className="grid items-center gap-(--stack-md) lg:grid-cols-12 lg:gap-(--gutter)">
+        {/* Cover: the frame floods with the key colour on hover while the work steps back */}
+        <ViewCursor label="View" className={cn("lg:col-span-7", reversed && "lg:order-2")}>
+          <div
+            className={cn(
+              "relative overflow-hidden rounded-lg bg-paper-200 transition-colors duration-500 ease-out-quint",
+              "[@media(hover:hover)]:group-hover:bg-(--brand)",
+            )}
+          >
+            <ContentImage
+              image={project.cover}
+              sizes="(min-width: 1024px) 58vw, 100vw"
+              aspectClassName="aspect-[3/2]"
+              className={cn(
+                "transition-transform duration-700 ease-out-quint",
+                "[@media(hover:hover)]:group-hover:scale-[0.92]",
+              )}
+            />
+            <span
+              aria-hidden="true"
+              className={cn(
+                "absolute right-4 bottom-4 flex size-14 translate-y-3 items-center justify-center rounded-pill bg-(--brand) text-h4 text-(--brand-ink) opacity-0 md:right-6 md:bottom-6 md:size-16",
+                "transition-[opacity,transform] duration-500 ease-out-quint",
+                "[@media(hover:hover)]:group-hover:translate-y-0 [@media(hover:hover)]:group-hover:opacity-100",
+              )}
+            >
+              ↗
+            </span>
+          </div>
+        </ViewCursor>
+
+        <div className={cn("flex flex-col lg:col-span-5", reversed && "lg:order-1")}>
+          <p className="flex items-center gap-3 text-label text-fg-muted uppercase">
+            <span aria-hidden="true" className="size-2.5 rounded-pill bg-(--brand)" />
+            <span className="tabular">
+              {pad(index + 1)} / {pad(total)}
+            </span>
+            {client && <span>· {client}</span>}
+          </p>
+
+          <h3 className="mt-(--stack-sm) text-h1">
+            {/* One link stretched over the whole spread — no nested interactive elements. */}
+            <Link
+              href={`/work/${project.slug}`}
+              className="rounded-sm link-draw after:absolute after:inset-0 after:content-['']"
+            >
+              {project.title}
+            </Link>
+          </h3>
+
+          {!isTodo(project.summary) && (
+            <p className="mt-4 max-w-[46ch] text-lead text-fg-muted">{project.summary}</p>
+          )}
+
+          {project.categories.length > 0 && (
+            <ul className="mt-(--stack-sm) flex flex-wrap gap-2" aria-label="Disciplines">
+              {project.categories.map((c) => (
+                <li
+                  key={c}
+                  className="rounded-pill border border-border-strong px-3.5 py-1.5 text-small"
+                >
+                  {CATEGORY_LABELS[c]}
+                </li>
+              ))}
+            </ul>
+          )}
+
+          {details.length > 0 && (
+            <div className="mt-(--stack-md) hidden grid-cols-2 gap-3 md:grid">
+              {details.map((img) => (
                 <ContentImage
-                  image={second}
-                  sizes="(min-width: 1024px) 33vw, 50vw"
-                  aspectClassName={detail}
+                  key={img.src}
+                  image={img}
+                  sizes="(min-width: 1024px) 20vw, 45vw"
+                  aspectClassName="aspect-[4/3]"
                   zoomOnHover
                 />
-              )}
+              ))}
             </div>
           )}
-        </div>
 
-        <div className="mt-(--stack-md) flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
-          <div>
-            <h3 className="text-h2">
-              <Link
-                href={href}
-                className="rounded-sm link-draw after:absolute after:inset-0 after:content-['']"
-              >
-                {project.title}
-              </Link>
-            </h3>
-            {meta.length > 0 && <p className="mt-2 text-small text-fg-muted">{meta.join(" · ")}</p>}
-          </div>
-          <p aria-hidden="true" className="text-small font-medium text-fg">
-            View case study →
+          <p
+            aria-hidden="true"
+            className="mt-(--stack-sm) inline-flex items-center gap-2 text-small font-medium"
+          >
+            View case study
+            <span
+              className={cn(
+                "transition-transform duration-300",
+                "[@media(hover:hover)]:group-hover:translate-x-1",
+              )}
+            >
+              →
+            </span>
           </p>
         </div>
-      </article>
-    </ViewCursor>
+      </div>
+    </article>
   );
 }

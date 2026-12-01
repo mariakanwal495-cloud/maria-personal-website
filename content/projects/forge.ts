@@ -163,6 +163,6 @@ export const forge = {
 
   /** Key colour from the project's palette (DESIGN.md §8.6). */
   brand: { color: "#FF4C23", ink: "dark" },
-  featured: true,
+  featured: false,
   order: 4,
 } satisfies ProjectInput;

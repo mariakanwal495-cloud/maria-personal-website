@@ -453,11 +453,6 @@ export const siteSchema = z.object({
     /** "Drawn to" line in the About spec sheet — an exact excerpt of her bio. Optional. */
     drawnTo: textSchema.optional(),
     portrait: imageSchema,
-    /**
-     * Up to two more photos of Maria for the About page (beside the portrait), e.g. at
-     * work or behind the scenes. Real photos supplied and approved by Maria only.
-     */
-    photos: z.array(imageSchema).max(2).default([]),
     /** Downloadable CV, e.g. "/files/maria-cv.pdf". Optional. */
     cv: todoOr(
       z.string().regex(/^\/files\/[\w\-.]+\.pdf$/),
