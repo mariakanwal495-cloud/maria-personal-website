@@ -76,7 +76,7 @@ export function ContactForm({ email, services, initialService }: ContactFormProp
       titles.length > 0 && `Interested in: ${titles.join(", ")}`,
       values.timeline.trim() && `Timeline: ${values.timeline.trim()}`,
     ].filter(Boolean);
-    const subject = `New project enquiry — ${values.name.trim()}`;
+    const subject = `New project enquiry from ${values.name.trim()}`;
     const body = [...details, "", values.message.trim()].join("\n");
     window.location.assign(
       `mailto:${email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`,
@@ -93,7 +93,7 @@ export function ContactForm({ email, services, initialService }: ContactFormProp
         >
           <CheckIcon size={24} />
         </span>
-        <p className="text-h2">Almost there — check your email app.</p>
+        <p className="text-h2">Almost there. Check your email app.</p>
         <p className="max-w-[52ch] text-body text-fg-soft">
           Your message has been written out in a new email to Maria. Press send there to deliver it.
           If nothing opened, copy the address and email directly:
@@ -241,7 +241,7 @@ export function ContactForm({ email, services, initialService }: ContactFormProp
 
       <div className="flex flex-col-reverse gap-4 border-t border-border pt-(--stack-md) md:flex-row md:items-center md:justify-between">
         <p className="max-w-[40ch] text-small text-fg-muted">
-          Opens your email app with your message ready to send — nothing is stored on this site.
+          Opens your email app with your message ready to send. Nothing is stored on this site.
         </p>
         <Button type="submit" variant="primary" size="lg" icon className="shrink-0">
           Send enquiry

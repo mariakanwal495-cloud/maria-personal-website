@@ -10,7 +10,7 @@ import { getServicesContent, getSite, verified } from "@/lib/content";
 
 export const metadata: Metadata = {
   title: "Contact",
-  description: `Start a project with ${getSite().name} — logo, brand identity and packaging design.`,
+  description: `Start a project with ${getSite().name}: logo, brand identity and packaging design.`,
 };
 
 /**
@@ -33,7 +33,7 @@ export default function ContactPage() {
       <Container className="grid gap-(--gutter) lg:grid-cols-12">
         <div className="lg:col-span-5">
           <ContactPanel
-            intro="Tell me a little about your brand and what you need — logo, identity or packaging."
+            intro="Tell me a little about your brand and what you need: logo, identity or packaging."
             email={email}
             phone={phone}
             socials={site.socials}
