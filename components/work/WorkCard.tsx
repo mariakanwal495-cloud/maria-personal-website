@@ -13,9 +13,9 @@ type WorkCardProps = {
 };
 
 /**
- * Work-index card (DESIGN.md §8.4 v2): a large 4:5 image in a frame that floods with the
- * project's key colour on hover while the image steps back (scale 0.92) — then number,
- * title and disciplines. One link; the colour shift is decoration, never the only cue.
+ * Work-index card (DESIGN.md §8.4 v2): a large borderless 4:5 image that zooms in slightly
+ * on hover as the key-colour arrow disc rises — then number, title and disciplines. One link;
+ * the hover is decoration, never the only cue.
  */
 export function WorkCard({ project, index, eager = false, titleAs: Title = "h2" }: WorkCardProps) {
   const image = project.cardImage ?? project.cover;
@@ -26,13 +26,14 @@ export function WorkCard({ project, index, eager = false, titleAs: Title = "h2" 
   return (
     <article style={brandStyle(project)}>
       <Link href={`/work/${project.slug}`} className="group block rounded-lg">
-        <div className="relative overflow-hidden rounded-lg bg-paper-200 transition-colors duration-500 ease-out-quint [@media(hover:hover)]:group-hover:bg-(--brand)">
+        <div className="relative overflow-hidden rounded-lg bg-paper-200">
           <ContentImage
             image={image}
             sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"
             aspectClassName="aspect-[4/5]"
             eager={eager}
-            className="transition-transform duration-700 ease-out-quint [@media(hover:hover)]:group-hover:scale-[0.92]"
+            zoomOnHover
+            className="rounded-none"
           />
           {/* Arrow disc: rises in on hover (decorative) */}
           <span

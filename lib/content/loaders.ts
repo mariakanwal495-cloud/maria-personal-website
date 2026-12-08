@@ -223,13 +223,18 @@ export function getWorkImages(max = 12): Image[] {
 
 /**
  * One image per service, each a different picture from visible work in that category
- * (homepage service cards, /services). No GIFs; categories without work are left out.
+ * (homepage service cards, /services). A service's own `thumbnail` wins; otherwise the
+ * first unused still from its work. No GIFs; categories without work are left out.
  */
 export function getServiceImages(categories: Category[]): Partial<Record<Category, Image>> {
   const projects = getProjects();
-  const used = new Set<string>();
-  const images: Partial<Record<Category, Image>> = {};
+  const chosen = getServicesContent()
+    .services.map((s) => [s.id, s.thumbnail] as const)
+    .filter((entry): entry is readonly [Category, Image] => !!entry[1] && !isTodo(entry[1].src));
+  const used = new Set<string>(chosen.map(([, img]) => img.src));
+  const images: Partial<Record<Category, Image>> = Object.fromEntries(chosen);
   for (const category of categories) {
+    if (images[category]) continue;
     const pick = projects
       .filter((p) => p.categories.includes(category))
       .flatMap((p) => [p.cardImage, ...p.showcase, p.cover])

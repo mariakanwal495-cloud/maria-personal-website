@@ -31,6 +31,13 @@ export const servicesContent = {
         "Supporting symbols",
       ],
       deliverables: [],
+      /** Card image chosen by the owner (2026-12-08): Wrapster logo. */
+      thumbnail: {
+        src: "/images/projects/wrapster/wrapster-11-logo-on-orange.webp",
+        alt: "Wrapster logo: chunky lettering with the line “Made for big mouths”, in white and dark brown on orange-red",
+        width: 2800,
+        height: 1575,
+      },
     },
     {
       id: "brand-identity",
@@ -50,6 +57,13 @@ export const servicesContent = {
         "Stationery and digital applications",
       ],
       deliverables: [],
+      /** Card image chosen by the owner (2026-12-08): Moraé monogram. */
+      thumbnail: {
+        src: "/images/projects/brickory/brickory-06-business-cards.webp",
+        alt: "Yellow, navy and white Brickory business cards laid out in a diagonal grid",
+        width: 2800,
+        height: 1867,
+      },
     },
     {
       id: "packaging",
@@ -69,6 +83,13 @@ export const servicesContent = {
         "Packaging variations",
       ],
       deliverables: [],
+      /** Card image chosen by the owner (2026-12-08): MugLife packaging. */
+      thumbnail: {
+        src: "/images/projects/muglife/muglife-04-coffee-bag-and-cup.webp",
+        alt: "MugLife coffee bag and takeaway cup in blue and cream with mug characters",
+        width: 2800,
+        height: 1575,
+      },
     },
   ],
 

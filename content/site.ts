@@ -72,10 +72,11 @@ export const siteContent = {
     drawnTo:
       "thoughtful typography, interesting colour combinations and the small details that give a brand its own character",
     portrait: {
-      src: "/images/persnol/maria-portrait.jpg",
-      alt: "Black-and-white portrait of Maria smiling, wearing glasses and a patterned scarf, leaning against a wooden door",
-      width: 2295,
-      height: 4080,
+      /** Replaced 2026-12-08 with the photo supplied by the project owner. */
+      src: "/images/persnol/maria-portrait-hijab.png",
+      alt: "Black-and-white portrait of Maria smiling, wearing glasses, a hijab and a patterned scarf, leaning against a wooden door",
+      width: 900,
+      height: 1600,
     },
     cv: todo("CV as PDF in /public/files — optional"),
   },

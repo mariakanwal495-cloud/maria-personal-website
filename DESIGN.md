@@ -380,7 +380,7 @@ Client · Packaging Design  (small, ink-500)
 
 ### 8.6 Project key colours
 
-Each project may set `brand: { color, ink }` — one hex taken from **that project's own palette** in Maria's material (content, not a site token), and the ink (`light` = paper, `dark` = ink) chosen so text passes ≥ 4.5:1 on it. Used only on `/work`, case studies and the homepage "Selected work" spreads (§8.1 v3): hero/next-project panels, card hover floods, label dots, index hovers. The site's own palette (§2) is unchanged everywhere else. Without a key colour, panels fall back to `night`.
+Each project may set `brand: { color, ink }` — one hex taken from **that project's own palette** in Maria's material (content, not a site token), and the ink (`light` = paper, `dark` = ink) chosen so text passes ≥ 4.5:1 on it. Used only on `/work`, case studies and the homepage "Selected work" spreads (§8.1 v3): hero/next-project panels, card arrow discs, label dots, index hovers. The site's own palette (§2) is unchanged everywhere else. Without a key colour, panels fall back to `night`.
 
 ---
 
@@ -687,6 +687,7 @@ Sections without verified content are **omitted** in production, never filled wi
 ---
 
 *Changelog*
+- 2026-12-08 — Work cards borderless (team feedback): the key-colour frame flood + image step-back (scale 0.92) on hover is removed from `/work` cards, "Next work" and the homepage "Selected work" spreads; hover is now a slight image zoom (1.04, existing `zoomOnHover`) while the key-colour arrow disc rises (§8.1, §8.4, §8.6).
 - 2026-12-01 — Mobile pass (320 / 375 / 768 audited, no horizontal scroll): case study "Next work" becomes a swipe row with the next card peeking below md (§8.5); case-study top bar and gallery count stay on one line on phones; /services drops the duplicated service number and shows related work 3-up at all widths (§9.3); eyebrow + arrow-link headers centre-aligned.
 - 2026-12-01 — **Contact page v2** (owner: "make it professional"): night details panel + numbered form card, underlined inputs (§12.3).
 - 2026-12-01 — **Work index header v4** (owner: "too simple"): split title + fanned project-card stack with seal, meta row (§8.4).

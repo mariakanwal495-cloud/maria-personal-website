@@ -70,22 +70,15 @@ function WorkSpread({ project, index, total }: WorkSpreadProps) {
   return (
     <article style={brandStyle(project)} className="group relative reveal">
       <div className="grid items-center gap-(--stack-md) lg:grid-cols-12 lg:gap-(--gutter)">
-        {/* Cover: the frame floods with the key colour on hover while the work steps back */}
+        {/* Cover: borderless — the work zooms in slightly on hover as the arrow disc rises */}
         <ViewCursor label="View" className={cn("lg:col-span-7", reversed && "lg:order-2")}>
-          <div
-            className={cn(
-              "relative overflow-hidden rounded-lg bg-paper-200 transition-colors duration-500 ease-out-quint",
-              "[@media(hover:hover)]:group-hover:bg-(--brand)",
-            )}
-          >
+          <div className="relative overflow-hidden rounded-lg bg-paper-200">
             <ContentImage
               image={project.cover}
               sizes="(min-width: 1024px) 58vw, 100vw"
               aspectClassName="aspect-[3/2]"
-              className={cn(
-                "transition-transform duration-700 ease-out-quint",
-                "[@media(hover:hover)]:group-hover:scale-[0.92]",
-              )}
+              zoomOnHover
+              className="rounded-none"
             />
             <span
               aria-hidden="true"
